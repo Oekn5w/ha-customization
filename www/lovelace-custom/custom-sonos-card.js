@@ -1,23 +1,32 @@
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
-var __esmMin = (fn, res) => () => (fn && (res = fn(fn = 0)), res);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __esmMin = (fn, res, err) => () => {
+	if (err) throw err[0];
+	try {
+		return fn && (res = fn(fn = 0)), res;
+	} catch (e) {
+		throw err = [e], e;
+	}
+};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
-//#endregion
-//#region node_modules/@lit/reactive-element/css-tag.js
+// node_modules/@lit/reactive-element/css-tag.js
 /**
 * @license
 * Copyright 2019 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
-var t$5 = globalThis, e$7 = t$5.ShadowRoot && (void 0 === t$5.ShadyCSS || t$5.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, s$5 = Symbol(), o$6 = /* @__PURE__ */ new WeakMap();
+var t$5 = globalThis;
+var e$7 = t$5.ShadowRoot && (void 0 === t$5.ShadyCSS || t$5.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype;
+var s$5 = Symbol();
+var o$5 = /* @__PURE__ */ new WeakMap();
 var n$8 = class {
 	constructor(t, e, o) {
 		if (this._$cssResult$ = !0, o !== s$5) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -28,7 +37,7 @@ var n$8 = class {
 		const s = this.t;
 		if (e$7 && void 0 === t) {
 			const e = void 0 !== s && 1 === s.length;
-			e && (t = o$6.get(s)), void 0 === t && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), e && o$6.set(s, t));
+			e && (t = o$5.get(s)), void 0 === t && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), e && o$5.set(s, t));
 		}
 		return t;
 	}
@@ -36,30 +45,32 @@ var n$8 = class {
 		return this.cssText;
 	}
 };
-var r$7 = (t) => new n$8("string" == typeof t ? t : t + "", void 0, s$5), i$8 = (t, ...e) => {
-	return new n$8(1 === t.length ? t[0] : e.reduce(((e, s, o) => e + ((t) => {
+var r$7 = (t) => new n$8("string" == typeof t ? t : t + "", void 0, s$5);
+var i$8 = (t, ...e) => {
+	return new n$8(1 === t.length ? t[0] : e.reduce((e, s, o) => e + ((t) => {
 		if (!0 === t._$cssResult$) return t.cssText;
 		if ("number" == typeof t) return t;
 		throw Error("Value passed to 'css' function must be a 'css' function result: " + t + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-	})(s) + t[o + 1]), t[0]), t, s$5);
-}, S$1 = (s, o) => {
-	if (e$7) s.adoptedStyleSheets = o.map(((t) => t instanceof CSSStyleSheet ? t : t.styleSheet));
+	})(s) + t[o + 1], t[0]), t, s$5);
+};
+var S$1 = (s, o) => {
+	if (e$7) s.adoptedStyleSheets = o.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
 	else for (const e of o) {
 		const o = document.createElement("style"), n = t$5.litNonce;
 		void 0 !== n && o.setAttribute("nonce", n), o.textContent = e.cssText, s.appendChild(o);
 	}
-}, c$6 = e$7 ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((t) => {
+};
+var c$6 = e$7 ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((t) => {
 	let e = "";
 	for (const s of t.cssRules) e += s.cssText;
 	return r$7(e);
 })(t) : t;
-//#endregion
-//#region node_modules/@lit/reactive-element/reactive-element.js
+// node_modules/@lit/reactive-element/reactive-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
-*/ var { is: i$7, defineProperty: e$6, getOwnPropertyDescriptor: h$4, getOwnPropertyNames: r$6, getOwnPropertySymbols: o$5, getPrototypeOf: n$7 } = Object, a$1 = globalThis, c$5 = a$1.trustedTypes, l$2 = c$5 ? c$5.emptyScript : "", p$2 = a$1.reactiveElementPolyfillSupport, d$2 = (t, s) => t, u$3 = {
+*/ var { is: i$7, defineProperty: e$6, getOwnPropertyDescriptor: h$4, getOwnPropertyNames: r$6, getOwnPropertySymbols: o$4, getPrototypeOf: n$7 } = Object, a$1 = globalThis, c$5 = a$1.trustedTypes, l$2 = c$5 ? c$5.emptyScript : "", p$2 = a$1.reactiveElementPolyfillSupport, d$2 = (t, s) => t, u$3 = {
 	toAttribute(t, s) {
 		switch (s) {
 			case Boolean:
@@ -140,7 +151,7 @@ var y$1 = class extends HTMLElement {
 	static finalize() {
 		if (this.hasOwnProperty(d$2("finalized"))) return;
 		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(d$2("properties"))) {
-			const t = this.properties, s = [...r$6(t), ...o$5(t)];
+			const t = this.properties, s = [...r$6(t), ...o$4(t)];
 			for (const i of s) this.createProperty(i, t[i]);
 		}
 		const t = this[Symbol.metadata];
@@ -158,7 +169,7 @@ var y$1 = class extends HTMLElement {
 	static finalizeStyles(s) {
 		const i = [];
 		if (Array.isArray(s)) {
-			const e = new Set(s.flat(Infinity).reverse());
+			const e = new Set(s.flat(1 / 0).reverse());
 			for (const s of e) i.unshift(c$6(s));
 		} else void 0 !== s && i.push(c$6(s));
 		return i;
@@ -171,7 +182,7 @@ var y$1 = class extends HTMLElement {
 		super(), this._$Ep = void 0, this.isUpdatePending = !1, this.hasUpdated = !1, this._$Em = null, this._$Ev();
 	}
 	_$Ev() {
-		this._$ES = new Promise(((t) => this.enableUpdating = t)), this._$AL = /* @__PURE__ */ new Map(), this._$E_(), this.requestUpdate(), this.constructor.l?.forEach(((t) => t(this)));
+		this._$ES = new Promise((t) => this.enableUpdating = t), this._$AL = /* @__PURE__ */ new Map(), this._$E_(), this.requestUpdate(), this.constructor.l?.forEach((t) => t(this));
 	}
 	addController(t) {
 		(this._$EO ??= /* @__PURE__ */ new Set()).add(t), void 0 !== this.renderRoot && this.isConnected && t.hostConnected?.();
@@ -189,11 +200,11 @@ var y$1 = class extends HTMLElement {
 		return S$1(t, this.constructor.elementStyles), t;
 	}
 	connectedCallback() {
-		this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach(((t) => t.hostConnected?.()));
+		this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((t) => t.hostConnected?.());
 	}
 	enableUpdating(t) {}
 	disconnectedCallback() {
-		this._$EO?.forEach(((t) => t.hostDisconnected?.()));
+		this._$EO?.forEach((t) => t.hostDisconnected?.());
 	}
 	attributeChangedCallback(t, s, i) {
 		this._$AK(t, i);
@@ -209,13 +220,15 @@ var y$1 = class extends HTMLElement {
 		const i = this.constructor, e = i._$Eh.get(t);
 		if (void 0 !== e && this._$Em !== e) {
 			const t = i.getPropertyOptions(e), h = "function" == typeof t.converter ? { fromAttribute: t.converter } : void 0 !== t.converter?.fromAttribute ? t.converter : u$3;
-			this._$Em = e, this[e] = h.fromAttribute(s, t.type) ?? this._$Ej?.get(e) ?? null, this._$Em = null;
+			this._$Em = e;
+			const r = h.fromAttribute(s, t.type);
+			this[e] = r ?? this._$Ej?.get(e) ?? r, this._$Em = null;
 		}
 	}
-	requestUpdate(t, s, i) {
+	requestUpdate(t, s, i, e = !1, h) {
 		if (void 0 !== t) {
-			const e = this.constructor, h = this[t];
-			if (i ??= e.getPropertyOptions(t), !((i.hasChanged ?? f$3)(h, s) || i.useDefault && i.reflect && h === this._$Ej?.get(t) && !this.hasAttribute(e._$Eu(t, i)))) return;
+			const r = this.constructor;
+			if (!1 === e && (h = this[t]), i ??= r.getPropertyOptions(t), !((i.hasChanged ?? f$3)(h, s) || i.useDefault && i.reflect && h === this._$Ej?.get(t) && !this.hasAttribute(r._$Eu(t, i)))) return;
 			this.C(t, s, i);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -252,7 +265,7 @@ var y$1 = class extends HTMLElement {
 		let t = !1;
 		const s = this._$AL;
 		try {
-			t = this.shouldUpdate(s), t ? (this.willUpdate(s), this._$EO?.forEach(((t) => t.hostUpdate?.())), this.update(s)) : this._$EM();
+			t = this.shouldUpdate(s), t ? (this.willUpdate(s), this._$EO?.forEach((t) => t.hostUpdate?.()), this.update(s)) : this._$EM();
 		} catch (s) {
 			throw t = !1, this._$EM(), s;
 		}
@@ -260,7 +273,7 @@ var y$1 = class extends HTMLElement {
 	}
 	willUpdate(t) {}
 	_$AE(t) {
-		this._$EO?.forEach(((t) => t.hostUpdated?.())), this.hasUpdated || (this.hasUpdated = !0, this.firstUpdated(t)), this.updated(t);
+		this._$EO?.forEach((t) => t.hostUpdated?.()), this.hasUpdated || (this.hasUpdated = !0, this.firstUpdated(t)), this.updated(t);
 	}
 	_$EM() {
 		this._$AL = /* @__PURE__ */ new Map(), this.isUpdatePending = !1;
@@ -275,105 +288,127 @@ var y$1 = class extends HTMLElement {
 		return !0;
 	}
 	update(t) {
-		this._$Eq &&= this._$Eq.forEach(((t) => this._$ET(t, this[t]))), this._$EM();
+		this._$Eq &&= this._$Eq.forEach((t) => this._$ET(t, this[t])), this._$EM();
 	}
 	updated(t) {}
 	firstUpdated(t) {}
 };
-y$1.elementStyles = [], y$1.shadowRootOptions = { mode: "open" }, y$1[d$2("elementProperties")] = /* @__PURE__ */ new Map(), y$1[d$2("finalized")] = /* @__PURE__ */ new Map(), p$2?.({ ReactiveElement: y$1 }), (a$1.reactiveElementVersions ??= []).push("2.1.0");
-//#endregion
-//#region node_modules/lit-html/lit-html.js
+y$1.elementStyles = [], y$1.shadowRootOptions = { mode: "open" }, y$1[d$2("elementProperties")] = /* @__PURE__ */ new Map(), y$1[d$2("finalized")] = /* @__PURE__ */ new Map(), p$2?.({ ReactiveElement: y$1 }), (a$1.reactiveElementVersions ??= []).push("2.1.2");
+// node_modules/lit-html/lit-html.js
 /**
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
-var t$4 = globalThis, i$6 = t$4.trustedTypes, s$4 = i$6 ? i$6.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, e$5 = "$lit$", h$3 = `lit$${Math.random().toFixed(9).slice(2)}$`, o$4 = "?" + h$3, n$6 = `<${o$4}>`, r$5 = document, l$1 = () => r$5.createComment(""), c$4 = (t) => null === t || "object" != typeof t && "function" != typeof t, a = Array.isArray, u$2 = (t) => a(t) || "function" == typeof t?.[Symbol.iterator], d$1 = "[ 	\n\f\r]", f$2 = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, v$1 = /-->/g, _ = />/g, m$2 = RegExp(`>|${d$1}(?:([^\\s"'>=/]+)(${d$1}*=${d$1}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), p$1 = /'/g, g = /"/g, $ = /^(?:script|style|textarea|title)$/i, y = (t) => (i, ...s) => ({
+var t$4 = globalThis;
+var i$6 = (t) => t;
+var s$4 = t$4.trustedTypes;
+var e$5 = s$4 ? s$4.createPolicy("lit-html", { createHTML: (t) => t }) : void 0;
+var h$3 = "$lit$";
+var o$3 = `lit$${Math.random().toFixed(9).slice(2)}$`;
+var n$6 = "?" + o$3;
+var r$5 = `<${n$6}>`;
+var l$1 = document;
+var c$4 = () => l$1.createComment("");
+var a = (t) => null === t || "object" != typeof t && "function" != typeof t;
+var u$2 = Array.isArray;
+var d$1 = (t) => u$2(t) || "function" == typeof t?.[Symbol.iterator];
+var f$2 = "[ 	\n\f\r]";
+var v$1 = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
+var _ = /-->/g;
+var m$2 = />/g;
+var p$1 = RegExp(`>|${f$2}(?:([^\\s"'>=/]+)(${f$2}*=${f$2}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g");
+var g = /'/g;
+var $ = /"/g;
+var y = /^(?:script|style|textarea|title)$/i;
+var x = (t) => (i, ...s) => ({
 	_$litType$: t,
 	strings: i,
 	values: s
-}), x = y(1);
-y(2);
-y(3);
-var T = Symbol.for("lit-noChange"), E = Symbol.for("lit-nothing"), A = /* @__PURE__ */ new WeakMap(), C = r$5.createTreeWalker(r$5, 129);
-function P(t, i) {
-	if (!a(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return void 0 !== s$4 ? s$4.createHTML(i) : i;
+});
+var b = x(1);
+var E = Symbol.for("lit-noChange");
+var A = Symbol.for("lit-nothing");
+var C = /* @__PURE__ */ new WeakMap();
+var P = l$1.createTreeWalker(l$1, 129);
+function V(t, i) {
+	if (!u$2(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return void 0 !== e$5 ? e$5.createHTML(i) : i;
 }
-var V = (t, i) => {
-	const s = t.length - 1, o = [];
-	let r, l = 2 === i ? "<svg>" : 3 === i ? "<math>" : "", c = f$2;
+var N = (t, i) => {
+	const s = t.length - 1, e = [];
+	let n, l = 2 === i ? "<svg>" : 3 === i ? "<math>" : "", c = v$1;
 	for (let i = 0; i < s; i++) {
 		const s = t[i];
-		let a, u, d = -1, y = 0;
-		for (; y < s.length && (c.lastIndex = y, u = c.exec(s), null !== u);) y = c.lastIndex, c === f$2 ? "!--" === u[1] ? c = v$1 : void 0 !== u[1] ? c = _ : void 0 !== u[2] ? ($.test(u[2]) && (r = RegExp("</" + u[2], "g")), c = m$2) : void 0 !== u[3] && (c = m$2) : c === m$2 ? ">" === u[0] ? (c = r ?? f$2, d = -1) : void 0 === u[1] ? d = -2 : (d = c.lastIndex - u[2].length, a = u[1], c = void 0 === u[3] ? m$2 : "\"" === u[3] ? g : p$1) : c === g || c === p$1 ? c = m$2 : c === v$1 || c === _ ? c = f$2 : (c = m$2, r = void 0);
-		const x = c === m$2 && t[i + 1].startsWith("/>") ? " " : "";
-		l += c === f$2 ? s + n$6 : d >= 0 ? (o.push(a), s.slice(0, d) + e$5 + s.slice(d) + h$3 + x) : s + h$3 + (-2 === d ? i : x);
+		let a, u, d = -1, f = 0;
+		for (; f < s.length && (c.lastIndex = f, u = c.exec(s), null !== u);) f = c.lastIndex, c === v$1 ? "!--" === u[1] ? c = _ : void 0 !== u[1] ? c = m$2 : void 0 !== u[2] ? (y.test(u[2]) && (n = RegExp("</" + u[2], "g")), c = p$1) : void 0 !== u[3] && (c = p$1) : c === p$1 ? ">" === u[0] ? (c = n ?? v$1, d = -1) : void 0 === u[1] ? d = -2 : (d = c.lastIndex - u[2].length, a = u[1], c = void 0 === u[3] ? p$1 : "\"" === u[3] ? $ : g) : c === $ || c === g ? c = p$1 : c === _ || c === m$2 ? c = v$1 : (c = p$1, n = void 0);
+		const x = c === p$1 && t[i + 1].startsWith("/>") ? " " : "";
+		l += c === v$1 ? s + r$5 : d >= 0 ? (e.push(a), s.slice(0, d) + h$3 + s.slice(d) + o$3 + x) : s + o$3 + (-2 === d ? i : x);
 	}
-	return [P(t, l + (t[s] || "<?>") + (2 === i ? "</svg>" : 3 === i ? "</math>" : "")), o];
+	return [V(t, l + (t[s] || "<?>") + (2 === i ? "</svg>" : 3 === i ? "</math>" : "")), e];
 };
-var N = class N {
-	constructor({ strings: t, _$litType$: s }, n) {
+var S = class S {
+	constructor({ strings: t, _$litType$: i }, e) {
 		let r;
 		this.parts = [];
-		let c = 0, a = 0;
-		const u = t.length - 1, d = this.parts, [f, v] = V(t, s);
-		if (this.el = N.createElement(f, n), C.currentNode = this.el.content, 2 === s || 3 === s) {
+		let l = 0, a = 0;
+		const u = t.length - 1, d = this.parts, [f, v] = N(t, i);
+		if (this.el = S.createElement(f, e), P.currentNode = this.el.content, 2 === i || 3 === i) {
 			const t = this.el.content.firstChild;
 			t.replaceWith(...t.childNodes);
 		}
-		for (; null !== (r = C.nextNode()) && d.length < u;) {
+		for (; null !== (r = P.nextNode()) && d.length < u;) {
 			if (1 === r.nodeType) {
-				if (r.hasAttributes()) for (const t of r.getAttributeNames()) if (t.endsWith(e$5)) {
-					const i = v[a++], s = r.getAttribute(t).split(h$3), e = /([.?@])?(.*)/.exec(i);
+				if (r.hasAttributes()) for (const t of r.getAttributeNames()) if (t.endsWith(h$3)) {
+					const i = v[a++], s = r.getAttribute(t).split(o$3), e = /([.?@])?(.*)/.exec(i);
 					d.push({
 						type: 1,
-						index: c,
+						index: l,
 						name: e[2],
 						strings: s,
-						ctor: "." === e[1] ? H : "?" === e[1] ? I : "@" === e[1] ? L : k
+						ctor: "." === e[1] ? I : "?" === e[1] ? L : "@" === e[1] ? z : H
 					}), r.removeAttribute(t);
-				} else t.startsWith(h$3) && (d.push({
+				} else t.startsWith(o$3) && (d.push({
 					type: 6,
-					index: c
+					index: l
 				}), r.removeAttribute(t));
-				if ($.test(r.tagName)) {
-					const t = r.textContent.split(h$3), s = t.length - 1;
-					if (s > 0) {
-						r.textContent = i$6 ? i$6.emptyScript : "";
-						for (let i = 0; i < s; i++) r.append(t[i], l$1()), C.nextNode(), d.push({
+				if (y.test(r.tagName)) {
+					const t = r.textContent.split(o$3), i = t.length - 1;
+					if (i > 0) {
+						r.textContent = s$4 ? s$4.emptyScript : "";
+						for (let s = 0; s < i; s++) r.append(t[s], c$4()), P.nextNode(), d.push({
 							type: 2,
-							index: ++c
+							index: ++l
 						});
-						r.append(t[s], l$1());
+						r.append(t[i], c$4());
 					}
 				}
-			} else if (8 === r.nodeType) if (r.data === o$4) d.push({
+			} else if (8 === r.nodeType) if (r.data === n$6) d.push({
 				type: 2,
-				index: c
+				index: l
 			});
 			else {
 				let t = -1;
-				for (; -1 !== (t = r.data.indexOf(h$3, t + 1));) d.push({
+				for (; -1 !== (t = r.data.indexOf(o$3, t + 1));) d.push({
 					type: 7,
-					index: c
-				}), t += h$3.length - 1;
+					index: l
+				}), t += o$3.length - 1;
 			}
-			c++;
+			l++;
 		}
 	}
 	static createElement(t, i) {
-		const s = r$5.createElement("template");
+		const s = l$1.createElement("template");
 		return s.innerHTML = t, s;
 	}
 };
-function S(t, i, s = t, e) {
-	if (i === T) return i;
+function M$1(t, i, s = t, e) {
+	if (i === E) return i;
 	let h = void 0 !== e ? s._$Co?.[e] : s._$Cl;
-	const o = c$4(i) ? void 0 : i._$litDirective$;
-	return h?.constructor !== o && (h?._$AO?.(!1), void 0 === o ? h = void 0 : (h = new o(t), h._$AT(t, s, e)), void 0 !== e ? (s._$Co ??= [])[e] = h : s._$Cl = h), void 0 !== h && (i = S(t, h._$AS(t, i.values), h, e)), i;
+	const o = a(i) ? void 0 : i._$litDirective$;
+	return h?.constructor !== o && (h?._$AO?.(!1), void 0 === o ? h = void 0 : (h = new o(t), h._$AT(t, s, e)), void 0 !== e ? (s._$Co ??= [])[e] = h : s._$Cl = h), void 0 !== h && (i = M$1(t, h._$AS(t, i.values), h, e)), i;
 }
-var M$1 = class {
+var R = class {
 	constructor(t, i) {
 		this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = i;
 	}
@@ -384,29 +419,29 @@ var M$1 = class {
 		return this._$AM._$AU;
 	}
 	u(t) {
-		const { el: { content: i }, parts: s } = this._$AD, e = (t?.creationScope ?? r$5).importNode(i, !0);
-		C.currentNode = e;
-		let h = C.nextNode(), o = 0, n = 0, l = s[0];
-		for (; void 0 !== l;) {
-			if (o === l.index) {
+		const { el: { content: i }, parts: s } = this._$AD, e = (t?.creationScope ?? l$1).importNode(i, !0);
+		P.currentNode = e;
+		let h = P.nextNode(), o = 0, n = 0, r = s[0];
+		for (; void 0 !== r;) {
+			if (o === r.index) {
 				let i;
-				2 === l.type ? i = new R(h, h.nextSibling, this, t) : 1 === l.type ? i = new l.ctor(h, l.name, l.strings, this, t) : 6 === l.type && (i = new z(h, this, t)), this._$AV.push(i), l = s[++n];
+				2 === r.type ? i = new k(h, h.nextSibling, this, t) : 1 === r.type ? i = new r.ctor(h, r.name, r.strings, this, t) : 6 === r.type && (i = new Z(h, this, t)), this._$AV.push(i), r = s[++n];
 			}
-			o !== l?.index && (h = C.nextNode(), o++);
+			o !== r?.index && (h = P.nextNode(), o++);
 		}
-		return C.currentNode = r$5, e;
+		return P.currentNode = l$1, e;
 	}
 	p(t) {
 		let i = 0;
 		for (const s of this._$AV) void 0 !== s && (void 0 !== s.strings ? (s._$AI(t, s, i), i += s.strings.length - 2) : s._$AI(t[i])), i++;
 	}
 };
-var R = class R {
+var k = class k {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(t, i, s, e) {
-		this.type = 2, this._$AH = E, this._$AN = void 0, this._$AA = t, this._$AB = i, this._$AM = s, this.options = e, this._$Cv = e?.isConnected ?? !0;
+		this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t, this._$AB = i, this._$AM = s, this.options = e, this._$Cv = e?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let t = this._$AA.parentNode;
@@ -420,7 +455,7 @@ var R = class R {
 		return this._$AB;
 	}
 	_$AI(t, i = this) {
-		t = S(this, t, i), c$4(t) ? t === E || null == t || "" === t ? (this._$AH !== E && this._$AR(), this._$AH = E) : t !== this._$AH && t !== T && this._(t) : void 0 !== t._$litType$ ? this.$(t) : void 0 !== t.nodeType ? this.T(t) : u$2(t) ? this.k(t) : this._(t);
+		t = M$1(this, t, i), a(t) ? t === A || null == t || "" === t ? (this._$AH !== A && this._$AR(), this._$AH = A) : t !== this._$AH && t !== E && this._(t) : void 0 !== t._$litType$ ? this.$(t) : void 0 !== t.nodeType ? this.T(t) : d$1(t) ? this.k(t) : this._(t);
 	}
 	O(t) {
 		return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -429,38 +464,38 @@ var R = class R {
 		this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
 	}
 	_(t) {
-		this._$AH !== E && c$4(this._$AH) ? this._$AA.nextSibling.data = t : this.T(r$5.createTextNode(t)), this._$AH = t;
+		this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t : this.T(l$1.createTextNode(t)), this._$AH = t;
 	}
 	$(t) {
-		const { values: i, _$litType$: s } = t, e = "number" == typeof s ? this._$AC(t) : (void 0 === s.el && (s.el = N.createElement(P(s.h, s.h[0]), this.options)), s);
+		const { values: i, _$litType$: s } = t, e = "number" == typeof s ? this._$AC(t) : (void 0 === s.el && (s.el = S.createElement(V(s.h, s.h[0]), this.options)), s);
 		if (this._$AH?._$AD === e) this._$AH.p(i);
 		else {
-			const t = new M$1(e, this), s = t.u(this.options);
+			const t = new R(e, this), s = t.u(this.options);
 			t.p(i), this.T(s), this._$AH = t;
 		}
 	}
 	_$AC(t) {
-		let i = A.get(t.strings);
-		return void 0 === i && A.set(t.strings, i = new N(t)), i;
+		let i = C.get(t.strings);
+		return void 0 === i && C.set(t.strings, i = new S(t)), i;
 	}
 	k(t) {
-		a(this._$AH) || (this._$AH = [], this._$AR());
+		u$2(this._$AH) || (this._$AH = [], this._$AR());
 		const i = this._$AH;
 		let s, e = 0;
-		for (const h of t) e === i.length ? i.push(s = new R(this.O(l$1()), this.O(l$1()), this, this.options)) : s = i[e], s._$AI(h), e++;
+		for (const h of t) e === i.length ? i.push(s = new k(this.O(c$4()), this.O(c$4()), this, this.options)) : s = i[e], s._$AI(h), e++;
 		e < i.length && (this._$AR(s && s._$AB.nextSibling, e), i.length = e);
 	}
-	_$AR(t = this._$AA.nextSibling, i) {
-		for (this._$AP?.(!1, !0, i); t && t !== this._$AB;) {
-			const i = t.nextSibling;
-			t.remove(), t = i;
+	_$AR(t = this._$AA.nextSibling, s) {
+		for (this._$AP?.(!1, !0, s); t !== this._$AB;) {
+			const s = i$6(t).nextSibling;
+			i$6(t).remove(), t = s;
 		}
 	}
 	setConnected(t) {
 		void 0 === this._$AM && (this._$Cv = t, this._$AP?.(t));
 	}
 };
-var k = class {
+var H = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -468,53 +503,53 @@ var k = class {
 		return this._$AM._$AU;
 	}
 	constructor(t, i, s, e, h) {
-		this.type = 1, this._$AH = E, this._$AN = void 0, this.element = t, this.name = i, this._$AM = e, this.options = h, s.length > 2 || "" !== s[0] || "" !== s[1] ? (this._$AH = Array(s.length - 1).fill(/* @__PURE__ */ new String()), this.strings = s) : this._$AH = E;
+		this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t, this.name = i, this._$AM = e, this.options = h, s.length > 2 || "" !== s[0] || "" !== s[1] ? (this._$AH = Array(s.length - 1).fill(/* @__PURE__ */ new String()), this.strings = s) : this._$AH = A;
 	}
 	_$AI(t, i = this, s, e) {
 		const h = this.strings;
 		let o = !1;
-		if (void 0 === h) t = S(this, t, i, 0), o = !c$4(t) || t !== this._$AH && t !== T, o && (this._$AH = t);
+		if (void 0 === h) t = M$1(this, t, i, 0), o = !a(t) || t !== this._$AH && t !== E, o && (this._$AH = t);
 		else {
 			const e = t;
 			let n, r;
-			for (t = h[0], n = 0; n < h.length - 1; n++) r = S(this, e[s + n], i, n), r === T && (r = this._$AH[n]), o ||= !c$4(r) || r !== this._$AH[n], r === E ? t = E : t !== E && (t += (r ?? "") + h[n + 1]), this._$AH[n] = r;
+			for (t = h[0], n = 0; n < h.length - 1; n++) r = M$1(this, e[s + n], i, n), r === E && (r = this._$AH[n]), o ||= !a(r) || r !== this._$AH[n], r === A ? t = A : t !== A && (t += (r ?? "") + h[n + 1]), this._$AH[n] = r;
 		}
 		o && !e && this.j(t);
 	}
 	j(t) {
-		t === E ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+		t === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
 	}
 };
-var H = class extends k {
+var I = class extends H {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(t) {
-		this.element[this.name] = t === E ? void 0 : t;
+		this.element[this.name] = t === A ? void 0 : t;
 	}
 };
-var I = class extends k {
+var L = class extends H {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(t) {
-		this.element.toggleAttribute(this.name, !!t && t !== E);
+		this.element.toggleAttribute(this.name, !!t && t !== A);
 	}
 };
-var L = class extends k {
+var z = class extends H {
 	constructor(t, i, s, e, h) {
 		super(t, i, s, e, h), this.type = 5;
 	}
 	_$AI(t, i = this) {
-		if ((t = S(this, t, i, 0) ?? E) === T) return;
-		const s = this._$AH, e = t === E && s !== E || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, h = t !== E && (s === E || e);
+		if ((t = M$1(this, t, i, 0) ?? A) === E) return;
+		const s = this._$AH, e = t === A && s !== A || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, h = t !== A && (s === A || e);
 		e && this.element.removeEventListener(this.name, this, s), h && this.element.addEventListener(this.name, this, t), this._$AH = t;
 	}
 	handleEvent(t) {
 		"function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t) : this._$AH.handleEvent(t);
 	}
 };
-var z = class {
+var Z = class {
 	constructor(t, i, s) {
 		this.element = t, this.type = 6, this._$AN = void 0, this._$AM = i, this.options = s;
 	}
@@ -522,37 +557,36 @@ var z = class {
 		return this._$AM._$AU;
 	}
 	_$AI(t) {
-		S(this, t);
+		M$1(this, t);
 	}
 };
-var Z = {
-	M: e$5,
-	P: h$3,
-	A: o$4,
+var j$1 = {
+	M: h$3,
+	P: o$3,
+	A: n$6,
 	C: 1,
-	L: V,
-	R: M$1,
-	D: u$2,
-	V: S,
-	I: R,
-	H: k,
-	N: I,
-	U: L,
-	B: H,
-	F: z
-}, j = t$4.litHtmlPolyfillSupport;
-j?.(N, R), (t$4.litHtmlVersions ??= []).push("3.3.0");
-var B = (t, i, s) => {
+	L: N,
+	R,
+	D: d$1,
+	V: M$1,
+	I: k,
+	H,
+	N: L,
+	U: z,
+	B: I,
+	F: Z
+};
+(0, t$4.litHtmlPolyfillSupport)?.(S, k), (t$4.litHtmlVersions ??= []).push("3.3.3");
+var D = (t, i, s) => {
 	const e = s?.renderBefore ?? i;
 	let h = e._$litPart$;
 	if (void 0 === h) {
 		const t = s?.renderBefore ?? null;
-		e._$litPart$ = h = new R(i.insertBefore(l$1(), t), t, void 0, s ?? {});
+		e._$litPart$ = h = new k(i.insertBefore(c$4(), t), t, void 0, s ?? {});
 	}
 	return h._$AI(t), h;
 };
-//#endregion
-//#region node_modules/lit-element/lit-element.js
+// node_modules/lit-element/lit-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -568,7 +602,7 @@ var i$5 = class extends y$1 {
 	}
 	update(t) {
 		const r = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = B(r, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = D(r, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -577,27 +611,24 @@ var i$5 = class extends y$1 {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return T;
+		return E;
 	}
 };
 i$5._$litElement$ = !0, i$5["finalized"] = !0, s$3.litElementHydrateSupport?.({ LitElement: i$5 });
-var o$3 = s$3.litElementPolyfillSupport;
-o$3?.({ LitElement: i$5 });
-(s$3.litElementVersions ??= []).push("4.2.0");
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/custom-element.js
+(0, s$3.litElementPolyfillSupport)?.({ LitElement: i$5 });
+(s$3.litElementVersions ??= []).push("4.2.2");
+// node_modules/@lit/reactive-element/decorators/custom-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
 var t$3 = (t) => (e, o) => {
-	void 0 !== o ? o.addInitializer((() => {
+	void 0 !== o ? o.addInitializer(() => {
 		customElements.define(t, e);
-	})) : customElements.define(t, e);
+	}) : customElements.define(t, e);
 };
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/property.js
+// node_modules/@lit/reactive-element/decorators/property.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -608,7 +639,8 @@ var t$3 = (t) => (e, o) => {
 	converter: u$3,
 	reflect: !1,
 	hasChanged: f$3
-}, r$4 = (t = o$2, e, r) => {
+};
+var r$4 = (t = o$2, e, r) => {
 	const { kind: n, metadata: i } = r;
 	let s = globalThis.litPropertyMetadata.get(i);
 	if (void 0 === s && globalThis.litPropertyMetadata.set(i, s = /* @__PURE__ */ new Map()), "setter" === n && ((t = Object.create(t)).wrapped = !0), s.set(r.name, t), "accessor" === n) {
@@ -616,7 +648,7 @@ var t$3 = (t) => (e, o) => {
 		return {
 			set(r) {
 				const n = e.get.call(this);
-				e.set.call(this, r), this.requestUpdate(o, n, t);
+				e.set.call(this, r), this.requestUpdate(o, n, t, !0, r);
 			},
 			init(e) {
 				return void 0 !== e && this.C(o, void 0, t, e), e;
@@ -627,7 +659,7 @@ var t$3 = (t) => (e, o) => {
 		const { name: o } = r;
 		return function(r) {
 			const n = this[o];
-			e.call(this, r), this.requestUpdate(o, n, t);
+			e.call(this, r), this.requestUpdate(o, n, t, !0, r);
 		};
 	}
 	throw Error("Unsupported decorator location: " + n);
@@ -638,8 +670,7 @@ function n$5(t) {
 		return e.constructor.createProperty(o, t), r ? Object.getOwnPropertyDescriptor(e, o) : void 0;
 	})(t, e, o);
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/state.js
+// node_modules/@lit/reactive-element/decorators/state.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -651,8 +682,7 @@ function n$5(t) {
 		attribute: !1
 	});
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/event-options.js
+// node_modules/@lit/reactive-element/decorators/event-options.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -664,16 +694,14 @@ function t$2(t) {
 		Object.assign(c, t);
 	};
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/base.js
+// node_modules/@lit/reactive-element/decorators/base.js
 /**
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
 var e$4 = (e, t, c) => (c.configurable = !0, c.enumerable = !0, Reflect.decorate && "object" != typeof t && Object.defineProperty(e, t, c), c);
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/query.js
+// node_modules/@lit/reactive-element/decorators/query.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -703,8 +731,7 @@ var e$4 = (e, t, c) => (c.configurable = !0, c.enumerable = !0, Reflect.decorate
 		} });
 	};
 }
-//#endregion
-//#region src/sections/player/player-section.styles.ts
+// src/sections/player/player-section.styles.ts
 var playerSectionStyles = i$8`
   .container {
     position: relative;
@@ -772,6 +799,43 @@ var playerSectionStyles = i$8`
     position: relative;
   }
 
+  .container.cover-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--background-overlay-color, rgba(var(--rgb-card-background-color), var(--background-opacity, 0.9)));
+    pointer-events: none;
+  }
+
+  .container.cover-card .header {
+    margin: 0;
+    padding: 1rem 1.75rem 0.5rem;
+    z-index: 1;
+  }
+
+  .container.cover-card .controls {
+    margin: 0;
+    padding: 0.5rem 0.75rem 1rem;
+    z-index: 1;
+  }
+
+  .container.cover-card .artwork {
+    z-index: 1;
+  }
+
+  .container.cover-card *[background] {
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  .container.extend-to-footer {
+    height: calc(100% + var(--footer-height, 5rem));
+    min-height: calc(100% + var(--footer-height, 5rem));
+    padding-bottom: var(--footer-height, 5rem);
+    box-sizing: border-box;
+    grid-template-rows: min-content minmax(0, 1fr) min-content;
+  }
+
   [hidden] {
     display: none !important;
   }
@@ -781,21 +845,19 @@ var playerSectionStyles = i$8`
     border-radius: 10px;
   }
 `;
-//#endregion
-//#region src/constants.ts
+// src/constants.ts
 var dispatchPrefix = "sonos-card-dispatch-event-";
 var ACTIVE_PLAYER_EVENT_INTERNAL = "active-player";
-var ACTIVE_PLAYER_EVENT = dispatchPrefix + ACTIVE_PLAYER_EVENT_INTERNAL;
+var ACTIVE_PLAYER_EVENT = "sonos-card-dispatch-event-active-player";
 var SHOW_SECTION = "show-section";
 var CALL_MEDIA_STARTED = `${dispatchPrefix}call-media-started`;
 var CALL_MEDIA_DONE = `${dispatchPrefix}call-media-done`;
 var MEDIA_ITEM_SELECTED = "item-selected";
 var SESSION_STORAGE_PLAYER_ID = "sonos-card-player-id";
 var HASS_MORE_INFO = "hass-more-info";
+var HASS_ACTION = "hass-action";
 var listStyle = i$8`
   .list {
-    --mdc-theme-primary: var(--accent-color);
-    --mdc-list-vertical-padding: 0px;
     overflow: hidden;
   }
 `;
@@ -809,231 +871,7 @@ var mediaItemTitleStyle = i$8`
     white-space: nowrap;
   }
 `;
-//#endregion
-//#region node_modules/lit-html/directive.js
-/**
-* @license
-* Copyright 2017 Google LLC
-* SPDX-License-Identifier: BSD-3-Clause
-*/
-var t$1 = {
-	ATTRIBUTE: 1,
-	CHILD: 2,
-	PROPERTY: 3,
-	BOOLEAN_ATTRIBUTE: 4,
-	EVENT: 5,
-	ELEMENT: 6
-}, e$2 = (t) => (...e) => ({
-	_$litDirective$: t,
-	values: e
-});
-var i$4 = class {
-	constructor(t) {}
-	get _$AU() {
-		return this._$AM._$AU;
-	}
-	_$AT(t, e, i) {
-		this._$Ct = t, this._$AM = e, this._$Ci = i;
-	}
-	_$AS(t, e) {
-		return this.update(t, e);
-	}
-	update(t, e) {
-		return this.render(...e);
-	}
-};
-//#endregion
-//#region node_modules/lit-html/directives/style-map.js
-/**
-* @license
-* Copyright 2018 Google LLC
-* SPDX-License-Identifier: BSD-3-Clause
-*/ var n$4 = "important", i$3 = " !" + n$4, o$1 = e$2(class extends i$4 {
-	constructor(t) {
-		if (super(t), t.type !== t$1.ATTRIBUTE || "style" !== t.name || t.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
-	}
-	render(t) {
-		return Object.keys(t).reduce(((e, r) => {
-			const s = t[r];
-			return null == s ? e : e + `${r = r.includes("-") ? r : r.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g, "-$&").toLowerCase()}:${s};`;
-		}), "");
-	}
-	update(e, [r]) {
-		const { style: s } = e.element;
-		if (void 0 === this.ft) return this.ft = new Set(Object.keys(r)), this.render(r);
-		for (const t of this.ft) r[t] ?? (this.ft.delete(t), t.includes("-") ? s.removeProperty(t) : s[t] = null);
-		for (const t in r) {
-			const e = r[t];
-			if (null != e) {
-				this.ft.add(t);
-				const r = "string" == typeof e && e.endsWith(i$3);
-				t.includes("-") || r ? s.setProperty(t, r ? e.slice(0, -11) : e, r ? n$4 : "") : s[t] = e;
-			}
-		}
-		return T;
-	}
-});
-//#endregion
-//#region src/utils/media-browse-utils.ts
-function findMatchingCustomFavorite(customFavorites, mediaContentId, playerId) {
-	if (!customFavorites || !mediaContentId) return;
-	const keys = playerId ? [playerId, "all"] : Object.keys(customFavorites);
-	for (const key of keys) for (const favorite of customFavorites[key] ?? []) {
-		if (favorite.media_content_id === mediaContentId) return favorite;
-		if (favorite.contentIdRegexpForUseAs) try {
-			if (new RegExp(favorite.contentIdRegexpForUseAs).test(mediaContentId)) return favorite;
-		} catch {
-			continue;
-		}
-	}
-}
-var DEFAULT_MEDIA_THUMBNAIL = "data:image/png;base64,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";
-function hasItemsWithImage(items) {
-	return items.some((item) => item.thumbnail);
-}
-function getValueFromKeyIgnoreSpecialChars(customFavoriteThumbnails, currentTitle) {
-	for (const title in customFavoriteThumbnails) if (removeSpecialChars(title) === removeSpecialChars(currentTitle)) return customFavoriteThumbnails[title];
-}
-function getThumbnail(mediaItem, config, itemsWithImage) {
-	const favoritesConfig = config.mediaBrowser?.favorites ?? {};
-	const overrides = config.player?.mediaArtworkOverrides;
-	let thumbnail = (overrides ? findMatchingOverride(overrides, {
-		media_title: mediaItem.title,
-		media_content_id: mediaItem.media_content_id
-	}, mediaItem.thumbnail) : void 0)?.imageUrl ?? getValueFromKeyIgnoreSpecialChars(favoritesConfig.customThumbnails, mediaItem.title) ?? mediaItem.thumbnail;
-	if (!thumbnail) {
-		thumbnail = getValueFromKeyIgnoreSpecialChars(favoritesConfig.customThumbnailsIfMissing, mediaItem.title);
-		if (itemsWithImage && !thumbnail) thumbnail = favoritesConfig.customThumbnailsIfMissing?.["default"] || DEFAULT_MEDIA_THUMBNAIL;
-	} else if (thumbnail?.match(/https:\/\/brands\.home-assistant\.io\/.+\/logo.png/)) thumbnail = thumbnail?.replace("logo.png", "icon.png");
-	return thumbnail || "";
-}
-function removeSpecialChars(str) {
-	return str.replace(/[^a-zA-Z0-9 ]/g, "");
-}
-function indexOfWithoutSpecialChars(array, str) {
-	let result = -1;
-	array.forEach((value, index) => {
-		if (removeSpecialChars(value) === removeSpecialChars(str)) result = index;
-	});
-	return result;
-}
-function stringContainsAnyItemInArray(array, str) {
-	return !!array.find((value) => str.includes(value));
-}
-var IGNORED_MEDIA_SOURCES = [
-	"media-source://tts",
-	"media-source://camera",
-	"media-source://image",
-	"media-source://image_upload"
-];
-function filterOutIgnoredMediaSources(items) {
-	return items.filter((item) => !IGNORED_MEDIA_SOURCES.some((src) => item.media_content_id?.startsWith(src)));
-}
-function getGridItemSize(_itemsPerRow, isPortrait) {
-	return {
-		width: "100px",
-		height: isPortrait ? "180px" : "150px"
-	};
-}
-function itemsWithFallbacks(mediaPlayerItems, config) {
-	const itemsWithImage = hasItemsWithImage(mediaPlayerItems);
-	return mediaPlayerItems.map((item) => {
-		const thumbnail = getThumbnail(item, config, itemsWithImage);
-		return {
-			...item,
-			thumbnail
-		};
-	});
-}
-function renderFavoritesItem(item, showTitle = true, titleColor, titleBgColor) {
-	const titleStyle = o$1({
-		color: titleColor ?? "",
-		backgroundColor: titleBgColor ?? ""
-	});
-	const thumbnailStyle = item.thumbnail ? `background-image: url("${item.thumbnail}")` : "";
-	return x`
-    <div class="thumbnail" ?hidden=${!item.thumbnail} style=${thumbnailStyle}></div>
-    <div class="title" ?hidden=${!showTitle} style=${titleStyle}>${item.title}</div>
-  `;
-}
-//#endregion
-//#region src/sections/player/player-artwork-utils.ts
-function matchesString(value, expected) {
-	return !!value && value === expected;
-}
-function matchesRegexp(value, pattern) {
-	if (!value || !pattern) return false;
-	try {
-		return new RegExp(pattern).test(value);
-	} catch {
-		return false;
-	}
-}
-function findMatchingOverride(overrides, attrs, entityImage) {
-	let override = overrides.find((value) => matchesString(attrs.media_title, value.mediaTitleEquals) || matchesString(attrs.media_artist, value.mediaArtistEquals) || matchesString(attrs.media_album_name, value.mediaAlbumNameEquals) || matchesString(attrs.media_channel, value.mediaChannelEquals) || matchesString(attrs.media_content_id, value.mediaContentIdEquals) || matchesString(attrs.app_name, value.appNameEquals) || matchesString(attrs.source, value.sourceEquals) || matchesString(attrs.app_id, value.appIdEquals) || matchesRegexp(attrs.media_title, value.mediaTitleRegexp) || matchesRegexp(attrs.media_artist, value.mediaArtistRegexp) || matchesRegexp(attrs.media_album_name, value.mediaAlbumNameRegexp) || matchesRegexp(attrs.media_channel, value.mediaChannelRegexp) || matchesRegexp(attrs.media_content_id, value.mediaContentIdRegexp) || matchesRegexp(attrs.app_name, value.appNameRegexp) || matchesRegexp(attrs.source, value.sourceRegexp) || matchesRegexp(attrs.app_id, value.appIdRegexp));
-	if (!override) override = overrides.find((value) => !entityImage && value.ifMissing);
-	return override;
-}
-function findArtworkOverride(store, entityImage) {
-	const overrides = store.config.player?.mediaArtworkOverrides;
-	if (!overrides) return;
-	const { media_title, media_artist, media_album_name, media_content_id, media_channel, app_name, source, app_id } = store.activePlayer.attributes;
-	return findMatchingOverride(overrides, {
-		media_title,
-		media_artist,
-		media_album_name,
-		media_content_id,
-		media_channel,
-		app_name,
-		source,
-		app_id
-	}, entityImage);
-}
-function getArtworkImage(store, resolvedImageUrl) {
-	const prefix = store.config.player?.artworkHostname || "";
-	const { entity_picture, entity_picture_local, app_id } = store.activePlayer.attributes;
-	let entityImage = entity_picture ? prefix + entity_picture : entity_picture;
-	if (app_id === "music_assistant") entityImage = entity_picture_local ? prefix + entity_picture_local : entity_picture;
-	let sizePercentage = void 0;
-	const override = findArtworkOverride(store, entityImage);
-	if (override?.imageUrl) {
-		if (override.imageUrl.includes("{{")) entityImage = resolvedImageUrl ?? "";
-		else entityImage = override.imageUrl;
-		sizePercentage = override?.sizePercentage ?? sizePercentage;
-	}
-	if (!override) {
-		const matchingFavorite = findMatchingCustomFavorite(store.config.mediaBrowser?.favorites?.customFavorites, store.activePlayer.attributes.media_content_id, store.activePlayer.id);
-		if (matchingFavorite?.useThumbnailAsArtwork && matchingFavorite.thumbnail) entityImage = matchingFavorite.thumbnail;
-	}
-	return {
-		entityImage,
-		sizePercentage
-	};
-}
-function getFallbackImage(store) {
-	return store.config.player?.fallbackArtwork ?? (store.activePlayer.attributes.media_title === "TV" ? "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAAAXNSR0IArs4c6QAAAJZlWElmTU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgExAAIAAAARAAAAWodpAAQAAAABAAAAbAAAAAAAAABiAAAAAQAAAGIAAAABd3d3Lmlua3NjYXBlLm9yZwAAAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAgCgAwAEAAAAAQAAAgAAAAAA+uiskAAAAAlwSFlzAAAPEgAADxIBIZvyMwAAAi1pVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDx4bXA6Q3JlYXRvclRvb2w+d3d3Lmlua3NjYXBlLm9yZzwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj45ODwvdGlmZjpZUmVzb2x1dGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6WFJlc29sdXRpb24+OTg8L3RpZmY6WFJlc29sdXRpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgrH52sKAAA/4klEQVR4Ae3dCZAc13nY8dfHzOwNYAHiJAACIMAD4iFRlE3JsSSrSrLiWLEdQ7FNy5KllBLHRcV27NiupFKoVBLfsUNVJVVWJNqMFCuCY7ssu2jZkgWVbFG2RJGmSIgkTuIGcew1uztHH/m+Hiw0A+wxs9Mz093zb2mJObpfv/frmXlfv379njEsCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggkAgBKxG5IBMI9JnA29520L3zzbn1VjW3xbeDET8IQjNgT7rF0oWP//bBCeEIM0ZifehnD67zRga22BWzRn54bCewi2GueuHYV6pXDx8+6GWsvBQHgcQLEAAk/hCRwawJ/MQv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AQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBGIQ+P9v6JX0ZgeS/gAAAABJRU5ErkJggg==" : "data:image/png;base64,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AQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAIEGFvj/AdpNbG+v3HHWAAAAAElFTkSuQmCC");
-}
-function getBackgroundImage(store, imageLoaded, resolvedImageUrl) {
-	const image = getArtworkImage(store, resolvedImageUrl);
-	if (image?.entityImage && imageLoaded) {
-		const sizeStyle = image.sizePercentage ? `; background-size: ${image.sizePercentage}%` : "";
-		return `background-image: url("${image.entityImage}")${sizeStyle}`;
-	}
-	return `background-image: url("${getFallbackImage(store)}")`;
-}
-function getBackgroundImageUrl(store, imageLoaded, resolvedImageUrl) {
-	const image = getArtworkImage(store, resolvedImageUrl);
-	if (image?.entityImage && imageLoaded) return `url("${image.entityImage}")`;
-	return `url("${getFallbackImage(store)}")`;
-}
-function getArtworkStyle(store, imageLoaded, resolvedImageUrl) {
-	const { artworkMinHeight: minHeight = 5, artworkBorderRadius: borderRadius = 0 } = store.config.player ?? {};
-	const bg = getBackgroundImage(store, imageLoaded, resolvedImageUrl);
-	if (borderRadius > 0) return `${bg}; border-radius: ${borderRadius}px; background-size: cover; aspect-ratio: 1; height: 100%; max-height: 50vh; width: auto; margin: 0 auto;`;
-	return `${bg}; min-height: ${minHeight}rem`;
-}
-//#endregion
-//#region node_modules/@mdi/js/mdi.js
+// node_modules/@mdi/js/mdi.js
 var mdiAccessPoint = "M4.93,4.93C3.12,6.74 2,9.24 2,12C2,14.76 3.12,17.26 4.93,19.07L6.34,17.66C4.89,16.22 4,14.22 4,12C4,9.79 4.89,7.78 6.34,6.34L4.93,4.93M19.07,4.93L17.66,6.34C19.11,7.78 20,9.79 20,12C20,14.22 19.11,16.22 17.66,17.66L19.07,19.07C20.88,17.26 22,14.76 22,12C22,9.24 20.88,6.74 19.07,4.93M7.76,7.76C6.67,8.85 6,10.35 6,12C6,13.65 6.67,15.15 7.76,16.24L9.17,14.83C8.45,14.11 8,13.11 8,12C8,10.89 8.45,9.89 9.17,9.17L7.76,7.76M16.24,7.76L14.83,9.17C15.55,9.89 16,10.89 16,12C16,13.11 15.55,14.11 14.83,14.83L16.24,16.24C17.33,15.15 18,13.65 18,12C18,10.35 17.33,8.85 16.24,7.76M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z";
 var mdiAccount = "M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z";
 var mdiAccountMusic = "M11,14C12,14 13.05,14.16 14.2,14.44C13.39,15.31 13,16.33 13,17.5C13,18.39 13.25,19.23 13.78,20H3V18C3,16.81 3.91,15.85 5.74,15.12C7.57,14.38 9.33,14 11,14M11,12C9.92,12 9,11.61 8.18,10.83C7.38,10.05 7,9.11 7,8C7,6.92 7.38,6 8.18,5.18C9,4.38 9.92,4 11,4C12.11,4 13.05,4.38 13.83,5.18C14.61,6 15,6.92 15,8C15,9.11 14.61,10.05 13.83,10.83C13.05,11.61 12.11,12 11,12M18.5,10H20L22,10V12H20V17.5A2.5,2.5 0 0,1 17.5,20A2.5,2.5 0 0,1 15,17.5A2.5,2.5 0 0,1 17.5,15C17.86,15 18.19,15.07 18.5,15.21V10Z";
@@ -1059,6 +897,7 @@ var mdiCloseCircle = "M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,2
 var mdiCog = "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z";
 var mdiDelete = "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";
 var mdiDotsVertical = "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
+var mdiDragVertical = "M9,3H11V5H9V3M13,3H15V5H13V3M9,7H11V9H9V7M13,7H15V9H13V7M9,11H11V13H9V11M13,11H15V13H13V11M9,15H11V17H9V15M13,15H15V17H13V15M9,19H11V21H9V19M13,19H15V21H13V19Z";
 var mdiDramaMasks = "M8.11,19.45C5.94,18.65 4.22,16.78 3.71,14.35L2.05,6.54C1.81,5.46 2.5,4.4 3.58,4.17L13.35,2.1L13.38,2.09C14.45,1.88 15.5,2.57 15.72,3.63L16.07,5.3L20.42,6.23H20.45C21.5,6.47 22.18,7.53 21.96,8.59L20.3,16.41C19.5,20.18 15.78,22.6 12,21.79C10.42,21.46 9.08,20.61 8.11,19.45V19.45M20,8.18L10.23,6.1L8.57,13.92V13.95C8,16.63 9.73,19.27 12.42,19.84C15.11,20.41 17.77,18.69 18.34,16L20,8.18M16,16.5C15.37,17.57 14.11,18.16 12.83,17.89C11.56,17.62 10.65,16.57 10.5,15.34L16,16.5M8.47,5.17L4,6.13L5.66,13.94L5.67,13.97C5.82,14.68 6.12,15.32 6.53,15.87C6.43,15.1 6.45,14.3 6.62,13.5L7.05,11.5C6.6,11.42 6.21,11.17 6,10.81C6.06,10.2 6.56,9.66 7.25,9.5C7.33,9.5 7.4,9.5 7.5,9.5L8.28,5.69C8.32,5.5 8.38,5.33 8.47,5.17M15.03,12.23C15.35,11.7 16.03,11.42 16.72,11.57C17.41,11.71 17.91,12.24 18,12.86C17.67,13.38 17,13.66 16.3,13.5C15.61,13.37 15.11,12.84 15.03,12.23M10.15,11.19C10.47,10.66 11.14,10.38 11.83,10.53C12.5,10.67 13.03,11.21 13.11,11.82C12.78,12.34 12.11,12.63 11.42,12.5C10.73,12.33 10.23,11.8 10.15,11.19M11.97,4.43L13.93,4.85L13.77,4.05L11.97,4.43Z";
 var mdiEyeCheck = "M23.5,17L18.5,22L15,18.5L16.5,17L18.5,19L22,15.5L23.5,17M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,17C12.5,17 12.97,16.93 13.42,16.79C13.15,17.5 13,18.22 13,19V19.45L12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5C17,4.5 21.27,7.61 23,12C22.75,12.64 22.44,13.26 22.08,13.85C21.18,13.31 20.12,13 19,13C18.22,13 17.5,13.15 16.79,13.42C16.93,12.97 17,12.5 17,12A5,5 0 0,0 12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17Z";
 var mdiFastForward = "M13,6V18L21.5,12M4,18L12.5,12L4,6V18Z";
@@ -1071,11 +910,13 @@ var mdiGrid = "M10,4V8H14V4H10M16,4V8H20V4H16M16,10V14H20V10H16M16,16V20H20V16H1
 var mdiHeart = "M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z";
 var mdiHeartOutline = "M12.1,18.55L12,18.65L11.89,18.55C7.14,14.24 4,11.39 4,8.5C4,6.5 5.5,5 7.5,5C9.04,5 10.54,6 11.07,7.36H12.93C13.46,6 14.96,5 16.5,5C18.5,5 20,6.5 20,8.5C20,11.39 16.86,14.24 12.1,18.55M16.5,3C14.76,3 13.09,3.81 12,5.08C10.91,3.81 9.24,3 7.5,3C4.42,3 2,5.41 2,8.5C2,12.27 5.4,15.36 10.55,20.03L12,21.35L13.45,20.03C18.6,15.36 22,12.27 22,8.5C22,5.41 19.58,3 16.5,3Z";
 var mdiImage = "M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z";
+var mdiInfinity = "M18.6,6.62C21.58,6.62 24,9 24,12C24,14.96 21.58,17.37 18.6,17.37C17.15,17.37 15.8,16.81 14.78,15.8L12,13.34L9.17,15.85C8.2,16.82 6.84,17.38 5.4,17.38C2.42,17.38 0,14.96 0,12C0,9.04 2.42,6.62 5.4,6.62C6.84,6.62 8.2,7.18 9.22,8.2L12,10.66L14.83,8.15C15.8,7.18 17.16,6.62 18.6,6.62M7.8,14.39L10.5,12L7.84,9.65C7.16,8.97 6.31,8.62 5.4,8.62C3.53,8.62 2,10.13 2,12C2,13.87 3.53,15.38 5.4,15.38C6.31,15.38 7.16,15.03 7.8,14.39M16.2,9.61L13.5,12L16.16,14.35C16.84,15.03 17.7,15.38 18.6,15.38C20.47,15.38 22,13.87 22,12C22,10.13 20.47,8.62 18.6,8.62C17.69,8.62 16.84,8.97 16.2,9.61Z";
 var mdiKeyboard = "M19,10H17V8H19M19,13H17V11H19M16,10H14V8H16M16,13H14V11H16M16,17H8V15H16M7,10H5V8H7M7,13H5V11H7M8,11H10V13H8M8,8H10V10H8M11,11H13V13H11M11,8H13V10H11M20,5H4C2.89,5 2,5.89 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7C22,5.89 21.1,5 20,5Z";
 var mdiListBoxOutline = "M11 15H17V17H11V15M9 7H7V9H9V7M11 13H17V11H11V13M11 9H17V7H11V9M9 11H7V13H9V11M21 5V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3H19C20.1 3 21 3.9 21 5M19 5H5V19H19V5M9 15H7V17H9V15Z";
 var mdiMagnify = "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";
 var mdiMovie = "M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V4H18Z";
 var mdiMusic = "M21,3V15.5A3.5,3.5 0 0,1 17.5,19A3.5,3.5 0 0,1 14,15.5A3.5,3.5 0 0,1 17.5,12C18.04,12 18.55,12.12 19,12.34V6.47L9,8.6V17.5A3.5,3.5 0 0,1 5.5,21A3.5,3.5 0 0,1 2,17.5A3.5,3.5 0 0,1 5.5,14C6.04,14 6.55,14.12 7,14.34V6L21,3Z";
+var mdiMusicNote = "M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17S7.79 21 10 21 14 19.21 14 17V7H18V3H12Z";
 var mdiPauseCircle = "M15,16H13V8H15M11,16H9V8H11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z";
 var mdiPen = "M20.71,7.04C20.37,7.38 20.04,7.71 20.03,8.04C20,8.36 20.34,8.69 20.66,9C21.14,9.5 21.61,9.95 21.59,10.44C21.57,10.93 21.06,11.44 20.55,11.94L16.42,16.08L15,14.66L19.25,10.42L18.29,9.46L16.87,10.87L13.12,7.12L16.96,3.29C17.35,2.9 18,2.9 18.37,3.29L20.71,5.63C21.1,6 21.1,6.65 20.71,7.04M3,17.25L12.56,7.68L16.31,11.43L6.75,21H3V17.25Z";
 var mdiPlay = "M8,5.14V19.14L19,12.14L8,5.14Z";
@@ -1109,8 +950,403 @@ var mdiVolumeMinus = "M3,9H7L12,4V20L7,15H3V9M14,11H22V13H14V11Z";
 var mdiVolumeMute = "M3,9H7L12,4V20L7,15H3V9M16.59,12L14,9.41L15.41,8L18,10.59L20.59,8L22,9.41L19.41,12L22,14.59L20.59,16L18,13.41L15.41,16L14,14.59L16.59,12Z";
 var mdiVolumePlus = "M3,9H7L12,4V20L7,15H3V9M14,11H17V8H19V11H22V13H19V16H17V13H14V11Z";
 var mdiWeb = "M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z";
-//#endregion
-//#region src/types.ts
+// src/sections/search/search-utils.ts
+var LOCAL_STORAGE_KEY = "sonos-search-state";
+var MEDIA_TYPE_ICONS = {
+	album: mdiAlbum,
+	artist: mdiAccount,
+	playlist: mdiPlaylistMusic,
+	radio: mdiRadio,
+	track: mdiMusic,
+	podcast: mdiPodcast,
+	podcast_episode: mdiPodcast
+};
+function getMediaTypeIcon(mediaType) {
+	return MEDIA_TYPE_ICONS[mediaType] ?? "M21,3V15.5A3.5,3.5 0 0,1 17.5,19A3.5,3.5 0 0,1 14,15.5A3.5,3.5 0 0,1 17.5,12C18.04,12 18.55,12.12 19,12.34V6.47L9,8.6V17.5A3.5,3.5 0 0,1 5.5,21A3.5,3.5 0 0,1 2,17.5A3.5,3.5 0 0,1 5.5,14C6.04,14 6.55,14.12 7,14.34V6L21,3Z";
+}
+var PROVIDER_LABELS = {
+	bbc_sounds: "BBC Sounds",
+	filesystem: "Files",
+	filesystem_google_drive: "Google Drive",
+	filesystem_local: "Files",
+	filesystem_nfs: "Files",
+	filesystem_onedrive: "OneDrive",
+	filesystem_smb: "Files",
+	ibroadcast: "iBroadcast",
+	opensubsonic: "OpenSubsonic",
+	pocketcasts: "Pocket Casts",
+	podcastfeed: "Podcast Feed",
+	radiobrowser: "Radio Browser",
+	radioparadise: "Radio Paradise",
+	somafm: "SomaFM",
+	soundcloud: "SoundCloud",
+	sverigesradio: "Sveriges Radio",
+	tunein: "TuneIn",
+	yousee: "YouSee Musik",
+	ytmusic: "YouTube Music"
+};
+function providerLabel(provider) {
+	if (!provider) return;
+	const domain = provider.split("--")[0];
+	return PROVIDER_LABELS[domain] ?? domain.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+function toMediaPlayerItem(item) {
+	return {
+		title: item.subtitle ? `${item.title} ${item.subtitle}` : item.title,
+		media_content_id: item.uri,
+		media_content_type: item.mediaType,
+		thumbnail: item.imageUrl
+	};
+}
+function getSearchTypeLabels(mediaTypes) {
+	if (mediaTypes.size === 0) return "all";
+	const labelMap = {
+		track: "tracks",
+		artist: "artists",
+		album: "albums",
+		playlist: "playlists",
+		radio: "radio",
+		podcast: "podcasts"
+	};
+	return Array.from(mediaTypes).map((t) => labelMap[t]).filter(Boolean).join(", ");
+}
+function saveSearchState(mediaTypes, searchText, libraryFilter, viewMode) {
+	const state = {
+		mediaTypes: Array.from(mediaTypes),
+		searchText,
+		libraryFilter,
+		viewMode
+	};
+	localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+}
+function restoreSearchState() {
+	try {
+		const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+		if (saved) {
+			const state = JSON.parse(saved);
+			return {
+				mediaTypes: state.mediaTypes ? new Set(state.mediaTypes) : /* @__PURE__ */ new Set(),
+				searchText: state.searchText ?? "",
+				libraryFilter: state.libraryFilter ?? "all",
+				viewMode: state.viewMode
+			};
+		}
+	} catch {}
+	return {
+		mediaTypes: /* @__PURE__ */ new Set(["track"]),
+		searchText: "",
+		libraryFilter: "all"
+	};
+}
+function cycleLibraryFilter(current) {
+	if (current === "all") return "library";
+	return current === "library" ? "non-library" : "all";
+}
+async function toggleMassItemProperty(svc, configEntryId, item, kind) {
+	if (kind === "favorite" ? item.favorite : item.inLibrary) return kind === "favorite" ? svc.removeFromFavorites(configEntryId, item.uri, item.mediaType, item.itemId, item.provider) : svc.removeFromLibrary(configEntryId, item.uri, item.mediaType, item.itemId, item.provider);
+	return kind === "favorite" ? svc.addToFavorites(configEntryId, item) : svc.addToLibrary(configEntryId, item.uri);
+}
+var ALL_SEARCH_TYPES = [
+	"track",
+	"artist",
+	"album",
+	"playlist",
+	"radio",
+	"podcast"
+];
+function getAllowedMediaTypes(config) {
+	const allowed = [...new Set((config.showOnlyMediaTypes ?? []).filter((type) => ALL_SEARCH_TYPES.includes(type)))];
+	return allowed.length > 0 ? allowed : ALL_SEARCH_TYPES;
+}
+async function performMassSearch(svc, configEntryId, searchText, mediaTypes, libraryFilter, searchLimit, allowedTypes = ALL_SEARCH_TYPES) {
+	const selected = Array.from(mediaTypes).filter((type) => allowedTypes.includes(type));
+	const typesToSearch = selected.length > 0 ? selected : allowedTypes;
+	return svc.searchMultipleTypes(configEntryId, searchText.trim(), typesToSearch, searchLimit, libraryFilter);
+}
+// node_modules/lit-html/directive.js
+/**
+* @license
+* Copyright 2017 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
+var t$1 = {
+	ATTRIBUTE: 1,
+	CHILD: 2,
+	PROPERTY: 3,
+	BOOLEAN_ATTRIBUTE: 4,
+	EVENT: 5,
+	ELEMENT: 6
+};
+var e$2 = (t) => (...e) => ({
+	_$litDirective$: t,
+	values: e
+});
+var i$4 = class {
+	constructor(t) {}
+	get _$AU() {
+		return this._$AM._$AU;
+	}
+	_$AT(t, e, i) {
+		this._$Ct = t, this._$AM = e, this._$Ci = i;
+	}
+	_$AS(t, e) {
+		return this.update(t, e);
+	}
+	update(t, e) {
+		return this.render(...e);
+	}
+};
+// node_modules/lit-html/directives/style-map.js
+/**
+* @license
+* Copyright 2018 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/ var n$4 = "important";
+var i$3 = " !" + n$4;
+var o$1 = e$2(class extends i$4 {
+	constructor(t) {
+		if (super(t), t.type !== t$1.ATTRIBUTE || "style" !== t.name || t.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
+	}
+	render(t) {
+		return Object.keys(t).reduce((e, r) => {
+			const s = t[r];
+			return null == s ? e : e + `${r = r.includes("-") ? r : r.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g, "-$&").toLowerCase()}:${s};`;
+		}, "");
+	}
+	update(e, [r]) {
+		const { style: s } = e.element;
+		if (void 0 === this.ft) return this.ft = new Set(Object.keys(r)), this.render(r);
+		for (const t of this.ft) r[t] ?? (this.ft.delete(t), t.includes("-") ? s.removeProperty(t) : s[t] = null);
+		for (const t in r) {
+			const e = r[t];
+			if (null != e) {
+				this.ft.add(t);
+				const r = "string" == typeof e && e.endsWith(i$3);
+				t.includes("-") || r ? s.setProperty(t, r ? e.slice(0, -11) : e, r ? n$4 : "") : s[t] = e;
+			}
+		}
+		return E;
+	}
+});
+// src/utils/media-browse-utils.ts
+function findMatchingCustomFavorite(customFavorites, mediaContentId, playerId) {
+	if (!customFavorites || !mediaContentId) return;
+	const keys = playerId ? [playerId, "all"] : Object.keys(customFavorites);
+	for (const key of keys) for (const favorite of customFavorites[key] ?? []) {
+		if (favorite.media_content_id === mediaContentId) return favorite;
+		if (favorite.contentIdRegexpForUseAs) try {
+			if (new RegExp(favorite.contentIdRegexpForUseAs).test(mediaContentId)) return favorite;
+		} catch {
+			continue;
+		}
+	}
+}
+var DEFAULT_MEDIA_THUMBNAIL = "data:image/png;base64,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";
+function hasItemsWithImage(items) {
+	return items.some((item) => item.thumbnail);
+}
+function getValueFromKeyIgnoreSpecialChars(customFavoriteThumbnails, currentTitle) {
+	for (const title in customFavoriteThumbnails) if (removeSpecialChars(title) === removeSpecialChars(currentTitle)) return customFavoriteThumbnails[title];
+}
+function getThumbnail(mediaItem, config, itemsWithImage) {
+	const favoritesConfig = config.mediaBrowser?.favorites ?? {};
+	const overrides = config.player?.artwork?.overrides;
+	let thumbnail = (overrides ? findMatchingOverride(overrides, {
+		media_title: mediaItem.title,
+		media_content_id: mediaItem.media_content_id
+	}, mediaItem.thumbnail) : void 0)?.imageUrl ?? getValueFromKeyIgnoreSpecialChars(favoritesConfig.customThumbnails, mediaItem.title) ?? mediaItem.thumbnail;
+	if (!thumbnail) {
+		thumbnail = getValueFromKeyIgnoreSpecialChars(favoritesConfig.customThumbnailsIfMissing, mediaItem.title);
+		if (itemsWithImage && !thumbnail) thumbnail = favoritesConfig.customThumbnailsIfMissing?.["default"] || DEFAULT_MEDIA_THUMBNAIL;
+	} else if (thumbnail?.match(/https:\/\/brands\.home-assistant\.io\/.+\/logo.png/)) thumbnail = thumbnail?.replace("logo.png", "icon.png");
+	return thumbnail || "";
+}
+function removeSpecialChars(str) {
+	return str.replace(/[^a-zA-Z0-9 ]/g, "");
+}
+function indexOfWithoutSpecialChars(array, str) {
+	let result = -1;
+	array.forEach((value, index) => {
+		if (removeSpecialChars(value) === removeSpecialChars(str)) result = index;
+	});
+	return result;
+}
+function stringContainsAnyItemInArray(array, str) {
+	return !!array.find((value) => str.includes(value));
+}
+var IGNORED_MEDIA_SOURCES = [
+	"media-source://tts",
+	"media-source://camera",
+	"media-source://image",
+	"media-source://image_upload"
+];
+function filterOutIgnoredMediaSources(items, filter) {
+	let filtered = items.filter((item) => !IGNORED_MEDIA_SOURCES.some((src) => item.media_content_id?.startsWith(src)));
+	if (filter?.showOnlyItems && filter.showOnlyItems.length > 0) {
+		const showOnlyLower = filter.showOnlyItems.map((s) => s.toLowerCase());
+		filtered = filtered.filter((item) => item.title && showOnlyLower.includes(item.title.toLowerCase()));
+	} else if (filter?.hideItems && filter.hideItems.length > 0) {
+		const hideItemsLower = filter.hideItems.map((s) => s.toLowerCase());
+		filtered = filtered.filter((item) => !item.title || !hideItemsLower.includes(item.title.toLowerCase()));
+	}
+	return filtered;
+}
+function getGridItemSize(_itemsPerRow, isPortrait) {
+	return {
+		width: "100px",
+		height: isPortrait ? "180px" : "150px"
+	};
+}
+function itemsWithFallbacks(mediaPlayerItems, config) {
+	const itemsWithImage = hasItemsWithImage(mediaPlayerItems);
+	return mediaPlayerItems.map((item) => {
+		const thumbnail = getThumbnail(item, config, itemsWithImage);
+		return {
+			...item,
+			thumbnail
+		};
+	});
+}
+function stopListActivation(event) {
+	if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+}
+function renderFavoritesItem(item, showTitle = true, titleColor, titleBgColor) {
+	const titleStyle = o$1({
+		color: titleColor ?? "",
+		backgroundColor: titleBgColor ?? ""
+	});
+	const thumbnailStyle = item.thumbnail ? `background-image: url("${item.thumbnail}")` : "";
+	return b`
+    <div class="thumbnail" ?hidden=${!item.thumbnail} style=${thumbnailStyle}></div>
+    <div class="title" ?hidden=${!showTitle} style=${titleStyle}>${item.title}</div>
+  `;
+}
+var NON_PROVIDER_SCHEMES = /* @__PURE__ */ new Set([
+	"library",
+	"media-source",
+	"http",
+	"https",
+	"tts",
+	"camera",
+	"image",
+	"image_upload"
+]);
+/**
+* Display lines for a browse item. Browse items only carry a title, so the
+* second line is parsed from "Artist - Title" titles (as in the queue) and
+* the provider from the content id/type uri scheme (spotify://, ...).
+* Library and media-source ids carry no provider, so none is shown.
+*/
+function browseItemDisplay(item, options) {
+	let title = item.title;
+	let subtitle;
+	const isTrackOrAlbum = item.media_class === "track" || item.media_class === "album" || item.media_content_type === "track" || item.media_content_type === "album" || item.media_content_type?.endsWith("://track") || item.media_content_type?.endsWith("://album");
+	if (options.twoLineItems && isTrackOrAlbum) {
+		const separatorIndex = title.indexOf(" - ");
+		if (separatorIndex > 0) {
+			subtitle = title.slice(0, separatorIndex).trim() || void 0;
+			title = title.slice(separatorIndex + 3).trim();
+		}
+	}
+	let provider;
+	if (options.showProvider) for (const uri of [item.media_content_id, item.media_content_type]) {
+		const scheme = uri?.split("://")[0];
+		if (scheme && uri?.includes("://") && !NON_PROVIDER_SCHEMES.has(scheme)) {
+			provider = providerLabel(scheme);
+			break;
+		}
+	}
+	return {
+		title,
+		subtitle,
+		provider
+	};
+}
+/**
+* The configured media browser start page, if usable. Same shape as the
+* shortcut config; media_content_id and media_content_type are required,
+* name is shown as the header title. When set, it wins over the start
+* page saved in localStorage via the "Set as start page" button.
+*/
+function validStartPage(startPage) {
+	return startPage?.media_content_id && startPage?.media_content_type ? startPage : void 0;
+}
+// src/sections/player/player-artwork-utils.ts
+function matchesString(value, expected) {
+	return !!value && value === expected;
+}
+function matchesRegexp(value, pattern) {
+	if (!value || !pattern) return false;
+	try {
+		return new RegExp(pattern).test(value);
+	} catch {
+		return false;
+	}
+}
+function findMatchingOverride(overrides, attrs, entityImage) {
+	let override = overrides.find((value) => matchesString(attrs.media_title, value.mediaTitleEquals) || matchesString(attrs.media_artist, value.mediaArtistEquals) || matchesString(attrs.media_album_name, value.mediaAlbumNameEquals) || matchesString(attrs.media_channel, value.mediaChannelEquals) || matchesString(attrs.media_content_id, value.mediaContentIdEquals) || matchesString(attrs.app_name, value.appNameEquals) || matchesString(attrs.source, value.sourceEquals) || matchesString(attrs.app_id, value.appIdEquals) || matchesRegexp(attrs.media_title, value.mediaTitleRegexp) || matchesRegexp(attrs.media_artist, value.mediaArtistRegexp) || matchesRegexp(attrs.media_album_name, value.mediaAlbumNameRegexp) || matchesRegexp(attrs.media_channel, value.mediaChannelRegexp) || matchesRegexp(attrs.media_content_id, value.mediaContentIdRegexp) || matchesRegexp(attrs.app_name, value.appNameRegexp) || matchesRegexp(attrs.source, value.sourceRegexp) || matchesRegexp(attrs.app_id, value.appIdRegexp));
+	if (!override) override = overrides.find((value) => !entityImage && value.ifMissing);
+	return override;
+}
+function findArtworkOverride(store, entityImage) {
+	const overrides = store.config.player?.artwork?.overrides;
+	if (!overrides) return;
+	const { media_title, media_artist, media_album_name, media_content_id, media_channel, app_name, source, app_id } = store.activePlayer.attributes;
+	return findMatchingOverride(overrides, {
+		media_title,
+		media_artist,
+		media_album_name,
+		media_content_id,
+		media_channel,
+		app_name,
+		source,
+		app_id
+	}, entityImage);
+}
+function getArtworkImage(store, resolvedImageUrl) {
+	const prefix = store.config.player?.artwork?.hostname || "";
+	const { entity_picture, entity_picture_local, app_id } = store.activePlayer.attributes;
+	let entityImage = entity_picture ? prefix + entity_picture : entity_picture;
+	if (app_id === "music_assistant") entityImage = entity_picture_local ? prefix + entity_picture_local : entity_picture;
+	let sizePercentage = void 0;
+	const override = findArtworkOverride(store, entityImage);
+	if (override?.imageUrl) {
+		if (override.imageUrl.includes("{{")) entityImage = resolvedImageUrl ?? "";
+		else entityImage = override.imageUrl;
+		sizePercentage = override?.sizePercentage ?? sizePercentage;
+	}
+	if (!override) {
+		const matchingFavorite = findMatchingCustomFavorite(store.config.mediaBrowser?.favorites?.customFavorites, store.activePlayer.attributes.media_content_id, store.activePlayer.id);
+		if (matchingFavorite?.useThumbnailAsArtwork && matchingFavorite.thumbnail) entityImage = matchingFavorite.thumbnail;
+	}
+	return {
+		entityImage,
+		sizePercentage
+	};
+}
+function getFallbackImage(store) {
+	return store.config.player?.artwork?.fallback ?? (store.activePlayer.attributes.media_title === "TV" ? "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAAAXNSR0IArs4c6QAAAJZlWElmTU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgExAAIAAAARAAAAWodpAAQAAAABAAAAbAAAAAAAAABiAAAAAQAAAGIAAAABd3d3Lmlua3NjYXBlLm9yZwAAAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAgCgAwAEAAAAAQAAAgAAAAAA+uiskAAAAAlwSFlzAAAPEgAADxIBIZvyMwAAAi1pVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDx4bXA6Q3JlYXRvclRvb2w+d3d3Lmlua3NjYXBlLm9yZzwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj45ODwvdGlmZjpZUmVzb2x1dGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6WFJlc29sdXRpb24+OTg8L3RpZmY6WFJlc29sdXRpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgrH52sKAAA/4klEQVR4Ae3dCZAc13nY8dfHzOwNYAHiJAACIMAD4iFRlE3JsSSrSrLiWLEdQ7FNy5KllBLHRcV27NiupFKoVBLfsUNVJVVWJNqMFCuCY7ssu2jZkgWVbFG2RJGmSIgkTuIGcew1uztHH/m+Hiw0A+wxs9Mz093zb2mJObpfv/frmXlfv379njEsCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggkAgBKxG5IBMI9JnA29520L3zzbn1VjW3xbeDET8IQjNgT7rF0oWP//bBCeEIM0ZifehnD67zRga22BWzRn54bCewi2GueuHYV6pXDx8+6GWsvBQHgcQLEAAk/hCRwawJ/MQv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AQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBGIQ+P9v6JX0ZgeS/gAAAABJRU5ErkJggg==" : "data:image/png;base64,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AQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAIEGFvj/AdpNbG+v3HHWAAAAAElFTkSuQmCC");
+}
+function getBackgroundImage(store, imageLoaded, resolvedImageUrl) {
+	const image = getArtworkImage(store, resolvedImageUrl);
+	if (image?.entityImage && imageLoaded) {
+		const sizeStyle = image.sizePercentage ? `; background-size: ${image.sizePercentage}%` : "";
+		return `background-image: url("${image.entityImage}")${sizeStyle}`;
+	}
+	return `background-image: url("${getFallbackImage(store)}")`;
+}
+function getBackgroundImageUrl(store, imageLoaded, resolvedImageUrl) {
+	const image = getArtworkImage(store, resolvedImageUrl);
+	if (image?.entityImage && imageLoaded) return `url("${image.entityImage}")`;
+	return `url("${getFallbackImage(store)}")`;
+}
+function getArtworkStyle(store, imageLoaded, resolvedImageUrl) {
+	const { minHeight = 5, borderRadius = 0 } = store.config.player?.artwork ?? {};
+	const bg = getBackgroundImage(store, imageLoaded, resolvedImageUrl);
+	if (borderRadius > 0) return `${bg}; border-radius: ${borderRadius}px; background-size: cover; aspect-ratio: 1; height: 100%; max-height: 50vh; width: auto; margin: 0 auto;`;
+	return `${bg}; min-height: ${minHeight}rem`;
+}
+// src/types.ts
 var Section = /* @__PURE__ */ function(Section) {
 	Section["GROUPS"] = "groups";
 	Section["MEDIA_BROWSER"] = "media browser";
@@ -1122,18 +1358,15 @@ var Section = /* @__PURE__ */ function(Section) {
 	return Section;
 }({});
 var MASS_QUEUE_NOT_INSTALLED = "MASS_QUEUE_NOT_INSTALLED";
-//#endregion
-//#region src/upstream/data/entity.ts
+// src/upstream/data/entity.ts
 var isUnavailableState = (state) => {
 	return state === "unavailable" || state === "unknown" || !state;
 };
-//#endregion
-//#region src/upstream/data/tts.ts
+// src/upstream/data/tts.ts
 var isTTSMediaSource = (mediaContentId) => {
 	return mediaContentId?.startsWith("media-source://tts/") ?? false;
 };
-//#endregion
-//#region src/upstream/data/media-player.ts
+// src/upstream/data/media-player.ts
 var MediaPlayerEntityFeature = /* @__PURE__ */ function(MediaPlayerEntityFeature) {
 	MediaPlayerEntityFeature[MediaPlayerEntityFeature["PAUSE"] = 1] = "PAUSE";
 	MediaPlayerEntityFeature[MediaPlayerEntityFeature["SEEK"] = 2] = "SEEK";
@@ -1257,8 +1490,7 @@ var browseMediaPlayer = (hass, entityId, mediaContentId, mediaContentType) => ha
 	media_content_id: mediaContentId,
 	media_content_type: mediaContentType
 });
-//#endregion
-//#region src/utils/utils.ts
+// src/utils/utils.ts
 function getSpeakerList(mainPlayer, predefinedGroups = []) {
 	const playerIds = mainPlayer.members.map((member) => member.id).sort();
 	if (predefinedGroups?.length) {
@@ -1363,16 +1595,17 @@ function findPlayer(mediaPlayers, playerId) {
 function delay(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.124.0/helpers/decorate.js
+function iconButtonStyle(height, size = height) {
+	return [height ? `height: ${height}rem;` : "", size ? `--icon-button-size: ${size}rem;--icon-size: ${size * .75}rem;` : ""].join("");
+}
+// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
 function __decorate$1(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 }
-//#endregion
-//#region src/components/icon-button.ts
+// src/components/icon-button.ts
 var IconButton = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -1380,9 +1613,9 @@ var IconButton = class extends i$5 {
 		this.title = "";
 	}
 	render() {
-		return x`
-      <button ?disabled=${this.disabled} title=${this.title || E} aria-label=${this.title || E}>
-        ${this.path ? x`<ha-svg-icon .path=${this.path}></ha-svg-icon>` : x`<slot></slot>`}
+		return b`
+      <button ?disabled=${this.disabled} title=${this.title || A} aria-label=${this.title || A}>
+        ${this.path ? b`<ha-svg-icon .path=${this.path}></ha-svg-icon>` : b`<slot></slot>`}
       </button>
     `;
 	}
@@ -1433,6 +1666,10 @@ var IconButton = class extends i$5 {
       button:active::before {
         opacity: 0.12;
       }
+      button:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: -2px;
+      }
       button:disabled {
         cursor: default;
         opacity: 0.38;
@@ -1460,8 +1697,7 @@ __decorate$1([n$5({
 __decorate$1([n$5({ reflect: true })], IconButton.prototype, "selected", void 0);
 __decorate$1([n$5()], IconButton.prototype, "title", void 0);
 customElements.define("sonos-icon-button", IconButton);
-//#endregion
-//#region src/sections/player/player-favorite-button.ts
+// src/sections/player/player-favorite-button.ts
 var PlayerFavoriteButton = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -1496,7 +1732,7 @@ var PlayerFavoriteButton = class extends i$5 {
 		const isMusicAssistant = this.store.hassService.musicAssistantService.isMusicAssistantPlayer(this.store.activePlayer);
 		const favoriteClass = `favorite-button ${this.isFavorite ? "is-favorite" : ""} ${this.favoriteLoading ? "loading" : ""}`;
 		const favoriteTitle = this.isFavorite ? "Remove from favorites" : "Add to favorites";
-		return x`
+		return b`
       <sonos-icon-button
         class=${favoriteClass}
         ?hidden=${!isMusicAssistant}
@@ -1517,9 +1753,6 @@ var PlayerFavoriteButton = class extends i$5 {
       [hidden] {
         display: none !important;
       }
-      .favorite-button.is-favorite {
-        color: var(--accent-color);
-      }
       .favorite-button.loading {
         opacity: 0.5;
       }
@@ -1530,8 +1763,7 @@ __decorate$1([n$5({ attribute: false })], PlayerFavoriteButton.prototype, "store
 __decorate$1([r$3()], PlayerFavoriteButton.prototype, "isFavorite", void 0);
 __decorate$1([r$3()], PlayerFavoriteButton.prototype, "favoriteLoading", void 0);
 customElements.define("sonos-player-favorite-button", PlayerFavoriteButton);
-//#endregion
-//#region src/sections/player/player-controls.ts
+// src/sections/player/player-controls.ts
 var PlayerControls = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -1559,20 +1791,20 @@ var PlayerControls = class extends i$5 {
 		};
 	}
 	render() {
-		const { stopInsteadOfPause, volumeEntityId, controlsColor, controlsLargeIcons, showVolumeUpAndDownButtons, hideControlShuffleButton, hideControlPrevTrackButton, showFastForwardAndRewindButtons, hideControlNextTrackButton, hideControlRepeatButton, showBrowseMediaButton, hideVolume } = this.store.config.player ?? {};
+		const { stopInsteadOfPause, volumeEntityId, controlsColor, controlsLargeIcons, showVolumeUpAndDownButtons, hideControlFavoriteButton, hideControlShuffleButton, hideControlPrevTrackButton, showFastForwardAndRewindButtons, hideControlNextTrackButton, hideControlRepeatButton, showBrowseMediaButton, hideVolume } = this.store.config.player ?? {};
 		const playing = this.store.activePlayer.isPlaying();
 		const playPauseIcon = playing ? stopInsteadOfPause ? mdiStopCircle : mdiPauseCircle : mdiPlayCircle;
 		const playPauseHandler = playing ? this.pauseOrStop : this.play;
 		const volumePlayer = this.getVolumePlayer();
 		const updateMemberVolumes = !volumeEntityId;
 		const hidePower = this.store.hidePower(true) === true;
-		return x`
-      <div class="main" id="mediaControls" style=${(controlsColor ? `--controls-color: ${controlsColor}` : "") || E}>
+		return b`
+      <div class="main" id="mediaControls" style=${(controlsColor ? `--controls-color: ${controlsColor}` : "") || A}>
         <div class="icons ${controlsLargeIcons ? "large-icons" : ""}">
           <div class="flex-1">
-            <sonos-player-favorite-button .store=${this.store}></sonos-player-favorite-button>
+            <sonos-player-favorite-button ?hidden=${!!hideControlFavoriteButton} .store=${this.store}></sonos-player-favorite-button>
           </div>
-          <sonos-icon-button ?hidden=${!showVolumeUpAndDownButtons} @click=${this.volDown} .path=${mdiVolumeMinus}></sonos-icon-button>
+          <sonos-icon-button ?hidden=${!showVolumeUpAndDownButtons} @click=${this.volDown} .path=${mdiVolumeMinus} title="Decrease volume"></sonos-icon-button>
           <sonos-shuffle ?hidden=${!!hideControlShuffleButton} .store=${this.store}></sonos-shuffle>
           <sonos-icon-button ?hidden=${!!hideControlPrevTrackButton} @click=${this.prev} .path=${mdiSkipPrevious}></sonos-icon-button>
           <sonos-icon-button ?hidden=${!showFastForwardAndRewindButtons} @click=${this.rewind} .path=${mdiRewind}></sonos-icon-button>
@@ -1580,7 +1812,7 @@ var PlayerControls = class extends i$5 {
           <sonos-icon-button ?hidden=${!showFastForwardAndRewindButtons} @click=${this.fastForward} .path=${mdiFastForward}></sonos-icon-button>
           <sonos-icon-button ?hidden=${!!hideControlNextTrackButton} @click=${this.next} .path=${mdiSkipNext}></sonos-icon-button>
           <sonos-repeat ?hidden=${!!hideControlRepeatButton} .store=${this.store}></sonos-repeat>
-          <sonos-icon-button ?hidden=${!showVolumeUpAndDownButtons} @click=${this.volUp} .path=${mdiVolumePlus}></sonos-icon-button>
+          <sonos-icon-button ?hidden=${!showVolumeUpAndDownButtons} @click=${this.volUp} .path=${mdiVolumePlus} title="Increase volume"></sonos-icon-button>
           <div class="flex-1">
             <sonos-icon-button
               class="browse-button"
@@ -1621,6 +1853,9 @@ var PlayerControls = class extends i$5 {
         display: flex;
         align-items: center;
       }
+      .icons:first-child {
+        color: var(--secondary-text-color);
+      }
       .icons * {
         color: var(--controls-color, inherit);
       }
@@ -1628,6 +1863,7 @@ var PlayerControls = class extends i$5 {
         display: none !important;
       }
       .big-icon {
+        color: var(--controls-color, var(--primary-color));
         --icon-button-size: 5rem;
         --icon-size: 5rem;
       }
@@ -1653,41 +1889,33 @@ var PlayerControls = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], PlayerControls.prototype, "store", void 0);
 customElements.define("sonos-player-controls", PlayerControls);
-//#endregion
-//#region node_modules/lit-html/directive-helpers.js
+// node_modules/lit-html/directive-helpers.js
 /**
 * @license
 * Copyright 2020 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
-*/ var { I: t } = Z, i$2 = (o) => null === o || "object" != typeof o && "function" != typeof o, f$1 = (o) => void 0 === o.strings, s$2 = () => document.createComment(""), r$2 = (o, i, n) => {
-	const e = o._$AA.parentNode, l = void 0 === i ? o._$AB : i._$AA;
-	if (void 0 === n) n = new t(e.insertBefore(s$2(), l), e.insertBefore(s$2(), l), o, o.options);
+*/ var { I: t } = j$1, i$2 = (o) => o, n$3 = (o) => null === o || "object" != typeof o && "function" != typeof o, r$2 = (o) => void 0 === o.strings, s$2 = () => document.createComment(""), v = (o, n, e) => {
+	const l = o._$AA.parentNode, d = void 0 === n ? o._$AB : n._$AA;
+	if (void 0 === e) e = new t(l.insertBefore(s$2(), d), l.insertBefore(s$2(), d), o, o.options);
 	else {
-		const t = n._$AB.nextSibling, i = n._$AM, c = i !== o;
+		const t = e._$AB.nextSibling, n = e._$AM, c = n !== o;
 		if (c) {
 			let t;
-			n._$AQ?.(o), n._$AM = o, void 0 !== n._$AP && (t = o._$AU) !== i._$AU && n._$AP(t);
+			e._$AQ?.(o), e._$AM = o, void 0 !== e._$AP && (t = o._$AU) !== n._$AU && e._$AP(t);
 		}
-		if (t !== l || c) {
-			let o = n._$AA;
+		if (t !== d || c) {
+			let o = e._$AA;
 			for (; o !== t;) {
-				const t = o.nextSibling;
-				e.insertBefore(o, l), o = t;
+				const t = i$2(o).nextSibling;
+				i$2(l).insertBefore(o, d), o = t;
 			}
 		}
 	}
-	return n;
-}, v = (o, t, i = o) => (o._$AI(t, i), o), u$1 = {}, m$1 = (o, t = u$1) => o._$AH = t, p = (o) => o._$AH, M = (o) => {
-	o._$AP?.(!1, !0);
-	let t = o._$AA;
-	const i = o._$AB.nextSibling;
-	for (; t !== i;) {
-		const o = t.nextSibling;
-		t.remove(), t = o;
-	}
+	return e;
+}, u$1 = (o, t, i = o) => (o._$AI(t, i), o), m$1 = {}, p = (o, t = m$1) => o._$AH = t, M = (o) => o._$AH, h$2 = (o) => {
+	o._$AR(), o._$AA.remove();
 };
-//#endregion
-//#region node_modules/lit-html/async-directive.js
+// node_modules/lit-html/async-directive.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -1697,13 +1925,15 @@ customElements.define("sonos-player-controls", PlayerControls);
 	if (void 0 === e) return !1;
 	for (const i of e) i._$AO?.(t, !1), s$1(i, t);
 	return !0;
-}, o = (i) => {
+};
+var o = (i) => {
 	let t, e;
 	do {
 		if (void 0 === (t = i._$AM)) break;
 		e = t._$AN, e.delete(i), i = t;
 	} while (0 === e?.size);
-}, r$1 = (i) => {
+};
+var r$1 = (i) => {
 	for (let t; t = i._$AM; i = t) {
 		let e = t._$AN;
 		if (void 0 === e) t._$AN = e = /* @__PURE__ */ new Set();
@@ -1734,7 +1964,7 @@ var f = class extends i$4 {
 		i !== this.isConnected && (this.isConnected = i, i ? this.reconnected?.() : this.disconnected?.()), t && (s$1(this, i), o(this));
 	}
 	setValue(t) {
-		if (f$1(this._$Ct)) this._$Ct._$AI(t, this);
+		if (r$2(this._$Ct)) this._$Ct._$AI(t, this);
 		else {
 			const i = [...this._$Ct._$AH];
 			i[this._$Ci] = t, this._$Ct._$AI(i, this, 0);
@@ -1743,8 +1973,12 @@ var f = class extends i$4 {
 	disconnected() {}
 	reconnected() {}
 };
-//#endregion
-//#region node_modules/lit-html/directives/private-async-helpers.js
+// node_modules/lit-html/directives/private-async-helpers.js
+/**
+* @license
+* Copyright 2021 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
 var s = class {
 	constructor(t) {
 		this.G = t;
@@ -1767,25 +2001,25 @@ var i$1 = class {
 		return this.Y;
 	}
 	pause() {
-		this.Y ??= new Promise(((t) => this.Z = t));
+		this.Y ??= new Promise((t) => this.Z = t);
 	}
 	resume() {
 		this.Z?.(), this.Y = this.Z = void 0;
 	}
 };
-//#endregion
-//#region node_modules/lit-html/directives/until.js
+// node_modules/lit-html/directives/until.js
 /**
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
-*/ var n$1 = (t) => !i$2(t) && "function" == typeof t.then, h = 1073741823;
+*/ var n$1 = (t) => !n$3(t) && "function" == typeof t.then;
+var h = 0x3fffffff;
 var c$1 = class extends f {
 	constructor() {
 		super(...arguments), this._$Cwt = h, this._$Cbt = [], this._$CK = new s(this), this._$CX = new i$1();
 	}
 	render(...s) {
-		return s.find(((t) => !n$1(t))) ?? T;
+		return s.find((t) => !n$1(t)) ?? E;
 	}
 	update(s, i) {
 		const e = this._$Cbt;
@@ -1796,16 +2030,16 @@ var c$1 = class extends f {
 		for (let t = 0; t < i.length && !(t > this._$Cwt); t++) {
 			const s = i[t];
 			if (!n$1(s)) return this._$Cwt = t, s;
-			t < r && s === e[t] || (this._$Cwt = h, r = 0, Promise.resolve(s).then((async (t) => {
+			t < r && s === e[t] || (this._$Cwt = h, r = 0, Promise.resolve(s).then(async (t) => {
 				for (; c.get();) await c.get();
 				const i = o.deref();
 				if (void 0 !== i) {
 					const e = i._$Cbt.indexOf(s);
 					e > -1 && e < i._$Cwt && (i._$Cwt = e, i.setValue(t));
 				}
-			})));
+			}));
 		}
-		return T;
+		return E;
 	}
 	disconnected() {
 		this._$CK.disconnect(), this._$CX.pause();
@@ -1815,8 +2049,7 @@ var c$1 = class extends f {
 	}
 };
 var m = e$2(c$1);
-//#endregion
-//#region node_modules/lit-html/directives/when.js
+// node_modules/lit-html/directives/when.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -1825,14 +2058,13 @@ var m = e$2(c$1);
 function n(n, r, t) {
 	return n ? r(n) : t?.(n);
 }
-//#endregion
-//#region src/sections/player/player-header.ts
+// src/sections/player/player-header.ts
 var PlayerHeader = class extends i$5 {
 	render() {
 		const { headerEntityFontSize, headerSongFontSize, hideEntityName, hideArtistAlbum, showAudioInputFormat } = this.store.config.player ?? {};
 		const entityStyle = headerEntityFontSize ? { fontSize: `${headerEntityFontSize}rem` } : {};
 		const songStyle = headerSongFontSize ? { fontSize: `${headerSongFontSize}rem` } : {};
-		return x` <div class="info">
+		return b` <div class="info">
       <div class="entity" style=${o$1(entityStyle)} ?hidden=${!!hideEntityName}>
         ${getSpeakerList(this.store.activePlayer, this.store.predefinedGroups)}
       </div>
@@ -1857,7 +2089,7 @@ var PlayerHeader = class extends i$5 {
 	}
 	async getAudioInputFormat() {
 		const audioInputFormat = (await this.store.hassService.getRelatedEntities(this.store.activePlayer, "sensor")).find((sensor) => sensor.entity_id.includes("audio_input_format"));
-		return audioInputFormat && audioInputFormat.state && audioInputFormat.state !== "No audio" ? x`<span class="audio-input-format">${audioInputFormat.state}</span>` : "";
+		return audioInputFormat && audioInputFormat.state && audioInputFormat.state !== "No audio" ? b`<span class="audio-input-format">${audioInputFormat.state}</span>` : "";
 	}
 	static get styles() {
 		return i$8`
@@ -1879,7 +2111,7 @@ var PlayerHeader = class extends i$5 {
         text-overflow: ellipsis;
         font-size: calc(var(--sonos-font-size, 1rem) * 1.15);
         font-weight: 400;
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
 
       .artist-album {
@@ -1908,8 +2140,7 @@ var PlayerHeader = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], PlayerHeader.prototype, "store", void 0);
 customElements.define("sonos-player-header", PlayerHeader);
-//#endregion
-//#region src/sections/player/player-progress.ts
+// src/sections/player/player-progress.ts
 var PlayerProgress = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -1926,7 +2157,7 @@ var PlayerProgress = class extends i$5 {
 		this.mediaDuration = this.store.activePlayer?.attributes.media_duration || 0;
 		const showProgress = this.mediaDuration > 0;
 		if (showProgress) this.trackProgress();
-		return x`
+		return b`
       <div class="progress" ?hidden=${!showProgress}>
         <span>${convertProgress(this.playingProgress)}</span>
         <div class="bar" @click=${this.handleSeek}>
@@ -1979,7 +2210,7 @@ var PlayerProgress = class extends i$5 {
       }
 
       .progress-bar {
-        background-color: var(--accent-color);
+        background-color: var(--primary-color);
         height: 50%;
         transition: width 0.1s linear;
       }
@@ -1995,38 +2226,42 @@ var convertProgress = (duration) => {
 	return (date.startsWith("00:") ? date.substring(3) : date).replace(/^0(\d)/, "$1");
 };
 customElements.define("sonos-progress", PlayerProgress);
-//#endregion
-//#region src/components/volume.ts
+// src/components/volume.ts
 var Volume = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.updateMembers = true;
 		this.slim = false;
 		this.isPlayer = false;
+		this.showUpDownButtons = false;
 		this.sliderMoving = false;
 		this.startVolumeSliderMoving = 0;
 		this.togglePower = async () => await this.mediaControlService.togglePower(this.player);
+		this.volumeDown = async () => await this.mediaControlService.volumeDown(this.player, this.updateMembers);
+		this.volumeUp = async () => await this.mediaControlService.volumeUp(this.player, this.updateMembers);
 	}
 	render() {
 		this.config = this.store.config;
 		this.playerConfig = this.config.player ?? {};
 		this.mediaControlService = this.store.mediaControlService;
 		const volume = this.player.getVolume();
-		const max = this.getMax();
+		const dynamicThreshold = Math.max(0, Math.min(this.config.dynamicVolumeSliderThreshold ?? 20, 100));
+		const max = this.getMax(dynamicThreshold);
+		const overThreshold = this.config.dynamicVolumeSlider && volume >= dynamicThreshold;
 		const muteIcon = (this.updateMembers ? this.player.isGroupMuted() : this.player.isMemberMuted()) ? mdiVolumeMute : mdiVolumeHigh;
 		const disabled = this.player.ignoreVolume;
 		const globalSliderHeight = this.config.volumeSliderHeight;
 		const sliderHeight = this.isPlayer ? this.playerConfig.volumeSliderHeight ?? globalSliderHeight : globalSliderHeight;
-		const iconButtonSize = (this.isPlayer ? this.playerConfig.volumeMuteButtonSize : void 0) ?? sliderHeight;
-		const buttonStyle = [sliderHeight ? `height: ${sliderHeight}rem;` : "", iconButtonSize ? `--icon-button-size: ${iconButtonSize}rem;--icon-size: ${iconButtonSize * .75}rem;` : ""].join("");
+		const buttonStyle = iconButtonStyle(sliderHeight, (this.isPlayer ? this.playerConfig.volumeMuteButtonSize : void 0) ?? sliderHeight);
 		const sliderStyle = sliderHeight ? `--control-slider-thickness: ${sliderHeight}rem;` : "";
-		return x`
-      <div class="volume" slim=${this.slim || E}>
+		return b`
+      <div class="volume" slim=${this.slim || A}>
+        ${this.showUpDownButtons ? this.stepButton("down", buttonStyle) : A}
         <sonos-icon-button
           .disabled=${disabled}
           @click=${this.mute}
           .path=${muteIcon}
-          hide=${this.isPlayer && this.playerConfig.hideVolumeMuteButton || E}
+          hide=${this.isPlayer && this.playerConfig.hideVolumeMuteButton || A}
           style=${buttonStyle}
         >
         </sonos-icon-button>
@@ -2037,23 +2272,34 @@ var Volume = class extends i$5 {
             @value-changed=${this.volumeChanged}
             @slider-moved=${this.sliderMoved}
             .disabled=${disabled}
-            class=${this.config.dynamicVolumeSlider && max === 100 ? "over-threshold" : ""}
+            class=${overThreshold ? "over-threshold" : ""}
             style=${sliderStyle}
           ></ha-control-slider>
-          <div class="volume-level" hide=${this.isPlayer && this.playerConfig.hideVolumePercentage || E}>
+          <div class="volume-level" hide=${this.isPlayer && this.playerConfig.hideVolumePercentage || A}>
             <div style="flex: ${volume}">${volume > 0 ? "0%" : ""}</div>
             <div class="percentage">${volume}%</div>
             <div style="flex: ${max - volume};text-align: right">${volume < max ? `${max}%` : ""}</div>
           </div>
         </div>
-        <div class="percentage-slim" hide=${this.slim && E}>${volume}%</div>
+        <div class="percentage-slim" hide=${this.slim && A}>${volume}%</div>
+        ${this.showUpDownButtons ? this.stepButton("up", buttonStyle) : A}
         <sonos-icon-button hide=${this.store.hidePower()} @click=${this.togglePower} .path=${mdiPower} style=${buttonStyle}></sonos-icon-button>
       </div>
     `;
 	}
-	getMax() {
+	stepButton(direction, style) {
+		const name = this.name ?? this.player.name;
+		return b`<sonos-icon-button
+      class="volume-step-button"
+      .disabled=${this.player.ignoreVolume}
+      @click=${direction === "down" ? this.volumeDown : this.volumeUp}
+      .path=${direction === "down" ? mdiVolumeMinus : mdiVolumePlus}
+      style=${style}
+      title=${`${direction === "down" ? "Decrease" : "Increase"} volume for ${name}`}
+    ></sonos-icon-button>`;
+	}
+	getMax(dynamicThreshold) {
 		const volume = this.sliderMoving ? this.startVolumeSliderMoving : this.player.getVolume();
-		const dynamicThreshold = Math.max(0, Math.min(this.config.dynamicVolumeSliderThreshold ?? 20, 100));
 		const dynamicMax = Math.max(0, Math.min(this.config.dynamicVolumeSliderMax ?? 30, 100));
 		return volume < dynamicThreshold && this.config.dynamicVolumeSlider ? dynamicMax : 100;
 	}
@@ -2079,11 +2325,11 @@ var Volume = class extends i$5 {
 	static get styles() {
 		return i$8`
       ha-control-slider {
-        --control-slider-color: var(--accent-color);
+        --control-slider-color: var(--sonos-volume-slider-color, var(--primary-color));
       }
 
       ha-control-slider.over-threshold {
-        --control-slider-color: var(--primary-text-color);
+        --control-slider-color: var(--error-color);
       }
 
       ha-control-slider[disabled] {
@@ -2137,6 +2383,10 @@ var Volume = class extends i$5 {
         height: 40px;
         align-self: start;
       }
+
+      .volume-step-button {
+        flex-shrink: 0;
+      }
     `;
 	}
 };
@@ -2146,39 +2396,56 @@ __decorate$1([n$5({ type: Boolean })], Volume.prototype, "updateMembers", void 0
 __decorate$1([n$5()], Volume.prototype, "volumeClicked", void 0);
 __decorate$1([n$5()], Volume.prototype, "slim", void 0);
 __decorate$1([n$5()], Volume.prototype, "isPlayer", void 0);
+__decorate$1([n$5()], Volume.prototype, "showUpDownButtons", void 0);
+__decorate$1([n$5()], Volume.prototype, "name", void 0);
 __decorate$1([r$3()], Volume.prototype, "sliderMoving", void 0);
 __decorate$1([r$3()], Volume.prototype, "startVolumeSliderMoving", void 0);
 function numberFromEvent(e) {
 	return Number.parseInt((e?.target)?.value);
 }
 customElements.define("sonos-volume", Volume);
-//#endregion
-//#region src/sections/player/player-section.ts
+// src/sections/player/player-section.ts
 var Player = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.imageLoaded = false;
+		this.templateGeneration = 0;
 	}
 	render() {
 		this.resolveTemplateImageUrlIfNeeded();
 		this.preloadImageIfNeeded();
-		const { artworkAsBackgroundBlur: blurAmount = 0, artworkAsBackground: artworkAsBackgroundConfig, controlsAndHeaderBackgroundOpacity: backgroundOpacity = .9, backgroundOverlayColor: overlayColor, hideArtwork: hideArtworkConfig, controlsMargin, hideHeader, hideControls } = this.store.config.player ?? {};
+		const { artwork, controlsMargin, hideHeader, hideControls } = this.store.config.player ?? {};
+		const backgroundConfig = typeof artwork?.asBackground === "object" ? artwork.asBackground : {};
+		const blurAmount = backgroundConfig.blur ?? 0;
+		const backgroundOpacity = backgroundConfig.overlayOpacity ?? .9;
+		const overlayColor = backgroundConfig.overlayColor;
+		const hideArtworkConfig = artwork?.hide;
 		const hasRealArtwork = getArtworkImage(this.store, this.resolvedImageUrl).entityImage && this.imageLoaded;
-		const artworkAsBackground = (!!artworkAsBackgroundConfig || blurAmount > 0) && hasRealArtwork;
+		const artworkAsBackground = (!!artwork?.asBackground || blurAmount > 0) && hasRealArtwork;
 		const opacityStyle = `--background-opacity: ${backgroundOpacity}${overlayColor ? `; --background-overlay-color: ${overlayColor}` : ""}`;
 		const containerStyle = artworkAsBackground ? blurAmount > 0 ? `--blur-background-image: ${getBackgroundImageUrl(this.store, this.imageLoaded, this.resolvedImageUrl)}; --blur-amount: ${blurAmount}px; ${opacityStyle}` : `${getBackgroundImage(this.store, this.imageLoaded, this.resolvedImageUrl)}; ${opacityStyle}` : "";
 		const hideArtwork = artworkAsBackground && !blurAmount || !!hideArtworkConfig;
-		const controlsMarginStyle = controlsMargin ? `margin: ${controlsMargin}` : "";
-		return x`
-      <div class="container ${blurAmount > 0 ? "blurred-background" : ""}" style=${containerStyle || E}>
-        <sonos-player-header class="header" background=${artworkAsBackground || E} .store=${this.store} ?hidden=${!!hideHeader}></sonos-player-header>
+		const coverCard = !!backgroundConfig.overlayCoverCard && artworkAsBackground;
+		const controlsMarginStyle = controlsMargin && !coverCard ? `margin: ${controlsMargin}` : "";
+		const sections = this.store.config.sections;
+		const showFooter = !sections || sections.length > 1;
+		const extendToFooter = !!backgroundConfig.extendToFooter && artworkAsBackground && showFooter;
+		const footerHeight = this.store.config.footerHeight || 5;
+		return b`
+      <div class=${[
+			"container",
+			blurAmount > 0 ? "blurred-background" : "",
+			coverCard ? "cover-card" : "",
+			extendToFooter ? "extend-to-footer" : ""
+		].filter(Boolean).join(" ")} style=${[containerStyle, extendToFooter ? `--footer-height: ${footerHeight}rem;` : ""].filter(Boolean).join("; ") || A}>
+        <sonos-player-header class="header" background=${artworkAsBackground || A} .store=${this.store} ?hidden=${!!hideHeader}></sonos-player-header>
         <div class="artwork" ?hidden=${hideArtwork} style=${getArtworkStyle(this.store, this.imageLoaded, this.resolvedImageUrl)}></div>
         <sonos-player-controls
           class="controls"
-          background=${artworkAsBackground || E}
+          background=${artworkAsBackground || A}
           .store=${this.store}
           ?hidden=${!!hideControls}
-          style=${controlsMarginStyle || E}
+          style=${controlsMarginStyle || A}
         ></sonos-player-controls>
       </div>
     `;
@@ -2203,25 +2470,60 @@ var Player = class extends i$5 {
 		};
 		img.src = imageUrl;
 	}
+	updated() {
+		const extendToFooter = !!this.shadowRoot?.querySelector(".container.extend-to-footer");
+		if (extendToFooter !== this.lastExtendToFooter) {
+			this.lastExtendToFooter = extendToFooter;
+			this.dispatchEvent(new CustomEvent("artwork-background-extended", {
+				detail: { extended: extendToFooter },
+				bubbles: true,
+				composed: true
+			}));
+		}
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		this.requestUpdate();
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.unsubscribeTemplate();
+	}
+	unsubscribeTemplate() {
+		this.templateGeneration++;
+		this.templateUnsubscribe?.();
+		this.templateUnsubscribe = void 0;
+		this.lastTemplateUrl = void 0;
+	}
 	resolveTemplateImageUrlIfNeeded() {
+		if (!this.isConnected) return;
 		const override = findArtworkOverride(this.store, this.store.activePlayer.attributes.entity_picture);
 		const templateUrl = override?.imageUrl?.includes("{{") ? override.imageUrl : void 0;
-		if (templateUrl && this.lastTemplateUrl !== templateUrl) {
-			this.lastTemplateUrl = templateUrl;
-			this.store.hassService.renderTemplate(templateUrl, "").then((result) => {
-				this.resolvedImageUrl = result;
-			});
-		} else if (!templateUrl) {
-			this.lastTemplateUrl = void 0;
-			this.resolvedImageUrl = void 0;
+		if (!templateUrl) {
+			if (this.lastTemplateUrl !== void 0) {
+				this.unsubscribeTemplate();
+				this.resolvedImageUrl = void 0;
+			}
+			return;
 		}
+		if (this.lastTemplateUrl === templateUrl) return;
+		this.unsubscribeTemplate();
+		this.lastTemplateUrl = templateUrl;
+		const generation = this.templateGeneration;
+		this.store.hassService.subscribeTemplate(templateUrl, (result) => {
+			if (generation === this.templateGeneration && this.lastTemplateUrl === templateUrl) this.resolvedImageUrl = result;
+		}).then((unsubscribe) => {
+			if (generation === this.templateGeneration && this.lastTemplateUrl === templateUrl) this.templateUnsubscribe = unsubscribe;
+			else unsubscribe();
+		}).catch(() => {
+			if (generation === this.templateGeneration) this.resolvedImageUrl = void 0;
+		});
 	}
 };
 __decorate$1([n$5({ attribute: false })], Player.prototype, "store", void 0);
 __decorate$1([r$3()], Player.prototype, "resolvedImageUrl", void 0);
 __decorate$1([r$3()], Player.prototype, "imageLoaded", void 0);
-//#endregion
-//#region node_modules/lit-html/directives/choose.js
+// node_modules/lit-html/directives/choose.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -2231,11 +2533,205 @@ var r = (r, o, t) => {
 	for (const t of o) if (t[0] === r) return (0, t[1])();
 	return t?.();
 };
-//#endregion
-//#region src/services/music-assistant-service.ts
+// src/utils/music-assistant-uri.ts
+var FAVORITE_MEDIA_TYPES = [
+	"track",
+	"album",
+	"artist",
+	"playlist",
+	"radio",
+	"podcast"
+];
+var NON_MUSIC_ASSISTANT_SCHEMES = /* @__PURE__ */ new Set([
+	"media-source",
+	"http",
+	"https",
+	"tts",
+	"camera",
+	"image",
+	"image_upload"
+]);
+/**
+* The Music Assistant media type of a browse/search uri, when the item
+* can be favourited. Browse items carry no media type field, only a
+* title, media class and a uri like library://playlist/88 or
+* spotify--instance://playlist/<id>, so the uri is the source. Folder
+* ids ("playlists"), Sonos ids and media-source ids return undefined.
+*/
+function getMusicAssistantFavoriteMediaType(uri) {
+	const match = /^([\w-]+):\/\/([^/]+)\/.+$/.exec(uri ?? "");
+	if (!match || NON_MUSIC_ASSISTANT_SCHEMES.has(match[1])) return;
+	return FAVORITE_MEDIA_TYPES.find((mediaType) => mediaType === match[2]);
+}
+var RADIO_MEDIA_TYPES = [
+	"track",
+	"album",
+	"artist",
+	"playlist"
+];
+function canStartMusicAssistantRadio(uri) {
+	const mediaType = getMusicAssistantFavoriteMediaType(uri);
+	return !!mediaType && RADIO_MEDIA_TYPES.includes(mediaType);
+}
+function getMusicAssistantItemIdentity(uri, mediaType) {
+	const match = /^([\w-]+):\/\/([^/]+)\/(.+)$/.exec(uri);
+	if (!match || match[2] !== mediaType) return;
+	return {
+		provider: match[1],
+		item_id: match[3]
+	};
+}
+/**
+* The provider to show for a Music Assistant item. Library items report
+* provider "library"; the real provider is in provider_mappings, and the
+* uri scheme (spotify://, ytmusic://, ...) carries it as a last resort.
+*/
+function resolveMusicAssistantProvider(item) {
+	if (item.provider && item.provider !== "library") return item.provider;
+	const mapped = item.provider_mappings?.find((mapping) => mapping.provider_domain && mapping.provider_domain !== "library");
+	if (mapped) return mapped.provider_domain;
+	const scheme = item.uri?.split("://")[0];
+	return scheme && scheme !== "library" ? scheme : void 0;
+}
+var MAX_COLLECTION_PAGES = 20;
+var COLLECTION_TRACKS_COMMAND = {
+	album: "music/albums/album_tracks",
+	playlist: "music/playlists/playlist_tracks"
+};
+var SPOTIFY_ARTIST_TRACKS_COMMAND = "music/artists/top_tracks";
+async function getSpotifyArtistTracks(sendCommand, { provider, item_id }) {
+	try {
+		const tracks = await sendCommand({
+			provider_instance_id_or_domain: provider,
+			item_id
+		});
+		if (!Array.isArray(tracks)) throw new Error("Invalid Spotify artist tracks response");
+		return tracks.map((track) => ({
+			...track,
+			image: track.image ?? remoteImage(track) ?? remoteImage(track.album)
+		}));
+	} catch (error) {
+		if (error?.message?.includes(`Invalid command: music/artists/top_tracks`)) return;
+		throw error;
+	}
+}
+function remoteImage(item) {
+	return item?.metadata?.images?.find((image) => image.remotely_accessible)?.path;
+}
+async function getMusicAssistantCollectionItems(hass, uri, mediaType, configEntryId) {
+	const service = mediaType === "podcast" ? "get_podcast_episodes" : `get_${mediaType}_tracks`;
+	let items;
+	try {
+		const { response } = await hass.callWS({
+			type: "call_service",
+			domain: "mass_queue",
+			service,
+			service_data: {
+				uri,
+				config_entry_id: configEntryId
+			},
+			return_response: true
+		});
+		items = transformCollectionItems(response, mediaType);
+	} catch (e) {
+		console.error(`Failed to get collection items (${service}):`, e);
+		throw e;
+	}
+	if (items.length !== 500) return {
+		items,
+		truncated: false
+	};
+	const command = COLLECTION_TRACKS_COMMAND[mediaType];
+	const identity = command ? getMusicAssistantItemIdentity(uri, mediaType) : void 0;
+	if (!command || !identity) return {
+		items,
+		truncated: true
+	};
+	try {
+		for (let page = 1; page < MAX_COLLECTION_PAGES; page++) {
+			const tracks = await fetchCollectionPage(hass, command, identity, configEntryId, page * 500);
+			if (!tracks.length) return {
+				items,
+				truncated: false
+			};
+			if (tracks.every((track, index) => track.uri === items[index]?.uri)) return {
+				items,
+				truncated: true
+			};
+			items = [...items, ...tracks];
+			if (tracks.length < 500) return {
+				items,
+				truncated: false
+			};
+		}
+		return {
+			items,
+			truncated: true
+		};
+	} catch (e) {
+		console.warn("Failed to fetch the rest of the collection, showing the first page:", e);
+		return {
+			items,
+			truncated: true
+		};
+	}
+}
+async function fetchCollectionPage(hass, command, identity, configEntryId, offset) {
+	const { response } = await hass.callWS({
+		type: "call_service",
+		domain: "mass_queue",
+		service: "send_command",
+		service_data: {
+			command,
+			data: {
+				item_id: identity.item_id,
+				provider_instance_id_or_domain: identity.provider,
+				limit: 500,
+				offset
+			},
+			config_entry_id: configEntryId
+		},
+		return_response: true
+	});
+	if (!Array.isArray(response.response)) throw new Error(`Invalid ${command} response`);
+	return response.response.map(transformRawCollectionTrack);
+}
+function transformRawCollectionTrack(track) {
+	const artist = track.artists?.map((item) => item.name).filter(Boolean).join(", ");
+	return {
+		title: artist ? `${artist} - ${track.name}` : track.name,
+		subtitle: track.album?.name || void 0,
+		uri: track.uri,
+		mediaType: "track",
+		imageUrl: remoteImage(track) ?? remoteImage(track.album),
+		favorite: track.favorite ?? false,
+		displayProvider: resolveMusicAssistantProvider({ uri: track.uri })
+	};
+}
+function transformCollectionItems(response, mediaType) {
+	const items = mediaType === "podcast" ? response.episodes : response.tracks;
+	if (!Array.isArray(items)) throw new Error(`Invalid ${mediaType} collection response`);
+	return items.map((item) => transformCollectionItem(item, mediaType === "podcast" ? "podcast_episode" : "track"));
+}
+function transformCollectionItem(item, mediaType) {
+	return {
+		title: item.media_artist ? `${item.media_artist} - ${item.media_title}` : item.media_title,
+		subtitle: (mediaType === "podcast_episode" ? item.release_date : item.media_album_name) || void 0,
+		uri: item.media_content_id,
+		mediaType,
+		imageUrl: item.media_image || void 0,
+		favorite: item.favorite ?? false,
+		displayProvider: resolveMusicAssistantProvider({ uri: item.media_content_id })
+	};
+}
+// src/services/music-assistant-service.ts
 var LIBRARY_URI_PREFIX = "library://";
+var sharedCollectionCache = /* @__PURE__ */ new Map();
+var collectionCacheGenerations = /* @__PURE__ */ new Map();
+var collectionCacheEpoch = 0;
 var MusicAssistantService = class {
 	constructor(hass) {
+		this.collectionCache = sharedCollectionCache;
 		this.hass = hass;
 	}
 	/**
@@ -2252,9 +2748,7 @@ var MusicAssistantService = class {
 	* Returns the first found mass_queue integration ID, or null if not found
 	*/
 	async discoverMassQueueConfigEntryId() {
-		const massQueue = (await this.hass.callWS({ type: "config_entries/get" })).find((entry) => entry.domain === "mass_queue" && entry.state === "loaded");
-		if (!massQueue?.entry_id) throw new Error(MASS_QUEUE_NOT_INSTALLED);
-		return massQueue.entry_id;
+		return (await this.hass.callWS({ type: "config_entries/get" })).find((entry) => entry.domain === "mass_queue" && entry.state === "loaded")?.entry_id ?? null;
 	}
 	/**
 	* Get favorites from Music Assistant library
@@ -2264,7 +2758,8 @@ var MusicAssistantService = class {
 		"album",
 		"artist",
 		"playlist",
-		"radio"
+		"radio",
+		"podcast"
 	]) {
 		const allFavorites = [];
 		for (const mediaType of mediaTypes) try {
@@ -2286,6 +2781,42 @@ var MusicAssistantService = class {
 		}
 		return allFavorites;
 	}
+	/**
+	* Uris of the favourites of the given media types. Browse items carry
+	* no favourite flag, so the media browser matches their uri against
+	* this set to show a filled or unfilled heart. Favourites are library
+	* items, so their uri is library://<type>/<id>, which is also how
+	* they appear in the media browser.
+	*/
+	async getFavoriteUris(configEntryId, mediaTypes = [
+		"track",
+		"album",
+		"artist",
+		"playlist",
+		"radio",
+		"podcast"
+	]) {
+		const perType = await Promise.all(mediaTypes.map(async (mediaType) => {
+			try {
+				return ((await this.hass.callWS({
+					type: "call_service",
+					domain: "music_assistant",
+					service: "get_library",
+					service_data: {
+						config_entry_id: configEntryId,
+						favorite: true,
+						media_type: mediaType,
+						limit: 0
+					},
+					return_response: true
+				})).response?.items ?? []).map((item) => item.uri).filter(Boolean);
+			} catch (e) {
+				console.warn(`Failed to get ${mediaType} favorites from Music Assistant:`, e);
+				return [];
+			}
+		}));
+		return new Set(perType.flat());
+	}
 	transformFavoriteItem(item, mediaType) {
 		let title = item.name;
 		if (mediaType === "track" && item.artists?.length) title = `${item.artists.map((a) => a.name).join(", ")} - ${item.name}`;
@@ -2296,6 +2827,11 @@ var MusicAssistantService = class {
 			media_content_type: mediaType,
 			thumbnail,
 			can_play: true,
+			can_expand: [
+				"playlist",
+				"album",
+				"artist"
+			].includes(mediaType),
 			favoriteType: this.getFavoriteTypeLabel(mediaType)
 		};
 	}
@@ -2306,6 +2842,7 @@ var MusicAssistantService = class {
 			case "artist": return "Artists";
 			case "playlist": return "Playlists";
 			case "radio": return "Radio";
+			case "podcast": return "Podcasts";
 			default: return mediaType;
 		}
 	}
@@ -2362,6 +2899,7 @@ var MusicAssistantService = class {
 			case "track": return response.tracks ?? [];
 			case "playlist": return response.playlists ?? [];
 			case "radio": return response.radio ?? [];
+			case "podcast": return response.podcasts ?? [];
 			default: return [];
 		}
 	}
@@ -2380,14 +2918,53 @@ var MusicAssistantService = class {
 			uri: item.uri,
 			mediaType,
 			imageUrl,
-			favorite: item.favorite,
+			favorite: item.favorite ?? false,
 			inLibrary: item.in_library ?? item.uri.startsWith(LIBRARY_URI_PREFIX),
 			itemId: item.item_id,
-			provider: item.provider
+			provider: item.provider,
+			displayProvider: resolveMusicAssistantProvider(item)
 		};
 	}
 	isMusicAssistantPlayer(mediaPlayer) {
 		return mediaPlayer.attributes.platform === "music_assistant";
+	}
+	/**
+	* The Music Assistant integration creates an autoplay switch per player on
+	* the same device as the media_player entity. Find it in the entity
+	* registry by device and translation key, so renamed entity ids (for
+	* example an ma_ prefix) still match.
+	*/
+	getAutoplaySwitchEntityId(mediaPlayer) {
+		if (!this.isMusicAssistantPlayer(mediaPlayer)) return;
+		const entities = this.hass.entities ?? {};
+		const ownerId = this.getQueueOwnerEntityId(mediaPlayer);
+		if (!ownerId) return;
+		const deviceId = entities[ownerId]?.device_id;
+		if (!deviceId) return;
+		return Object.values(entities).find((entry) => entry.device_id === deviceId && entry.platform === "music_assistant" && entry.translation_key === "queue_autoplay")?.entity_id;
+	}
+	/**
+	* The autoplay switch controls the queue owner's queue, so when the
+	* selected player plays another player's queue (grouped), the owner's
+	* switch is the one to toggle. The owner is the Music Assistant player
+	* with the same active_queue that leads its group (or is ungrouped).
+	* Returns undefined when the owner cannot be identified, so the button
+	* hides instead of toggling the wrong queue. With no active queue, the
+	* player's own switch applies.
+	*/
+	getQueueOwnerEntityId(mediaPlayer) {
+		const activeQueue = mediaPlayer.attributes.active_queue;
+		if (!activeQueue) return mediaPlayer.id;
+		const entities = this.hass.entities ?? {};
+		const owners = Object.values(this.hass.states ?? {}).filter((state) => {
+			const groupMembers = state.attributes.group_members;
+			return state.entity_id.startsWith("media_player.") && entities[state.entity_id]?.platform === "music_assistant" && state.attributes.active_queue === activeQueue && (!groupMembers?.length || groupMembers[0] === state.entity_id);
+		});
+		return owners.length === 1 ? owners[0].entity_id : void 0;
+	}
+	async toggleAutoplay(mediaPlayer) {
+		const switchEntityId = this.getAutoplaySwitchEntityId(mediaPlayer);
+		if (switchEntityId) await this.hass.callService("switch", "toggle", { entity_id: switchEntityId });
 	}
 	async getCurrentSongFavorite(mediaPlayer) {
 		try {
@@ -2403,9 +2980,26 @@ var MusicAssistantService = class {
 			return null;
 		}
 	}
+	/**
+	* The Music Assistant integration creates a "favorite current song"
+	* button per player on the same device as the media_player entity.
+	* Find it in the entity registry by device and translation key: the
+	* entity_id is generated from the translated name, so matching
+	* "favorite_current_song" in the entity_id silently fails on
+	* non-English Home Assistant installs (#935). When the translation
+	* key is missing, a single Music Assistant button on the device can
+	* only be this one.
+	*/
+	getFavoriteButtonEntityId(mediaPlayer) {
+		const entities = this.hass.entities ?? {};
+		const deviceId = entities[mediaPlayer.id]?.device_id;
+		if (!deviceId) return;
+		const buttons = Object.values(entities).filter((entry) => entry.device_id === deviceId && entry.platform === "music_assistant" && entry.entity_id.startsWith("button."));
+		return buttons.find((entry) => entry.translation_key === "favorite_current_song")?.entity_id ?? (buttons.length === 1 ? buttons[0].entity_id : void 0);
+	}
 	async favoriteCurrentSong(mediaPlayer) {
 		try {
-			const buttonEntity = await this.findRelatedEntityId(mediaPlayer, "button", "favorite_current_song");
+			const buttonEntity = this.getFavoriteButtonEntityId(mediaPlayer) ?? await this.findRelatedEntityId(mediaPlayer, "button", "favorite_current_song");
 			if (buttonEntity) {
 				await this.hass.callService("button", "press", { entity_id: buttonEntity });
 				return true;
@@ -2418,11 +3012,51 @@ var MusicAssistantService = class {
 	}
 	async unfavoriteCurrentSong(mediaPlayer) {
 		try {
+			const currentItem = await this.getCurrentQueueMediaItem(mediaPlayer);
+			const massQueueConfigEntryId = currentItem ? await this.discoverSingleMassQueueConfigEntryId() : null;
+			if (currentItem?.uri && currentItem.media_type && massQueueConfigEntryId) {
+				if (await this.removeFromFavorites(massQueueConfigEntryId, currentItem.uri, currentItem.media_type, currentItem.item_id, currentItem.provider)) return true;
+			}
 			await this.hass.callService("mass_queue", "unfavorite_current_item", { entity: mediaPlayer.id });
 			return true;
 		} catch (e) {
 			console.warn("Error unfavoriting current song", e);
 			return false;
+		}
+	}
+	/**
+	* The mass_queue entry to send commands to for this player, but only
+	* when association is certain: exactly one loaded Music Assistant
+	* entry and exactly one loaded mass_queue entry. With several Music
+	* Assistant servers, a lone mass_queue entry may belong to another
+	* server than the player's, and a library id resolved there could
+	* remove the wrong favourite. Discovery failure also returns null
+	* so the caller falls back to the entity-targeted mass_queue
+	* service, which routes to the player's own instance.
+	*/
+	async discoverSingleMassQueueConfigEntryId() {
+		try {
+			const entries = await this.hass.callWS({ type: "config_entries/get" });
+			const musicAssistantEntries = entries.filter((entry) => entry.domain === "music_assistant" && entry.state === "loaded");
+			const massQueueEntries = entries.filter((entry) => entry.domain === "mass_queue" && entry.state === "loaded");
+			return musicAssistantEntries.length === 1 && massQueueEntries.length === 1 ? massQueueEntries[0].entry_id : null;
+		} catch (e) {
+			console.warn("Error discovering mass_queue config entry", e);
+			return null;
+		}
+	}
+	async getCurrentQueueMediaItem(mediaPlayer) {
+		try {
+			return (await this.hass.callWS({
+				type: "call_service",
+				domain: "music_assistant",
+				service: "get_queue",
+				target: { entity_id: mediaPlayer.id },
+				return_response: true
+			})).response[mediaPlayer.id]?.current_item?.media_item ?? null;
+		} catch (e) {
+			console.warn("Error getting current queue item", e);
+			return null;
 		}
 	}
 	async getCurrentQueueItemId(mediaPlayer) {
@@ -2441,6 +3075,58 @@ var MusicAssistantService = class {
 		}
 	}
 	async getQueue(mediaPlayer) {
+		try {
+			return await this.getQueueNative(mediaPlayer);
+		} catch (firstError) {
+			console.warn("Native Music Assistant queue read failed, retrying once", firstError);
+			try {
+				return await this.getQueueNative(mediaPlayer);
+			} catch (e) {
+				console.warn("Native Music Assistant queue read failed, falling back to mass_queue", e);
+				return this.getQueueMassQueue(mediaPlayer);
+			}
+		}
+	}
+	/**
+	* Read the whole queue through HA's built-in music_assistant.get_queue,
+	* paging with limit/offset. mass_queue caps its cache at the first 500
+	* items, so queues longer than that were truncated (and queue search
+	* could not reach the rest); the native action has no such cap.
+	*/
+	async getQueueNative(mediaPlayer) {
+		const pageSize = 1e3;
+		const items = [];
+		let queueId;
+		for (let offset = 0;; offset += pageSize) {
+			const queue = (await this.hass.callWS({
+				type: "call_service",
+				domain: "music_assistant",
+				service: "get_queue",
+				service_data: {
+					limit: pageSize,
+					offset
+				},
+				target: { entity_id: mediaPlayer.id },
+				return_response: true
+			})).response?.[mediaPlayer.id];
+			if (!queue || !Array.isArray(queue.queue_items)) throw new Error("No queue_items in music_assistant.get_queue response");
+			if (queueId === void 0) queueId = queue.queue_id;
+			else if (queue.queue_id !== queueId) throw new Error("Music Assistant queue changed while paging");
+			items.push(...queue.queue_items.map((item) => this.mapNativeQueueItem(item)));
+			if (queue.queue_items.length < pageSize || items.length >= queue.items) return items;
+		}
+	}
+	mapNativeQueueItem(item) {
+		const mediaItem = item.media_item;
+		return {
+			title: item.name || mediaItem?.name || "",
+			media_content_id: mediaItem?.uri,
+			media_content_type: mediaItem?.media_type || "track",
+			thumbnail: mediaItem?.image || mediaItem?.album?.image || void 0,
+			queueItemId: item.queue_item_id
+		};
+	}
+	async getQueueMassQueue(mediaPlayer) {
 		try {
 			const queueItems = (await this.hass.callWS({
 				type: "call_service",
@@ -2500,39 +3186,33 @@ var MusicAssistantService = class {
 	/**
 	* Get collection items based on media type
 	*/
-	async getCollectionItems(uri, mediaType, massConfigEntryId) {
-		return this.getCollectionTracks(`get_${mediaType}_tracks`, uri, massConfigEntryId);
+	clearCollectionCache() {
+		this.collectionCache?.clear();
+		collectionCacheEpoch++;
+		collectionCacheGenerations.clear();
 	}
-	async getCollectionTracks(service, uri, massQueueConfigEntryId) {
-		try {
-			const items = (await this.hass.callWS({
-				type: "call_service",
-				domain: "mass_queue",
-				service,
-				service_data: {
-					uri,
-					config_entry_id: massQueueConfigEntryId
-				},
-				return_response: true
-			})).response?.tracks;
-			if (!Array.isArray(items)) return [];
-			return items.map((item) => this.mapCollectionTrack(item));
-		} catch (e) {
-			console.error(`Failed to get collection tracks (${service}):`, e);
-			throw e;
+	getCachedCollectionItems(uri, mediaType, massQueueConfigEntryId) {
+		return this.collectionCache?.get(`${massQueueConfigEntryId}|${mediaType}|${uri}`);
+	}
+	async getCollectionItems(uri, mediaType, massQueueConfigEntryId, refresh = false) {
+		const cacheKey = `${massQueueConfigEntryId}|${mediaType}|${uri}`;
+		const cached = mediaType === "podcast" ? void 0 : this.collectionCache?.get(cacheKey);
+		if (cached && !refresh) return cached;
+		const generation = (collectionCacheGenerations.get(cacheKey) ?? 0) + 1;
+		collectionCacheGenerations.set(cacheKey, generation);
+		const epoch = collectionCacheEpoch;
+		const identity = mediaType === "artist" ? getMusicAssistantItemIdentity(uri, mediaType) : void 0;
+		let result;
+		if (identity && (identity.provider === "spotify" || identity.provider.startsWith("spotify--"))) {
+			const tracks = await getSpotifyArtistTracks((data) => this.sendMassCommand(massQueueConfigEntryId, SPOTIFY_ARTIST_TRACKS_COMMAND, data, true), identity);
+			if (tracks) result = {
+				items: this.transformResults({ tracks }, "track"),
+				truncated: false
+			};
 		}
-	}
-	mapCollectionTrack(item) {
-		const artist = item.media_artist || "";
-		const title = item.media_title || "";
-		return {
-			title: artist ? `${artist} - ${title}` : title,
-			subtitle: item.media_album_name || void 0,
-			uri: item.media_content_id,
-			mediaType: "track",
-			imageUrl: item.media_image || void 0,
-			favorite: item.favorite
-		};
+		result ??= await getMusicAssistantCollectionItems(this.hass, uri, mediaType, massQueueConfigEntryId);
+		if (mediaType !== "podcast" && epoch === collectionCacheEpoch && collectionCacheGenerations.get(cacheKey) === generation) this.collectionCache?.set(cacheKey, result);
+		return result;
 	}
 	async findRelatedEntityId(mediaPlayer, entityType, namePart) {
 		const template = `{{ device_entities(device_id('${mediaPlayer.id}')) }}`;
@@ -2560,31 +3240,35 @@ var MusicAssistantService = class {
 	* Send a command to Music Assistant via mass_queue.send_command
 	*/
 	async sendMassCommand(massQueueConfigEntryId, command, data = {}, returnResponse = false) {
-		if (returnResponse) return (await this.hass.callWS({
-			type: "call_service",
-			domain: "mass_queue",
-			service: "send_command",
-			service_data: {
-				command,
-				data,
-				config_entry_id: massQueueConfigEntryId
-			},
-			return_response: true
-		})).response.response;
+		if (returnResponse) {
+			const ret = await this.hass.callWS({
+				type: "call_service",
+				domain: "mass_queue",
+				service: "send_command",
+				service_data: {
+					command,
+					data,
+					config_entry_id: massQueueConfigEntryId
+				},
+				return_response: true
+			});
+			return ret.response.response ?? ret.response.result;
+		}
 		await this.hass.callService("mass_queue", "send_command", {
 			command,
 			data,
 			config_entry_id: massQueueConfigEntryId
 		});
 	}
-	/**
-	* Add an item to favorites via Music Assistant API
-	* Uses music/favorites/add_item which accepts a URI and handles
-	* adding to library + setting favorite automatically
-	*/
-	async addToFavorites(massQueueConfigEntryId, uri) {
+	async addToFavorites(massQueueConfigEntryId, item) {
+		const identity = getMusicAssistantItemIdentity(item.uri, item.mediaType);
+		const favoriteItem = identity && identity.provider !== "library" ? {
+			...identity,
+			name: item.title,
+			media_type: item.mediaType
+		} : item.uri;
 		try {
-			await this.sendMassCommand(massQueueConfigEntryId, "music/favorites/add_item", { item: uri });
+			await this.sendMassCommand(massQueueConfigEntryId, "music/favorites/add_item", { item: favoriteItem });
 			return true;
 		} catch (e) {
 			console.error("Failed to add to favorites:", e);
@@ -2650,18 +3334,21 @@ var MusicAssistantService = class {
 	async resolveLibraryItemId(massQueueConfigEntryId, uri, mediaType, itemId, provider) {
 		if (provider === "library" && itemId) return itemId;
 		if (uri.startsWith(LIBRARY_URI_PREFIX)) return uri.split("/").pop();
-		if (itemId && provider) {
+		const identity = itemId && provider ? {
+			item_id: itemId,
+			provider
+		} : getMusicAssistantItemIdentity(uri, mediaType);
+		if (identity) {
 			const libraryItem = await this.sendMassCommand(massQueueConfigEntryId, "music/get_library_item", {
 				media_type: mediaType,
-				item_id: itemId,
-				provider_instance_id_or_domain: provider
+				item_id: identity.item_id,
+				provider_instance_id_or_domain: identity.provider
 			}, true);
 			return libraryItem?.item_id ? String(libraryItem.item_id) : void 0;
 		}
 	}
 };
-//#endregion
-//#region src/services/hass-service.ts
+// src/services/hass-service.ts
 var HassService = class {
 	constructor(hass, section, card) {
 		this.hass = hass;
@@ -2700,6 +3387,16 @@ var HassService = class {
 			} catch {
 				resolve(defaultValue);
 			}
+		});
+	}
+	/**
+	* Subscribe to a template and get pushed results whenever the entities it
+	* reads change. Returns an unsubscribe function.
+	*/
+	subscribeTemplate(template, onResult) {
+		return this.hass.connection.subscribeMessage((response) => onResult(response.result), {
+			type: "render_template",
+			template
 		});
 	}
 	async getRelatedEntities(player, ...entityTypes) {
@@ -2768,8 +3465,7 @@ var HassService = class {
 		return (await this.getRelatedEntities(player, entityType)).find((e) => e?.entity_id?.toLowerCase().includes(namePart.toLowerCase()))?.entity_id;
 	}
 };
-//#endregion
-//#region src/services/media-browse-service.ts
+// src/services/media-browse-service.ts
 var MediaBrowseService = class {
 	constructor(hass, config) {
 		this.massConfigEntryId = null;
@@ -2850,8 +3546,70 @@ var MediaBrowseService = class {
 		element.dispatchEvent(customEvent(HASS_MORE_INFO, detail));
 	}
 };
-//#endregion
-//#region src/services/media-control-service.ts
+// src/sections/queue/queue-move-utils.ts
+function parseQueueTitle(rawTitle) {
+	const separatorIndex = rawTitle.indexOf(" - ");
+	if (separatorIndex <= 0) return {
+		title: rawTitle.trim(),
+		artist: ""
+	};
+	return {
+		artist: rawTitle.slice(0, separatorIndex).trim(),
+		title: rawTitle.slice(separatorIndex + 3).trim()
+	};
+}
+function applyMoveAfterCurrentToModel(items, index, currentIndex) {
+	if (index === currentIndex + 1) return [...items];
+	const copy = [...items];
+	const [item] = copy.splice(index, 1);
+	const currentAfterRemoval = index < currentIndex ? currentIndex - 1 : currentIndex;
+	copy.splice(currentAfterRemoval + 1, 0, item);
+	return copy;
+}
+function planMoveToPositionSteps(items, fromIndex, toIndex, currentIndex) {
+	if (fromIndex === toIndex) return [];
+	if (fromIndex > currentIndex && toIndex <= currentIndex) return [];
+	if (fromIndex < currentIndex && toIndex < currentIndex) return [];
+	const currentItem = items[currentIndex];
+	if (!currentItem) return [];
+	let model = [...items];
+	const steps = [];
+	const moveStep = (item) => {
+		const index = model.indexOf(item);
+		const current = model.indexOf(currentItem);
+		if (index < 0 || current < 0) return;
+		steps.push(item);
+		model = applyMoveAfterCurrentToModel(model, index, current);
+	};
+	const item = items[fromIndex];
+	if (!item) return [];
+	if (fromIndex < currentIndex) moveStep(item);
+	const from = model.indexOf(item);
+	const target = toIndex;
+	const current = model.indexOf(currentItem);
+	if (from === target) return steps;
+	if (target < from) {
+		moveStep(item);
+		model.slice(current + 2, target + 1).reverse().forEach(moveStep);
+	} else {
+		const anchors = [];
+		for (let j = target; j > current; j--) if (j !== from) anchors.push(model[j]);
+		anchors.forEach(moveStep);
+	}
+	return steps;
+}
+function applyMoveToPositionToModel(items, fromIndex, toIndex, currentIndex) {
+	let model = [...items];
+	const currentItem = items[currentIndex];
+	for (const item of planMoveToPositionSteps(items, fromIndex, toIndex, currentIndex)) {
+		const index = model.indexOf(item);
+		const current = model.indexOf(currentItem);
+		if (index < 0 || current < 0) continue;
+		model = applyMoveAfterCurrentToModel(model, index, current);
+	}
+	return model;
+}
+// src/services/media-control-service.ts
 var MediaControlService = class {
 	constructor(hassService, config) {
 		this.hassService = hassService;
@@ -2872,7 +3630,7 @@ var MediaControlService = class {
 	async activatePredefinedGroup(pg) {
 		for (const pgp of pg.entities) {
 			const volume = pgp.volume ?? pg.volume;
-			if (volume) await this.volumeSetSinglePlayer(pgp.player, volume);
+			if (volume !== void 0) await this.volumeSetSinglePlayer(pgp.player, volume);
 			if (pg.unmuteWhenGrouped) await this.setVolumeMute(pgp.player, false, false);
 			await this.applyPredefinedGroupSettings(pgp.player, pg);
 		}
@@ -2924,7 +3682,8 @@ var MediaControlService = class {
 		await this.volumeStep(mainPlayer, updateMembers, this.getStepUpVolume, "volume_up");
 	}
 	async volumeStep(mainPlayer, updateMembers, calculateVolume, stepDirection) {
-		if (this.config.volumeStepSize) await this.volumeWithStepSize(mainPlayer, updateMembers, this.config.volumeStepSize, calculateVolume);
+		const volumeStepSize = this.config.player?.volumeStepSize ?? this.config.volumeStepSize;
+		if (volumeStepSize) await this.volumeWithStepSize(mainPlayer, updateMembers, volumeStepSize, calculateVolume);
 		else await this.volumeDefaultStep(mainPlayer, updateMembers, stepDirection);
 	}
 	async volumeWithStepSize(mainPlayer, updateMembers, volumeStepSize, calculateVolume) {
@@ -3019,6 +3778,27 @@ var MediaControlService = class {
 			await this.hassService.removeFromQueue(mediaPlayer, removeIndex, item.queueItemId);
 		}
 	}
+	async moveQueueItemToPosition(mediaPlayer, items, fromIndex, toIndex, currentIndex, shouldCancel) {
+		if (toIndex === items.length - 1 && fromIndex < toIndex) {
+			await this.moveQueueItemsToEnd(mediaPlayer, items, [fromIndex], void 0, shouldCancel);
+			return;
+		}
+		const steps = planMoveToPositionSteps(items, fromIndex, toIndex, currentIndex);
+		if (steps.length === 0) return;
+		const currentItem = items[currentIndex];
+		let model = [...items];
+		for (const item of steps) {
+			if (shouldCancel?.()) return;
+			const idx = model.indexOf(item);
+			const current = model.indexOf(currentItem);
+			if (idx < 0 || current < 0) continue;
+			await this.moveQueueItemAfterCurrent(mediaPlayer, item, idx, current);
+			model = applyMoveAfterCurrentToModel(model, idx, current);
+		}
+	}
+	async deleteQueueItem(mediaPlayer, index, queueItemId) {
+		await this.hassService.removeFromQueue(mediaPlayer, index, queueItemId);
+	}
 	async moveQueueItemsAfterCurrent(mediaPlayer, items, indices, currentIndex, onProgress, shouldCancel) {
 		if (this.isMusicAssistant(mediaPlayer)) {
 			const reversedForInsert = [...indices.filter((i) => i !== currentIndex && i !== currentIndex + 1)].reverse();
@@ -3103,13 +3883,51 @@ var MediaControlService = class {
 		await this.hassService.callMediaService(service, { entity_id: mediaPlayer.id });
 	}
 };
-//#endregion
-//#region src/model/media-player.ts
+// src/utils/group-member-utils.ts
+function isGroupPlayer(hassEntity) {
+	const groupMembers = hassEntity.attributes.group_members?.filter((id) => id !== null && id !== void 0) ?? [];
+	return groupMembers.length > 0 && !groupMembers.includes(hassEntity.entity_id);
+}
+function getGroupMemberCandidates(config, hass, mainHassEntity, mediaPlayerHassEntities) {
+	if (!config.allowGroupMembersOutsideOfEntities || !hass || !isGroupPlayer(mainHassEntity)) return mediaPlayerHassEntities;
+	return mainHassEntity.attributes.group_members.map((id) => hass.states[id]).filter((hassEntity) => hassEntity !== void 0);
+}
+function getAllMediaPlayers(groups, config) {
+	const players = groups.flatMap((group) => group.members);
+	if (!config.allowGroupMembersOutsideOfEntities) return players;
+	return players.filter((player, index) => players.findIndex((other) => other.id === player.id) === index);
+}
+// src/utils/entity-name-utils.ts
+var FIRST_SUPPORTED_MAJOR = 2026;
+var FIRST_SUPPORTED_MINOR = 4;
+var supportsEntityNames = (hass) => {
+	if (typeof hass?.formatEntityName !== "function") return false;
+	const [major, minor] = (hass?.config?.version ?? "").split(".", 2);
+	return Number(major) > FIRST_SUPPORTED_MAJOR || Number(major) === FIRST_SUPPORTED_MAJOR && Number(minor) >= FIRST_SUPPORTED_MINOR;
+};
+var getEntityName = (hass, hassEntity, name) => {
+	if (!hassEntity) return "";
+	if (supportsEntityNames(hass)) return hass.formatEntityName(hassEntity, name) ?? "";
+	return hassEntity.attributes.friendly_name ?? "";
+};
+var getPlayerName = (hass, hassEntity, config) => {
+	const name = getEntityName(hass, hassEntity, config.entityName);
+	const displayName = config.entityNameRegexToReplace ? name.replace(new RegExp(config.entityNameRegexToReplace, "g"), config.entityNameReplacement || "") : name;
+	if (config.entityName === void 0 || displayName.trim()) return displayName;
+	const defaultName = getEntityName(hass, hassEntity);
+	return defaultName.trim() ? defaultName : hassEntity?.entity_id || "";
+};
+var getEntityNameWithoutDevice = (hass, hassEntity, deviceName) => {
+	if (supportsEntityNames(hass)) return getEntityName(hass, hassEntity, { type: "entity" });
+	return getEntityName(hass, hassEntity).replaceAll(deviceName, "").trim();
+};
+// src/model/media-player.ts
 var MediaPlayer = class MediaPlayer {
-	constructor(hassEntity, config, mediaPlayerHassEntities) {
+	constructor(hassEntity, config, mediaPlayerHassEntities, hass) {
 		this.id = hassEntity.entity_id;
 		this.config = config;
-		this.name = this.getEntityName(hassEntity);
+		this.hass = hass;
+		this.name = getPlayerName(hass, hassEntity, config);
 		this.state = hassEntity.state;
 		this.attributes = hassEntity.attributes;
 		this.members = mediaPlayerHassEntities ? this.createGroupMembers(hassEntity, mediaPlayerHassEntities) : [this];
@@ -3141,15 +3959,10 @@ var MediaPlayer = class MediaPlayer {
 		if (this.config.mediaTitleRegexToReplace) track = track.replace(new RegExp(this.config.mediaTitleRegexToReplace, "g"), this.config.mediaTitleReplacement || "");
 		return track;
 	}
-	getEntityName(hassEntity) {
-		const name = hassEntity.attributes.friendly_name || "";
-		if (this.config.entityNameRegexToReplace) return name.replace(new RegExp(this.config.entityNameRegexToReplace, "g"), this.config.entityNameReplacement || "");
-		return name;
-	}
 	createGroupMembers(mainHassEntity, mediaPlayerHassEntities) {
 		const groupPlayerIds = getGroupPlayerIds(mainHassEntity);
-		return mediaPlayerHassEntities.reduce((players, hassEntity) => {
-			if (groupPlayerIds.includes(hassEntity.entity_id)) return [...players, new MediaPlayer(hassEntity, this.config)];
+		return getGroupMemberCandidates(this.config, this.hass, mainHassEntity, mediaPlayerHassEntities).reduce((players, hassEntity) => {
+			if (groupPlayerIds.includes(hassEntity.entity_id)) return [...players, new MediaPlayer(hassEntity, this.config, void 0, this.hass)];
 			return players;
 		}, []);
 	}
@@ -3174,8 +3987,7 @@ var MediaPlayer = class MediaPlayer {
 		return this.state !== "off" && this.state !== "unavailable";
 	}
 };
-//#endregion
-//#region src/model/store.ts
+// src/model/store.ts
 var Store = class {
 	getJoinedPlayerIds() {
 		return this.allMediaPlayers.map((p) => p.id).filter((id) => id === this.activePlayer.id || this.activePlayer.hasMember(id));
@@ -3192,7 +4004,7 @@ var Store = class {
 		this.config = config;
 		const mediaPlayerHassEntities = this.getMediaPlayerHassEntities(this.hass);
 		this.allGroups = this.createPlayerGroups(mediaPlayerHassEntities);
-		this.allMediaPlayers = this.allGroups.reduce((previousValue, currentValue) => [...previousValue, ...currentValue.members], []);
+		this.allMediaPlayers = getAllMediaPlayers(this.allGroups, this.config);
 		this.activePlayer = this.determineActivePlayer(activePlayerId);
 		this.hassService = new HassService(this.hass, currentSection, card);
 		this.mediaControlService = new MediaControlService(this.hassService, config);
@@ -3246,12 +4058,11 @@ var Store = class {
 		return result;
 	}
 	getMediaPlayerHassEntities(hass) {
-		const hassWithEntities = hass;
 		const filtered = Object.values(hass.states).filter((hassEntity) => {
 			if (hassEntity.entity_id.includes("media_player")) {
 				if (this.config.allowPlayerVolumeEntityOutsideOfGroup && hassEntity.entity_id === this.config.player?.volumeEntityId) return true;
-				if (isSonosCard(this.config)) return entityMatchSonos(this.config, hassEntity, hassWithEntities);
-				else return entityMatchMxmp(this.config, hassEntity, hassWithEntities);
+				if (isSonosCard(this.config)) return entityMatchSonos(this.config, hassEntity, hass);
+				else return entityMatchMxmp(this.config, hassEntity, hass);
 			}
 			return false;
 		});
@@ -3266,7 +4077,7 @@ var Store = class {
 			const isGrouped = groupIds?.length > 1;
 			const isMainInGroup = isGrouped && groupIds && groupIds[0] === hassEntity.entity_id;
 			const available = this.hass.states[hassEntity.entity_id]?.state !== "unavailable";
-			return (!isGrouped || isMainInGroup) && available;
+			return (this.config.allowGroupMembersOutsideOfEntities && isGroupPlayer(hassEntity) || !isGrouped || isMainInGroup) && available;
 		} catch (e) {
 			console.error("Failed to determine main player", JSON.stringify(hassEntity), e);
 			return false;
@@ -3274,7 +4085,7 @@ var Store = class {
 	}
 	createPlayerGroup(hassEntity, mediaPlayerHassEntities) {
 		try {
-			return new MediaPlayer(hassEntity, this.config, mediaPlayerHassEntities);
+			return new MediaPlayer(hassEntity, this.config, mediaPlayerHassEntities, this.hass);
 		} catch (e) {
 			console.error("Failed to create group", JSON.stringify(hassEntity), e);
 			return;
@@ -3299,11 +4110,10 @@ var Store = class {
 		if (this.config.player?.hideControlPowerButton) return true;
 		else if (!supportsTurnOn(this.activePlayer)) return true;
 		else if (hideIfOn && this.activePlayer.isOn()) return true;
-		else return E;
+		else return A;
 	}
 };
-//#endregion
-//#region src/components/section-button.ts
+// src/components/section-button.ts
 var SectionButton = class extends i$5 {
 	render() {
 		const size = this.config.sectionButtonIconSize;
@@ -3311,9 +4121,9 @@ var SectionButton = class extends i$5 {
 			"--icon-button-size": `${size}rem`,
 			"--icon-size": `${size * .6}rem`
 		} : {};
-		return x`<sonos-icon-button
+		return b`<sonos-icon-button
       @click=${() => this.dispatchSection()}
-      selected=${this.selectedSection === this.section || E}
+      selected=${this.selectedSection === this.section || A}
       style=${o$1(styles)}
     >
       <ha-icon .icon=${this.icon}></ha-icon>
@@ -3325,7 +4135,7 @@ var SectionButton = class extends i$5 {
 	static get styles() {
 		return i$8`
       :host > *[selected] {
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
     `;
 	}
@@ -3335,8 +4145,7 @@ __decorate$1([n$5()], SectionButton.prototype, "icon", void 0);
 __decorate$1([n$5()], SectionButton.prototype, "section", void 0);
 __decorate$1([n$5()], SectionButton.prototype, "selectedSection", void 0);
 customElements.define("sonos-section-button", SectionButton);
-//#endregion
-//#region src/components/footer.ts
+// src/components/footer.ts
 var { GROUPING: GROUPING$1, GROUPS: GROUPS$1, MEDIA_BROWSER: MEDIA_BROWSER$1, PLAYER: PLAYER$1, VOLUMES: VOLUMES$1, QUEUE: QUEUE$1, SEARCH: SEARCH$1 } = Section;
 var Footer = class extends i$5 {
 	render() {
@@ -3352,8 +4161,8 @@ var Footer = class extends i$5 {
 		];
 		if (!isQueueSupported(this.config)) sections = sections.filter(([section]) => section !== QUEUE$1);
 		sections = sections.filter(([section]) => !this.config.sections || this.config.sections?.includes(section));
-		return x`
-      ${sections.map(([section, icon]) => x`
+		return b`
+      ${sections.map(([section, icon]) => b`
           <sonos-section-button .config=${this.config} .icon=${icon} .selectedSection=${this.section} .section=${section}></sonos-section-button>
         `)}
     `;
@@ -3373,8 +4182,7 @@ var Footer = class extends i$5 {
 __decorate$1([n$5({ attribute: false })], Footer.prototype, "config", void 0);
 __decorate$1([n$5()], Footer.prototype, "section", void 0);
 customElements.define("sonos-footer", Footer);
-//#endregion
-//#region node_modules/custom-card-helpers/dist/index.m.js
+// node_modules/custom-card-helpers/dist/index.m.js
 var NumberFormat;
 (function(NumberFormat) {
 	NumberFormat["language"] = "language";
@@ -3391,6 +4199,30 @@ var TimeFormat;
 	TimeFormat["am_pm"] = "12";
 	TimeFormat["twenty_four"] = "24";
 })(TimeFormat || (TimeFormat = {}));
+var TimeZone;
+(function(TimeZone) {
+	TimeZone["local"] = "local";
+	TimeZone["server"] = "server";
+})(TimeZone || (TimeZone = {}));
+var DateFormat;
+(function(DateFormat) {
+	DateFormat["language"] = "language";
+	DateFormat["system"] = "system";
+	DateFormat["DMY"] = "DMY";
+	DateFormat["MDY"] = "MDY";
+	DateFormat["YMD"] = "YMD";
+})(DateFormat || (DateFormat = {}));
+var FirstWeekday;
+(function(FirstWeekday) {
+	FirstWeekday["language"] = "language";
+	FirstWeekday["monday"] = "monday";
+	FirstWeekday["tuesday"] = "tuesday";
+	FirstWeekday["wednesday"] = "wednesday";
+	FirstWeekday["thursday"] = "thursday";
+	FirstWeekday["friday"] = "friday";
+	FirstWeekday["saturday"] = "saturday";
+	FirstWeekday["sunday"] = "sunday";
+})(FirstWeekday || (FirstWeekday = {}));
 /**
 * Dispatches a custom event with an optional detail value.
 *
@@ -3440,8 +4272,7 @@ var debounce = (func, wait, immediate = false) => {
 		if (callNow) func.apply(context, args);
 	};
 };
-//#endregion
-//#region src/editor/base-editor.ts
+// src/editor/base-editor.ts
 var BaseEditor = class extends i$5 {
 	setConfig(config) {
 		this.config = JSON.parse(JSON.stringify(config));
@@ -3472,8 +4303,7 @@ var BaseEditor = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], BaseEditor.prototype, "config", void 0);
 __decorate$1([n$5({ attribute: false })], BaseEditor.prototype, "hass", void 0);
-//#endregion
-//#region src/editor/schema/groups-schema.ts
+// src/editor/schema/groups-schema.ts
 var GROUPS_SCHEMA = [
 	{
 		name: "title",
@@ -3482,7 +4312,7 @@ var GROUPS_SCHEMA = [
 	{
 		name: "backgroundColor",
 		type: "string",
-		help: "Background color for group buttons"
+		help: "Default background color for group buttons"
 	},
 	{
 		name: "buttonWidth",
@@ -3504,6 +4334,11 @@ var GROUPS_SCHEMA = [
 		help: "Margin around groups list items (e.g., 5px, 0.5rem)"
 	},
 	{
+		name: "selectedBackgroundColor",
+		type: "string",
+		help: "Background color for the selected group"
+	},
+	{
 		name: "speakersFontSize",
 		type: "float",
 		help: "Font size for speakers name (rem)",
@@ -3516,8 +4351,7 @@ var GROUPS_SCHEMA = [
 		valueMin: .1
 	}
 ];
-//#endregion
-//#region src/editor/schema/grouping-schema.ts
+// src/editor/schema/grouping-schema.ts
 var GROUPING_SCHEMA = [
 	{
 		name: "title",
@@ -3559,12 +4393,17 @@ var GROUPING_SCHEMA = [
 		selector: { boolean: {} }
 	},
 	{
+		name: "showCustomIcons",
+		selector: { boolean: {} },
+		default: true,
+		help: "Show entity custom icons next to the checkbox (default: on)"
+	},
+	{
 		name: "skipApplyButton",
 		selector: { boolean: {} }
 	}
 ];
-//#endregion
-//#region src/editor/schema/volumes-schema.ts
+// src/editor/schema/volumes-schema.ts
 var VOLUMES_SCHEMA = [
 	{
 		name: "title",
@@ -3587,8 +4426,7 @@ var VOLUMES_SCHEMA = [
 		type: "string"
 	}
 ];
-//#endregion
-//#region src/editor/schema/queue-schema.ts
+// src/editor/schema/queue-schema.ts
 var QUEUE_SCHEMA = [
 	{
 		name: "title",
@@ -3613,8 +4451,30 @@ var QUEUE_SCHEMA = [
 	{
 		name: "selectedItemTextColor",
 		type: "string"
+	},
+	{
+		name: "showDeleteButton",
+		selector: { boolean: {} }
+	},
+	{
+		name: "showItemControls",
+		selector: { boolean: {} }
+	},
+	{
+		name: "twoLineItems",
+		selector: { boolean: {} }
 	}
 ];
+// src/editor/schema/search-schema.ts
+var mediaTypeOptions = {
+	none: "None",
+	track: "Track",
+	artist: "Artist",
+	album: "Album",
+	playlist: "Playlist",
+	radio: "Radio",
+	podcast: "Podcast"
+};
 var SEARCH_SCHEMA = [
 	{
 		name: "title",
@@ -3633,15 +4493,29 @@ var SEARCH_SCHEMA = [
 	},
 	{
 		type: "select",
-		options: Object.entries({
-			none: "None",
-			track: "Track",
-			artist: "Artist",
-			album: "Album",
-			playlist: "Playlist",
-			radio: "Radio"
-		}).map((entry) => entry),
+		options: Object.entries(mediaTypeOptions).map((entry) => entry),
 		name: "defaultMediaType"
+	},
+	{
+		name: "showOnlyMediaTypes",
+		selector: { select: {
+			multiple: true,
+			options: Object.entries(mediaTypeOptions).filter(([value]) => value !== "none").map(([value, label]) => ({
+				value,
+				label
+			}))
+		} },
+		help: "Only show and search these media types. Leave empty for all."
+	},
+	{
+		name: "twoLineItems",
+		selector: { boolean: {} },
+		help: "Show search results in two lines with larger thumbnails"
+	},
+	{
+		name: "showProvider",
+		selector: { boolean: {} },
+		help: "Show which music provider each search result comes from"
 	},
 	{
 		type: "select",
@@ -3673,8 +4547,7 @@ var SEARCH_SCHEMA = [
 		help: "Debounce delay in ms (default: 1000)"
 	}
 ];
-//#endregion
-//#region src/editor/schema/common-schema.ts
+// src/editor/schema/common-schema.ts
 var options = {
 	player: "Player",
 	"media browser": "Media Browser",
@@ -3684,23 +4557,33 @@ var options = {
 	queue: "Queue",
 	search: "Search"
 };
+var SECTIONS_SCHEMA = [{
+	name: "sections",
+	selector: { select: {
+		multiple: true,
+		options: Object.entries(options).map(([value, label]) => ({
+			value,
+			label
+		}))
+	} },
+	help: "Sections to show in the card"
+}, {
+	type: "select",
+	options: Object.entries(options).map((entry) => entry),
+	name: "startSection"
+}];
 var COMMON_SCHEMA = [
-	{
-		type: "multi_select",
-		options,
-		name: "sections"
-	},
-	{
-		type: "select",
-		options: Object.entries(options).map((entry) => entry),
-		name: "startSection"
-	},
 	{
 		type: "string",
 		name: "title"
 	},
 	{
 		name: "adjustVolumeRelativeToMainPlayer",
+		selector: { boolean: {} }
+	},
+	{
+		name: "allowGroupMembersOutsideOfEntities",
+		help: "Show members of group players (e.g. Music Assistant sync groups) in volumes and grouping, even if they are not in the entities list",
 		selector: { boolean: {} }
 	},
 	{
@@ -3808,6 +4691,7 @@ var COMMON_SCHEMA = [
 	{
 		name: "volumeStepSize",
 		type: "integer",
+		help: "Step size for volume up/down buttons. player.volumeStepSize overrides this",
 		valueMin: 1
 	},
 	{
@@ -3860,6 +4744,11 @@ var ENTITIES_SCHEMA = [
 		selector: { text: {} }
 	},
 	{
+		name: "entityName",
+		label: "Entity name",
+		selector: { entity_name: {} }
+	},
+	{
 		name: "entityNameRegexToReplace",
 		type: "string"
 	},
@@ -3892,10 +4781,18 @@ var PREDEFINED_GROUP_SCHEMA = [
 			multiple: true,
 			filter: { domain: "media_player" }
 		} }
+	},
+	{
+		name: "tapAction",
+		help: "Runs instead of grouping the players",
+		selector: { ui_action: { actions: [
+			"perform-action",
+			"navigate",
+			"url"
+		] } }
 	}
 ];
-//#endregion
-//#region src/editor/tabs/predefined-group-editor.ts
+// src/editor/tabs/predefined-group-editor.ts
 var PredefinedGroupEditor = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
@@ -3944,8 +4841,8 @@ var PredefinedGroupEditor = class extends BaseEditor {
 	}
 	render() {
 		if (!this.predefinedGroup) this.initPredefinedGroup();
-		if (!this.predefinedGroup) return x``;
-		return x`
+		if (!this.predefinedGroup) return b``;
+		return b`
       <h3>Add/Edit Predefined Group</h3>
       <sonos-card-editor-form
         .data=${{
@@ -3983,11 +4880,11 @@ var PredefinedGroupEditor = class extends BaseEditor {
 		const schema = [{
 			type: "integer",
 			name: "volume",
-			label: `${this.hass.states[player]?.attributes.friendly_name ?? player}${volume !== void 0 ? `: ${volume}` : ""}`,
+			label: `${(this.config.entityName === void 0 ? getEntityName(this.hass, this.hass.states[player]) : getPlayerName(this.hass, this.hass.states[player], this.config)) || player}${volume !== void 0 ? `: ${volume}` : ""}`,
 			valueMin: 0,
 			valueMax: 100
 		}];
-		return x`
+		return b`
       <sonos-card-editor-form
         .data=${{ volume }}
         .schema=${schema}
@@ -4001,8 +4898,7 @@ var PredefinedGroupEditor = class extends BaseEditor {
 __decorate$1([n$5({ type: Number })], PredefinedGroupEditor.prototype, "index", void 0);
 __decorate$1([r$3()], PredefinedGroupEditor.prototype, "predefinedGroup", void 0);
 customElements.define("sonos-card-predefined-group-editor", PredefinedGroupEditor);
-//#endregion
-//#region src/editor/tabs/common-tab.ts
+// src/editor/tabs/common-tab.ts
 var CommonTab = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
@@ -4011,15 +4907,16 @@ var CommonTab = class extends BaseEditor {
 			const { useMusicAssistant, ...formData } = ev.detail.value;
 			const prevUseMusicAssistant = this.config.entityPlatform === "music_assistant";
 			const newUseMusicAssistant = !!useMusicAssistant;
-			if (newUseMusicAssistant !== prevUseMusicAssistant) if (newUseMusicAssistant) this.config = {
-				...this.config,
-				entityPlatform: "music_assistant"
-			};
-			else this.config = {
-				...this.config,
-				entityPlatform: void 0
-			};
-			else this.config = {
+			if (newUseMusicAssistant !== prevUseMusicAssistant) {
+				if (newUseMusicAssistant) this.config = {
+					...this.config,
+					entityPlatform: "music_assistant"
+				};
+				else this.config = {
+					...this.config,
+					entityPlatform: void 0
+				};
+			} else this.config = {
 				...this.config,
 				...formData
 			};
@@ -4034,7 +4931,7 @@ var CommonTab = class extends BaseEditor {
 		};
 	}
 	render() {
-		if (this.editPredefinedGroup > -1) return x`
+		if (this.editPredefinedGroup > -1) return b`
         <sonos-card-predefined-group-editor
           .index=${this.editPredefinedGroup}
           .config=${this.config}
@@ -4042,7 +4939,9 @@ var CommonTab = class extends BaseEditor {
           @closed=${() => this.editPredefinedGroup = -1}
         ></sonos-card-predefined-group-editor>
       `;
-		return x`
+		return b`
+      <h3>Sections</h3>
+      ${this.renderForm(SECTIONS_SCHEMA)}
       <h3>Entities</h3>
       ${this.renderEntitiesForm()}
       <h3>Predefined Groups</h3>
@@ -4057,9 +4956,9 @@ var CommonTab = class extends BaseEditor {
 			...this.config,
 			useMusicAssistant
 		};
-		return x`
+		return b`
       <sonos-card-editor-form
-        .schema=${ENTITIES_SCHEMA}
+        .schema=${supportsEntityNames(this.hass) ? ENTITIES_SCHEMA : ENTITIES_SCHEMA.filter(({ name }) => name !== "entityName")}
         .config=${this.config}
         .hass=${this.hass}
         .data=${data}
@@ -4068,7 +4967,7 @@ var CommonTab = class extends BaseEditor {
     `;
 	}
 	renderForm(schema) {
-		return x`
+		return b`
       <sonos-card-editor-form
         .schema=${schema}
         .config=${this.config}
@@ -4080,9 +4979,9 @@ var CommonTab = class extends BaseEditor {
 	}
 	renderPredefinedGroupsList() {
 		const groups = this.config.predefinedGroups;
-		return x`
+		return b`
       <ha-control-button-group>
-        ${groups?.map((pg, index) => x`
+        ${groups?.map((pg, index) => b`
             <ha-control-button @click=${() => this.editPredefinedGroup = index}>
               ${pg.name}<ha-svg-icon .path=${mdiPen} label="Edit"></ha-svg-icon>
             </ha-control-button>
@@ -4096,54 +4995,87 @@ var CommonTab = class extends BaseEditor {
 };
 __decorate$1([r$3()], CommonTab.prototype, "editPredefinedGroup", void 0);
 customElements.define("sonos-card-common-tab", CommonTab);
-//#endregion
-//#region src/editor/schema/player-schema.ts
+// src/editor/schema/player-schema.ts
 var PLAYER_SCHEMA = [
 	{
-		name: "artworkAsBackground",
-		selector: { boolean: {} }
-	},
-	{
-		name: "artworkAsBackgroundBlur",
-		selector: { number: {
-			min: 0,
-			max: 100,
-			step: 1
-		} }
-	},
-	{
-		name: "artworkBorderRadius",
-		selector: { number: {
-			min: 0,
-			max: 100,
-			step: 1
-		} },
-		help: "Border radius in pixels for player artwork"
-	},
-	{
-		name: "artworkHostname",
-		type: "string"
-	},
-	{
-		name: "artworkMinHeight",
-		type: "integer",
-		help: "Minimum height of the artwork in rem",
-		default: 5,
-		required: true,
-		valueMin: 0
-	},
-	{
-		name: "backgroundOverlayColor",
-		type: "string",
-		help: "Background overlay color when artworkAsBackground is true (e.g., rgba(0,0,0, 0.3))"
-	},
-	{
-		name: "controlsAndHeaderBackgroundOpacity",
-		selector: { number: {
-			min: 0,
-			max: 1,
-			step: .1
-		} }
+		name: "artwork",
+		type: "expandable",
+		schema: [
+			{
+				name: "hide",
+				selector: { boolean: {} },
+				help: "Hides the artwork in the player section"
+			},
+			{
+				name: "borderRadius",
+				selector: { number: {
+					min: 0,
+					max: 100,
+					step: 1
+				} },
+				help: "Border radius in pixels for player artwork"
+			},
+			{
+				name: "hostname",
+				type: "string"
+			},
+			{
+				name: "minHeight",
+				type: "integer",
+				help: "Minimum height of the artwork in rem",
+				default: 5,
+				required: true,
+				valueMin: 0
+			},
+			{
+				name: "fallback",
+				type: "string",
+				help: "Override default fallback artwork image if artwork is missing"
+			},
+			{
+				name: "asBackground",
+				type: "expandable",
+				schema: [
+					{
+						name: "enabled",
+						selector: { boolean: {} },
+						help: "Show the artwork as background for the player section"
+					},
+					{
+						name: "blur",
+						selector: { number: {
+							min: 0,
+							max: 100,
+							step: 1
+						} },
+						help: "Blur effect on the background artwork, implies enabled"
+					},
+					{
+						name: "overlayColor",
+						type: "string",
+						help: "Background overlay color (e.g., rgba(0,0,0, 0.3))"
+					},
+					{
+						name: "overlayOpacity",
+						selector: { number: {
+							min: 0,
+							max: 1,
+							step: .1
+						} }
+					},
+					{
+						name: "overlayCoverCard",
+						selector: { boolean: {} },
+						help: "Header and controls background overlay covers the whole card"
+					},
+					{
+						name: "extendToFooter",
+						selector: { boolean: {} },
+						help: "Artwork background continues behind the footer menu"
+					}
+				]
+			}
+		]
 	},
 	{
 		name: "controlsColor",
@@ -4158,11 +5090,6 @@ var PLAYER_SCHEMA = [
 		name: "controlsMargin",
 		type: "string",
 		help: "Margin around player controls (e.g., 0 3rem)"
-	},
-	{
-		name: "fallbackArtwork",
-		type: "string",
-		help: "Override default fallback artwork image if artwork is missing for the currently selected media"
 	},
 	{
 		name: "fastForwardAndRewindStepSizeSeconds",
@@ -4187,7 +5114,7 @@ var PLAYER_SCHEMA = [
 		selector: { boolean: {} }
 	},
 	{
-		name: "hideArtwork",
+		name: "hideControlFavoriteButton",
 		selector: { boolean: {} }
 	},
 	{
@@ -4288,10 +5215,105 @@ var PLAYER_SCHEMA = [
 		type: "float",
 		help: "Height of volume slider in player (rem)",
 		valueMin: .1
+	},
+	{
+		name: "volumeStepSize",
+		type: "integer",
+		help: "Step size for volume up/down buttons. Overrides the top-level volumeStepSize",
+		valueMin: 1
 	}
 ];
-//#endregion
-//#region src/editor/tabs/artwork-override-editor.ts
+// src/utils/player-config.ts
+/**
+* Normalizes the player artwork configuration into player.artwork.
+* Deprecated top-level artwork options are mapped to their new location;
+* explicitly configured new options win over deprecated ones.
+*/
+var DEPRECATED_PLAYER_OPTIONS = {
+	artworkAsBackground: "player.artwork.asBackground",
+	artworkAsBackgroundBlur: "player.artwork.asBackground.blur",
+	artworkBorderRadius: "player.artwork.borderRadius",
+	artworkHostname: "player.artwork.hostname",
+	artworkMinHeight: "player.artwork.minHeight",
+	backgroundOverlayColor: "player.artwork.asBackground.overlayColor",
+	controlsAndHeaderBackgroundOpacity: "player.artwork.asBackground.overlayOpacity",
+	fallbackArtwork: "player.artwork.fallback",
+	hideArtwork: "player.artwork.hide",
+	mediaArtworkOverrides: "player.artwork.overrides"
+};
+var warnedDeprecatedOptions = /* @__PURE__ */ new Set();
+function warnDeprecatedPlayerOptions(player) {
+	for (const [option, replacement] of Object.entries(DEPRECATED_PLAYER_OPTIONS)) if (player[option] !== void 0 && !warnedDeprecatedOptions.has(option)) {
+		warnedDeprecatedOptions.add(option);
+		console.warn(`[sonos-card] player.${option} is deprecated, use ${replacement} instead.`);
+	}
+	if (player.artwork?.background !== void 0 && !warnedDeprecatedOptions.has("artwork.background")) {
+		warnedDeprecatedOptions.add("artwork.background");
+		console.warn("[sonos-card] player.artwork.background is deprecated, use player.artwork.asBackground instead.");
+	}
+	const backgroundValue = player.artwork?.asBackground ?? player.artwork?.background;
+	const background = typeof backgroundValue === "object" ? backgroundValue : void 0;
+	for (const [option, replacement] of Object.entries({
+		artworkAsBackground: "player.artwork.asBackground.enabled",
+		artworkAsBackgroundBlur: "player.artwork.asBackground.blur",
+		backgroundOverlayColor: "player.artwork.asBackground.overlayColor",
+		controlsAndHeaderBackgroundOpacity: "player.artwork.asBackground.overlayOpacity"
+	})) {
+		const key = `background.${option}`;
+		if (background?.[option] !== void 0 && !warnedDeprecatedOptions.has(key)) {
+			warnedDeprecatedOptions.add(key);
+			console.warn(`[sonos-card] player.artwork.asBackground.${option} is deprecated, use ${replacement} instead.`);
+		}
+	}
+}
+function normalizePlayerConfig(player) {
+	if (!player) return player;
+	warnDeprecatedPlayerOptions(player);
+	const { artwork } = player;
+	const rest = { ...player };
+	delete rest.artwork;
+	delete rest.artworkAsBackground;
+	delete rest.artworkAsBackgroundBlur;
+	delete rest.artworkBorderRadius;
+	delete rest.artworkHostname;
+	delete rest.artworkMinHeight;
+	delete rest.backgroundOverlayColor;
+	delete rest.controlsAndHeaderBackgroundOpacity;
+	delete rest.fallbackArtwork;
+	delete rest.hideArtwork;
+	delete rest.mediaArtworkOverrides;
+	const background = normalizeArtworkBackground(player);
+	const normalizedArtwork = {
+		hide: artwork?.hide ?? player.hideArtwork,
+		borderRadius: artwork?.borderRadius ?? player.artworkBorderRadius,
+		hostname: artwork?.hostname ?? player.artworkHostname,
+		minHeight: artwork?.minHeight ?? player.artworkMinHeight,
+		fallback: artwork?.fallback ?? player.fallbackArtwork,
+		overrides: artwork?.overrides ?? player.mediaArtworkOverrides,
+		...background !== void 0 ? { asBackground: background } : {}
+	};
+	const hasArtwork = Object.values(normalizedArtwork).some((value) => value !== void 0);
+	return {
+		...rest,
+		...hasArtwork ? { artwork: normalizedArtwork } : {}
+	};
+}
+function normalizeArtworkBackground(player) {
+	const deprecated = typeof player.artworkAsBackground === "object" ? player.artworkAsBackground : void 0;
+	const currentValue = player.artwork?.asBackground ?? player.artwork?.background;
+	const current = typeof currentValue === "object" ? currentValue : void 0;
+	if (player.artwork?.asBackground === false || player.artwork?.background === false || current?.enabled === false) return;
+	const blur = current?.blur ?? current?.artworkAsBackgroundBlur ?? player.artworkAsBackgroundBlur;
+	if (!(player.artwork?.asBackground === true || player.artwork?.background === true || !!current || player.artworkAsBackground === true || !!deprecated || (blur ?? 0) > 0)) return;
+	return {
+		blur,
+		overlayColor: current?.overlayColor ?? current?.backgroundOverlayColor ?? player.backgroundOverlayColor,
+		overlayOpacity: current?.overlayOpacity ?? current?.controlsAndHeaderBackgroundOpacity ?? player.controlsAndHeaderBackgroundOpacity,
+		overlayCoverCard: current?.overlayCoverCard ?? deprecated?.coverCard,
+		extendToFooter: current?.extendToFooter ?? deprecated?.extendToFooter
+	};
+}
+// src/editor/tabs/artwork-override-editor.ts
 var ARTWORK_OVERRIDE_SCHEMA = [
 	{
 		name: "ifMissing",
@@ -4379,27 +5401,33 @@ var ArtworkOverrideEditor = class extends BaseEditor {
 		super(..._args);
 		this.changed = (ev) => {
 			const changed = ev.detail.value;
-			const player = this.config.player ?? {};
-			let overrides = player.mediaArtworkOverrides ?? [];
+			const player = normalizePlayerConfig(this.config.player) ?? {};
+			let overrides = player.artwork?.overrides ?? [];
 			if (overrides[this.index]) overrides[this.index] = changed;
 			else overrides = [...overrides, changed];
 			this.config = {
 				...this.config,
 				player: {
 					...player,
-					mediaArtworkOverrides: overrides
+					artwork: {
+						...player.artwork,
+						overrides
+					}
 				}
 			};
 			this.configChanged();
 		};
 		this.delete = () => {
-			const player = this.config.player ?? {};
-			const overrides = player.mediaArtworkOverrides?.filter((_, i) => i !== this.index);
+			const player = normalizePlayerConfig(this.config.player) ?? {};
+			const overrides = player.artwork?.overrides?.filter((_, i) => i !== this.index);
 			this.config = {
 				...this.config,
 				player: {
 					...player,
-					mediaArtworkOverrides: overrides
+					artwork: {
+						...player.artwork,
+						overrides
+					}
 				}
 			};
 			this.configChanged();
@@ -4407,10 +5435,10 @@ var ArtworkOverrideEditor = class extends BaseEditor {
 		};
 	}
 	render() {
-		const playerConfig = this.config.player ?? {};
-		const override = playerConfig.mediaArtworkOverrides?.[this.index] ?? { ifMissing: false };
-		const isExisting = !!playerConfig.mediaArtworkOverrides?.[this.index];
-		return x`
+		const playerConfig = normalizePlayerConfig(this.config.player) ?? {};
+		const override = playerConfig.artwork?.overrides?.[this.index] ?? { ifMissing: false };
+		const isExisting = !!playerConfig.artwork?.overrides?.[this.index];
+		return b`
       <h3>Add/Edit Artwork Override</h3>
       <sonos-card-editor-form
         .data=${override}
@@ -4421,33 +5449,42 @@ var ArtworkOverrideEditor = class extends BaseEditor {
       ></sonos-card-editor-form>
       <ha-control-button-group>
         <ha-control-button @click=${this.dispatchClose}>OK<ha-svg-icon .path=${mdiCheck}></ha-svg-icon></ha-control-button>
-        ${isExisting ? x`<ha-control-button @click=${this.delete}>Delete<ha-svg-icon .path=${mdiDelete}></ha-svg-icon></ha-control-button>` : E}
+        ${isExisting ? b`<ha-control-button @click=${this.delete}>Delete<ha-svg-icon .path=${mdiDelete}></ha-svg-icon></ha-control-button>` : A}
       </ha-control-button-group>
     `;
 	}
 };
 __decorate$1([n$5({ type: Number })], ArtworkOverrideEditor.prototype, "index", void 0);
 customElements.define("sonos-card-artwork-override-editor", ArtworkOverrideEditor);
-//#endregion
-//#region src/editor/tabs/player-tab.ts
+// src/editor/tabs/player-tab.ts
 var PlayerTab = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
 		this.editArtworkOverride = -1;
 		this.sectionChanged = (ev) => {
 			const changed = ev.detail.value;
+			const current = normalizePlayerConfig(this.config.player) ?? {};
+			const player = {
+				...current,
+				...changed,
+				artwork: {
+					...current.artwork,
+					...changed.artwork,
+					overrides: current.artwork?.overrides
+				}
+			};
+			const background = player.artwork.asBackground;
+			if (background && typeof background === "object" && !Object.values(background).some((value) => value)) delete player.artwork.asBackground;
+			if (!Object.values(player.artwork).some((value) => value !== void 0)) delete player.artwork;
 			this.config = {
 				...this.config,
-				player: {
-					...this.config.player ?? {},
-					...changed
-				}
+				player
 			};
 			this.configChanged();
 		};
 	}
 	render() {
-		if (this.editArtworkOverride > -1) return x`
+		if (this.editArtworkOverride > -1) return b`
         <sonos-card-artwork-override-editor
           .index=${this.editArtworkOverride}
           .config=${this.config}
@@ -4455,10 +5492,13 @@ var PlayerTab = class extends BaseEditor {
           @closed=${() => this.editArtworkOverride = -1}
         ></sonos-card-artwork-override-editor>
       `;
-		return x`
+		return b`
       <sonos-card-editor-form
         .schema=${PLAYER_SCHEMA}
-        .config=${this.config}
+        .config=${{
+			...this.config,
+			player: normalizePlayerConfig(this.config.player)
+		}}
         .hass=${this.hass}
         .section=${"player"}
         .changed=${this.sectionChanged}
@@ -4468,10 +5508,10 @@ var PlayerTab = class extends BaseEditor {
     `;
 	}
 	renderArtworkOverridesList() {
-		const items = this.config.player?.mediaArtworkOverrides;
-		return x`
+		const items = normalizePlayerConfig(this.config.player)?.artwork?.overrides;
+		return b`
       <ha-control-button-group>
-        ${items?.map((item, index) => x`
+        ${items?.map((item, index) => b`
             <ha-control-button @click=${() => this.editArtworkOverride = index}>
               ${this.getOverrideName(item, index)}<ha-svg-icon .path=${mdiPen} label="Edit"></ha-svg-icon>
             </ha-control-button>
@@ -4488,8 +5528,7 @@ var PlayerTab = class extends BaseEditor {
 };
 __decorate$1([r$3()], PlayerTab.prototype, "editArtworkOverride", void 0);
 customElements.define("sonos-card-player-tab", PlayerTab);
-//#endregion
-//#region src/editor/schema/media-browser-schema.ts
+// src/editor/schema/media-browser-schema.ts
 var MEDIA_BROWSER_SCHEMA = [
 	{
 		name: "hideHeader",
@@ -4507,8 +5546,28 @@ var MEDIA_BROWSER_SCHEMA = [
 	{
 		name: "onlyFavorites",
 		selector: { boolean: {} }
+	},
+	{
+		name: "twoLineItems",
+		selector: { boolean: {} },
+		help: "Show browse items in two lines (title and artist) with larger thumbnails"
+	},
+	{
+		name: "showProvider",
+		selector: { boolean: {} },
+		help: "Show which music provider each browse item comes from, when known"
 	}
 ];
+var SHOW_ONLY_ITEMS_SCHEMA = [{
+	name: "showOnlyItems",
+	type: "string",
+	help: "Comma-separated whitelist of top-level items to show (e.g., Playlists, Radio stations)"
+}];
+var HIDE_ITEMS_SCHEMA = [{
+	name: "hideItems",
+	type: "string",
+	help: "Comma-separated blacklist of top-level items to hide (e.g., Radio Browser, Audiobooks)"
+}];
 var SHORTCUT_SUB_SCHEMA = [
 	{
 		name: "media_content_id",
@@ -4531,6 +5590,23 @@ var SHORTCUT_SUB_SCHEMA = [
 		help: "Tooltip/name for the shortcut button"
 	}
 ];
+var START_PAGE_SUB_SCHEMA = [
+	{
+		name: "media_content_id",
+		type: "string",
+		help: "The content ID of the folder to open first (use browser DevTools to find this). Overrides the start page set in the UI."
+	},
+	{
+		name: "media_content_type",
+		type: "string",
+		help: "The content type (e.g., spotify://library)"
+	},
+	{
+		name: "name",
+		type: "string",
+		help: "Name shown as the header title for the start page"
+	}
+];
 var FAVORITES_SUB_SCHEMA = [
 	{
 		name: "title",
@@ -4539,6 +5615,11 @@ var FAVORITES_SUB_SCHEMA = [
 	{
 		name: "exclude",
 		type: "string"
+	},
+	{
+		name: "expandOnTap",
+		selector: { boolean: {} },
+		help: "Open expandable favorites (playlist/album/artist) in the media browser on tap instead of playing them directly"
 	},
 	{
 		name: "hideTitleForThumbnailIcons",
@@ -4604,38 +5685,27 @@ var FAVORITES_SUB_SCHEMA = [
 		type: "string"
 	}
 ];
-//#endregion
-//#region src/editor/tabs/media-browser-tab.ts
+// src/editor/tabs/media-browser-tab.ts
 var MediaBrowserTab = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
 		this.mediaBrowserChanged = (ev) => {
 			const changed = ev.detail.value;
+			const showOnlyItems = changed.showOnlyItems?.split(/ *, */).filter(Boolean) ?? [];
+			const hideItems = changed.hideItems?.split(/ *, */).filter(Boolean) ?? [];
 			this.config = {
 				...this.config,
 				mediaBrowser: {
 					...this.config.mediaBrowser ?? {},
-					...changed
+					...changed,
+					showOnlyItems: showOnlyItems.length > 0 ? showOnlyItems : void 0,
+					hideItems: showOnlyItems.length > 0 ? void 0 : hideItems.length > 0 ? hideItems : void 0
 				}
 			};
 			this.configChanged();
 		};
-		this.shortcutChanged = (ev) => {
-			const changed = ev.detail.value;
-			const mediaBrowser = this.config.mediaBrowser ?? {};
-			const shortcut = Object.fromEntries(Object.entries({
-				...mediaBrowser.shortcut ?? {},
-				...changed
-			}).filter(([, v]) => v !== "" && v !== void 0));
-			this.config = {
-				...this.config,
-				mediaBrowser: {
-					...mediaBrowser,
-					shortcut: Object.keys(shortcut).length > 0 ? shortcut : void 0
-				}
-			};
-			this.configChanged();
-		};
+		this.shortcutChanged = (ev) => this.folderChanged("shortcut", ev);
+		this.startPageChanged = (ev) => this.folderChanged("startPage", ev);
 		this.favoritesChanged = (ev) => {
 			const changed = ev.detail.value;
 			const mediaBrowser = this.config.mediaBrowser ?? {};
@@ -4658,16 +5728,26 @@ var MediaBrowserTab = class extends BaseEditor {
 		const mediaBrowserConfig = this.config.mediaBrowser ?? {};
 		const favoritesConfig = mediaBrowserConfig.favorites ?? {};
 		const shortcutConfig = mediaBrowserConfig.shortcut ?? {};
+		const startPageConfig = mediaBrowserConfig.startPage ?? {};
 		const exclude = favoritesConfig.exclude ?? [];
 		const topItems = favoritesConfig.topItems ?? [];
-		const mediaBrowserData = { ...mediaBrowserConfig };
+		const showOnlyItems = mediaBrowserConfig.showOnlyItems ?? [];
+		const hideItems = mediaBrowserConfig.hideItems ?? [];
+		const mediaBrowserData = {
+			...mediaBrowserConfig,
+			showOnlyItems: showOnlyItems.join(", "),
+			hideItems: hideItems.join(", ")
+		};
 		const favoritesData = {
 			...favoritesConfig,
 			exclude: exclude.join(", "),
 			topItems: topItems.join(", ")
 		};
 		const shortcutData = { ...shortcutConfig };
-		return x`
+		const startPageData = { ...startPageConfig };
+		const hasShowOnly = showOnlyItems.length > 0;
+		const hasHideItems = hideItems.length > 0;
+		return b`
       <sonos-card-editor-form
         .schema=${MEDIA_BROWSER_SCHEMA}
         .config=${this.config}
@@ -4676,6 +5756,27 @@ var MediaBrowserTab = class extends BaseEditor {
         .changed=${this.mediaBrowserChanged}
       ></sonos-card-editor-form>
 
+      <div class="filter-fields">
+        <div class=${hasHideItems ? "disabled" : ""}>
+          <sonos-card-editor-form
+            .schema=${SHOW_ONLY_ITEMS_SCHEMA}
+            .config=${this.config}
+            .hass=${this.hass}
+            .data=${mediaBrowserData}
+            .changed=${this.mediaBrowserChanged}
+          ></sonos-card-editor-form>
+        </div>
+        <div class=${hasShowOnly ? "disabled" : ""}>
+          <sonos-card-editor-form
+            .schema=${HIDE_ITEMS_SCHEMA}
+            .config=${this.config}
+            .hass=${this.hass}
+            .data=${mediaBrowserData}
+            .changed=${this.mediaBrowserChanged}
+          ></sonos-card-editor-form>
+        </div>
+      </div>
+
       <h3>Shortcut</h3>
       <sonos-card-editor-form
         .schema=${SHORTCUT_SUB_SCHEMA}
@@ -4683,6 +5784,15 @@ var MediaBrowserTab = class extends BaseEditor {
         .hass=${this.hass}
         .data=${shortcutData}
         .changed=${this.shortcutChanged}
+      ></sonos-card-editor-form>
+
+      <h3>Start page</h3>
+      <sonos-card-editor-form
+        .schema=${START_PAGE_SUB_SCHEMA}
+        .config=${this.config}
+        .hass=${this.hass}
+        .data=${startPageData}
+        .changed=${this.startPageChanged}
       ></sonos-card-editor-form>
 
       <h3>Favorites</h3>
@@ -4704,6 +5814,22 @@ var MediaBrowserTab = class extends BaseEditor {
       </div>
     `;
 	}
+	folderChanged(key, ev) {
+		const changed = ev.detail.value;
+		const mediaBrowser = this.config.mediaBrowser ?? {};
+		const folder = Object.fromEntries(Object.entries({
+			...mediaBrowser[key] ?? {},
+			...changed
+		}).filter(([, v]) => v !== "" && v !== void 0));
+		this.config = {
+			...this.config,
+			mediaBrowser: {
+				...mediaBrowser,
+				[key]: Object.keys(folder).length > 0 ? folder : void 0
+			}
+		};
+		this.configChanged();
+	}
 	static get styles() {
 		return i$8`
       h3 {
@@ -4718,12 +5844,15 @@ var MediaBrowserTab = class extends BaseEditor {
       .yaml-note {
         margin-top: 20px;
       }
+      .filter-fields .disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
     `;
 	}
 };
 customElements.define("sonos-card-media-browser-tab", MediaBrowserTab);
-//#endregion
-//#region src/editor/tabs/section-tab.ts
+// src/editor/tabs/section-tab.ts
 var SectionTab = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
@@ -4740,7 +5869,7 @@ var SectionTab = class extends BaseEditor {
 		};
 	}
 	render() {
-		return x`
+		return b`
       <sonos-card-editor-form
         .schema=${this.schema}
         .config=${this.config}
@@ -4754,8 +5883,7 @@ var SectionTab = class extends BaseEditor {
 __decorate$1([n$5({ attribute: false })], SectionTab.prototype, "schema", void 0);
 __decorate$1([n$5()], SectionTab.prototype, "section", void 0);
 customElements.define("sonos-card-section-tab", SectionTab);
-//#endregion
-//#region src/editor/form.ts
+// src/editor/form.ts
 var Form = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
@@ -4777,7 +5905,7 @@ var Form = class extends BaseEditor {
 	}
 	render() {
 		const schema = filterEditorSchemaOnCardType(this.schema, this.config.type);
-		return x`
+		return b`
       <ha-form
         .data=${this.section ? this.config[this.section] ?? {} : this.data || this.config}
         .schema=${schema}
@@ -4803,8 +5931,7 @@ function filterEditorSchemaOnCardType(schema, cardType) {
 	return schema.filter((schema) => schema.cardType === void 0 || cardType.indexOf(schema.cardType) > -1);
 }
 customElements.define("sonos-card-editor-form", Form);
-//#endregion
-//#region src/editor/editor.ts
+// src/editor/editor.ts
 var Tab = /* @__PURE__ */ function(Tab) {
 	Tab["COMMON"] = "Common";
 	Tab["PLAYER"] = "Player";
@@ -4819,7 +5946,7 @@ var Tab = /* @__PURE__ */ function(Tab) {
 var CardEditor = class extends BaseEditor {
 	constructor(..._args) {
 		super(..._args);
-		this.activeTab = Tab.COMMON;
+		this.activeTab = "Common";
 		this.navigatePrev = () => {
 			const idx = this.activeTabIndex;
 			if (idx > 0) {
@@ -4836,7 +5963,7 @@ var CardEditor = class extends BaseEditor {
 		};
 	}
 	get tabs() {
-		return Object.values(Tab).filter((tab) => tab !== Tab.QUEUE || isQueueSupported(this.config));
+		return Object.values(Tab).filter((tab) => tab !== "Queue" || isQueueSupported(this.config));
 	}
 	get activeTabIndex() {
 		return this.tabs.indexOf(this.activeTab);
@@ -4853,16 +5980,16 @@ var CardEditor = class extends BaseEditor {
 		});
 	}
 	render() {
-		if (!this.config) return x``;
+		if (!this.config) return b``;
 		const tabs = this.tabs;
 		const activeIndex = this.activeTabIndex;
 		const showLeftArrow = activeIndex > 0;
 		const showRightArrow = activeIndex < tabs.length - 1;
-		return x`
+		return b`
       <div class="tabs-container">
         <sonos-icon-button class="nav-arrow ${showLeftArrow ? "" : "hidden"}" .path=${mdiChevronLeft} @click=${this.navigatePrev}></sonos-icon-button>
         <div class="tabs-list">
-          ${tabs.map((tab) => x` <button class="tab-button ${this.activeTab === tab ? "active" : ""}" @click=${() => this.activeTab = tab}>${tab}</button> `)}
+          ${tabs.map((tab) => b` <button class="tab-button ${this.activeTab === tab ? "active" : ""}" @click=${() => this.activeTab = tab}>${tab}</button> `)}
         </div>
         <sonos-icon-button class="nav-arrow ${showRightArrow ? "" : "hidden"}" .path=${mdiChevronRight} @click=${this.navigateNext}></sonos-icon-button>
       </div>
@@ -4871,16 +5998,16 @@ var CardEditor = class extends BaseEditor {
 	}
 	renderTabContent() {
 		const c = this.config, h = this.hass;
-		const t = (s, sec) => x`<sonos-card-section-tab .schema=${s} .section=${sec} .config=${c} .hass=${h}></sonos-card-section-tab>`;
+		const t = (s, sec) => b`<sonos-card-section-tab .schema=${s} .section=${sec} .config=${c} .hass=${h}></sonos-card-section-tab>`;
 		return r(this.activeTab, [
-			[Tab.COMMON, () => x`<sonos-card-common-tab .config=${c} .hass=${h}></sonos-card-common-tab>`],
-			[Tab.PLAYER, () => x`<sonos-card-player-tab .config=${c} .hass=${h}></sonos-card-player-tab>`],
-			[Tab.MEDIA_BROWSER, () => x`<sonos-card-media-browser-tab .config=${c} .hass=${h}></sonos-card-media-browser-tab>`],
-			[Tab.GROUPS, () => t(GROUPS_SCHEMA, "groups")],
-			[Tab.GROUPING, () => t(GROUPING_SCHEMA, "grouping")],
-			[Tab.VOLUMES, () => t(VOLUMES_SCHEMA, "volumes")],
-			[Tab.QUEUE, () => t(QUEUE_SCHEMA, "queue")],
-			[Tab.SEARCH, () => t(SEARCH_SCHEMA, "search")]
+			["Common", () => b`<sonos-card-common-tab .config=${c} .hass=${h}></sonos-card-common-tab>`],
+			["Player", () => b`<sonos-card-player-tab .config=${c} .hass=${h}></sonos-card-player-tab>`],
+			["Media Browser", () => b`<sonos-card-media-browser-tab .config=${c} .hass=${h}></sonos-card-media-browser-tab>`],
+			["Groups", () => t(GROUPS_SCHEMA, "groups")],
+			["Grouping", () => t(GROUPING_SCHEMA, "grouping")],
+			["Volumes", () => t(VOLUMES_SCHEMA, "volumes")],
+			["Queue", () => t(QUEUE_SCHEMA, "queue")],
+			["Search", () => t(SEARCH_SCHEMA, "search")]
 		]);
 	}
 	static get styles() {
@@ -4947,8 +6074,7 @@ var CardEditor = class extends BaseEditor {
 };
 __decorate$1([r$3()], CardEditor.prototype, "activeTab", void 0);
 customElements.define("sonos-card-editor", CardEditor);
-//#endregion
-//#region src/components/shuffle.ts
+// src/components/shuffle.ts
 var Shuffle = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -4957,7 +6083,7 @@ var Shuffle = class extends i$5 {
 	render() {
 		this.activePlayer = this.store.activePlayer;
 		this.mediaControlService = this.store.mediaControlService;
-		return x`<sonos-icon-button @click=${this.shuffle} .path=${this.shuffleIcon()}></sonos-icon-button> `;
+		return b`<sonos-icon-button @click=${this.shuffle} .path=${this.shuffleIcon()}></sonos-icon-button> `;
 	}
 	shuffleIcon() {
 		return this.activePlayer?.attributes.shuffle ? mdiShuffle : mdiShuffleDisabled;
@@ -4965,8 +6091,7 @@ var Shuffle = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], Shuffle.prototype, "store", void 0);
 customElements.define("sonos-shuffle", Shuffle);
-//#endregion
-//#region src/components/repeat.ts
+// src/components/repeat.ts
 var Repeat = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -4975,7 +6100,7 @@ var Repeat = class extends i$5 {
 	render() {
 		this.activePlayer = this.store.activePlayer;
 		this.mediaControlService = this.store.mediaControlService;
-		return x`<sonos-icon-button @click=${this.repeat} .path=${this.repeatIcon()}></sonos-icon-button> `;
+		return b`<sonos-icon-button @click=${this.repeat} .path=${this.repeatIcon()}></sonos-icon-button> `;
 	}
 	repeatIcon() {
 		const repeatState = this.activePlayer?.attributes.repeat;
@@ -4984,8 +6109,51 @@ var Repeat = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], Repeat.prototype, "store", void 0);
 customElements.define("sonos-repeat", Repeat);
-//#endregion
-//#region src/components/source.ts
+// src/components/autoplay.ts
+var _Autoplay;
+var Autoplay = class extends i$5 {
+	constructor(..._args) {
+		super(..._args);
+		this.toggle = async () => await this.store.hassService.musicAssistantService.toggleAutoplay(this.store.activePlayer);
+	}
+	render() {
+		const switchEntityId = this.store.hassService.musicAssistantService.getAutoplaySwitchEntityId(this.store.activePlayer);
+		const state = switchEntityId ? this.store.hass.states[switchEntityId]?.state : void 0;
+		if (state !== "on" && state !== "off") return A;
+		const on = state === "on";
+		return b`<sonos-icon-button
+      class=${on ? "on" : "off"}
+      @click=${this.toggle}
+      .path=${mdiInfinity}
+      title=${on ? "Autoplay on" : "Autoplay off"}
+    ></sonos-icon-button>`;
+	}
+};
+_Autoplay = Autoplay;
+_Autoplay.styles = i$8`
+    .on {
+      color: var(--primary-color);
+    }
+    .off {
+      opacity: 0.45;
+      position: relative;
+    }
+    .off::after {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 50%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transform: rotate(-45deg);
+      pointer-events: none;
+    }
+  `;
+__decorate$1([n$5({ attribute: false })], Autoplay.prototype, "store", void 0);
+customElements.define("sonos-autoplay", Autoplay);
+// src/components/source.ts
 var Source = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -5010,7 +6178,7 @@ var Source = class extends i$5 {
 			this.selectedSourcePlayerId = this.activePlayer.id;
 		}
 		const sourceLabel = this.store.hass.localize("ui.card.media_player.source") || "Source";
-		return x`
+		return b`
       <div>
         <span>${sourceLabel}</span>
         <ha-select .label=${sourceLabel} .value=${this.selectedSource ?? this.activePlayer.attributes.source ?? ""} .options=${this.activePlayer.attributes.source_list?.map((source) => ({
@@ -5039,8 +6207,7 @@ __decorate$1([n$5({ attribute: false })], Source.prototype, "player", void 0);
 __decorate$1([r$3()], Source.prototype, "selectedSource", void 0);
 __decorate$1([r$3()], Source.prototype, "selectedSourcePlayerId", void 0);
 customElements.define("sonos-source", Source);
-//#endregion
-//#region src/card.ts
+// src/card.ts
 var { GROUPING, GROUPS, MEDIA_BROWSER, PLAYER, VOLUMES, QUEUE, SEARCH } = Section;
 var TITLE_HEIGHT = 2;
 var FOOTER_HEIGHT = 5;
@@ -5048,9 +6215,14 @@ var Card = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.configError = null;
+		this.artworkBackgroundExtended = false;
 		this.hashChangeListener = () => {
+			if (!window.location.hash) return;
 			this.activePlayerId = void 0;
 			this.createStore();
+		};
+		this.artworkExtendedListener = (event) => {
+			this.artworkBackgroundExtended = !!event.detail?.extended;
 		};
 		this.showSectionListener = (event) => {
 			const section = event.detail;
@@ -5070,8 +6242,10 @@ var Card = class extends i$5 {
 		this.callMediaDoneListener = () => {
 			this.cancelLoader = true;
 			const duration = Date.now() - this.loaderTimestamp;
-			if (this.showLoader) if (duration < 1e3) setTimeout(() => this.showLoader = false, 1e3 - duration);
-			else this.showLoader = false;
+			if (this.showLoader) {
+				if (duration < 1e3) setTimeout(() => this.showLoader = false, 1e3 - duration);
+				else this.showLoader = false;
+			}
 		};
 		this.activePlayerListener = (event) => {
 			const newEntityId = event.detail.entityId;
@@ -5095,26 +6269,26 @@ var Card = class extends i$5 {
 		const title = this.config.title;
 		height = title ? height + TITLE_HEIGHT : height;
 		const noPlayersText = isSonosCard(this.config) ? "No supported players found" : "No players found. Make sure you have configured entities in the card's configuration, or configured `entityPlatform`.";
-		return x`
+		return b`
       <ha-card style=${this.haCardStyle(height)}>
         <div class="loader" ?hidden=${!this.showLoader}>
           <ha-circular-progress indeterminate></ha-circular-progress></div
         >
         </div>
-        ${title ? x`<div class="title">${title}</div>` : x``}
-        ${this.configError ? x`<div class="no-players">${this.configError}</div>` : x``}
-        <div class="content" style=${this.contentStyle(contentHeight)}>
+        ${title ? b`<div class="title">${title}</div>` : b``}
+        ${this.configError ? b`<div class="no-players">${this.configError}</div>` : b``}
+        <div class="content" style=${this.contentStyle(contentHeight, showFooter)}>
           ${this.activePlayerId ? r(this.section, [
-			[PLAYER, () => x` <sonos-player .store=${this.store}></sonos-player>`],
-			[GROUPS, () => x` <sonos-groups .store=${this.store} @active-player=${this.activePlayerListener}></sonos-groups>`],
-			[GROUPING, () => x`<sonos-grouping .store=${this.store} @active-player=${this.activePlayerListener}></sonos-grouping>`],
-			[VOLUMES, () => x` <sonos-volumes .store=${this.store}></sonos-volumes>`],
-			[MEDIA_BROWSER, () => x`<sonos-media-browser .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-media-browser>`],
-			[QUEUE, () => x`<sonos-queue .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-queue>`],
-			[SEARCH, () => x`<sonos-search .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-search>`]
-		]) : x`<div class="no-players">${noPlayersText}</div>`}
+			[PLAYER, () => b` <sonos-player .store=${this.store} @artwork-background-extended=${this.artworkExtendedListener}></sonos-player>`],
+			[GROUPS, () => b` <sonos-groups .store=${this.store} @active-player=${this.activePlayerListener}></sonos-groups>`],
+			[GROUPING, () => b`<sonos-grouping .store=${this.store} @active-player=${this.activePlayerListener}></sonos-grouping>`],
+			[VOLUMES, () => b` <sonos-volumes .store=${this.store}></sonos-volumes>`],
+			[MEDIA_BROWSER, () => b`<sonos-media-browser .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-media-browser>`],
+			[QUEUE, () => b`<sonos-queue .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-queue>`],
+			[SEARCH, () => b`<sonos-search .store=${this.store} @item-selected=${this.onMediaItemSelected}></sonos-search>`]
+		]) : b`<div class="no-players">${noPlayersText}</div>`}
         </div>
-        ${n(showFooter, () => x`<sonos-footer
+        ${n(showFooter, () => b`<sonos-footer
               style=${this.footerStyle(footerHeight)}
               .config=${this.config}
               .section=${this.section}
@@ -5181,17 +6355,19 @@ var Card = class extends i$5 {
 	footerStyle(height) {
 		return o$1({
 			height: `${height}rem`,
-			padding: "0 1rem"
+			padding: "0 1rem",
+			position: "relative"
 		});
 	}
-	contentStyle(height) {
+	contentStyle(height, showFooter) {
 		return o$1({
-			overflowY: "auto",
+			overflowY: showFooter && this.section === PLAYER && this.artworkBackgroundExtended ? "visible" : "auto",
 			height: `${height}rem`
 		});
 	}
 	setConfig(config) {
 		const newConfig = JSON.parse(JSON.stringify(config));
+		newConfig.player = normalizePlayerConfig(newConfig.player);
 		for (const [key, value] of Object.entries(newConfig)) if (Array.isArray(value) && value.length === 0) delete newConfig[key];
 		const showQueue = isQueueSupported(newConfig);
 		const sections = newConfig.sections || Object.values(Section).filter((section) => showQueue || section !== QUEUE);
@@ -5207,6 +6383,7 @@ var Card = class extends i$5 {
 			if (newConfig.showNonSonosPlayers) newConfig.entityPlatform = void 0;
 		}
 		this.configError = this.getConfigError(newConfig);
+		if (this.config && newConfig.entityId && newConfig.entityId !== this.config.entityId) this.activePlayerId = newConfig.entityId;
 		this.config = newConfig;
 	}
 	getConfigError(config) {
@@ -5224,7 +6401,7 @@ var Card = class extends i$5 {
         --mdc-icon-size: 2rem;
       }
       ha-circular-progress {
-        --md-sys-color-primary: var(--accent-color);
+        --md-sys-color-primary: var(--primary-color);
       }
       .loader {
         position: absolute;
@@ -5232,7 +6409,7 @@ var Card = class extends i$5 {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        --mdc-theme-primary: var(--accent-color);
+        --mdc-theme-primary: var(--primary-color);
       }
       .title {
         margin: 0.4rem 0;
@@ -5257,8 +6434,8 @@ __decorate$1([r$3()], Card.prototype, "loaderTimestamp", void 0);
 __decorate$1([r$3()], Card.prototype, "cancelLoader", void 0);
 __decorate$1([r$3()], Card.prototype, "activePlayerId", void 0);
 __decorate$1([r$3()], Card.prototype, "configError", void 0);
-//#endregion
-//#region src/model/grouping-item.ts
+__decorate$1([r$3()], Card.prototype, "artworkBackgroundExtended", void 0);
+// src/model/grouping-item.ts
 var GroupingItem = class {
 	constructor(player, activePlayer, isModified) {
 		this.isDisabled = false;
@@ -5271,8 +6448,7 @@ var GroupingItem = class {
 		this.icon = this.isSelected ? "check-circle" : "checkbox-blank-circle-outline";
 	}
 };
-//#endregion
-//#region src/sections/grouping/grouping-section.styles.ts
+// src/sections/grouping/grouping-section.styles.ts
 var groupingSectionStyles = [listStyle, i$8`
     :host {
       --mdc-icon-size: 24px;
@@ -5293,7 +6469,7 @@ var groupingSectionStyles = [listStyle, i$8`
       padding-top: 0.5rem;
     }
     .apply {
-      --control-button-background-color: var(--accent-color);
+      --control-button-background-color: var(--primary-color);
     }
     [hidden] {
       display: none !important;
@@ -5312,8 +6488,7 @@ var groupingSectionStyles = [listStyle, i$8`
       pointer-events: none;
     }
   `];
-//#endregion
-//#region src/sections/grouping/grouping-utils.ts
+// src/sections/grouping/grouping-utils.ts
 var SYNC_POLL_INTERVAL = 500;
 var SYNC_TIMEOUT = 3e4;
 function buildGroupingItems(store, modifiedItems) {
@@ -5353,19 +6528,18 @@ function waitForGroupSync(getStore, mainPlayerId, expectedIds) {
 		}, SYNC_POLL_INTERVAL);
 	});
 }
-//#endregion
-//#region src/sections/grouping/grouping-button.ts
+// src/sections/grouping/grouping-button.ts
 var GroupingButton = class extends i$5 {
 	render() {
-		const iconAndName = !!this.icon && !!this.name || E;
+		const iconAndName = !!this.icon && !!this.name || A;
 		const buttonStyle = o$1({
 			...this.buttonColor ? { "--control-button-background-color": this.buttonColor } : {},
 			...this.fontSize ? { fontSize: `${this.fontSize}rem` } : {}
 		});
-		return x`
-      <ha-control-button selected=${this.selected || E} style=${buttonStyle}>
+		return b`
+      <ha-control-button selected=${this.selected || A} style=${buttonStyle}>
         <div>
-          ${this.icon ? x` <ha-icon icon-and-name=${iconAndName} .icon=${this.icon}></ha-icon>` : ""} ${this.name ? x`<span>${this.name}</span>` : ""}
+          ${this.icon ? b` <ha-icon icon-and-name=${iconAndName} .icon=${this.icon}></ha-icon>` : ""} ${this.name ? b`<span>${this.name}</span>` : ""}
         </div>
       </ha-control-button>
     `;
@@ -5374,11 +6548,11 @@ var GroupingButton = class extends i$5 {
 		return i$8`
       ha-control-button {
         width: fit-content;
-        --control-button-background-color: var(--secondary-text-color);
-        --control-button-icon-color: var(--secondary-text-color);
+        --control-button-background-color: var(--grouping-button-color, var(--accent-color));
+        --control-button-icon-color: var(--grouping-button-color, var(--accent-color));
       }
       ha-control-button[selected] {
-        --control-button-icon-color: var(--accent-color);
+        --control-button-background-opacity: 0.3;
       }
 
       span {
@@ -5393,8 +6567,7 @@ __decorate$1([n$5()], GroupingButton.prototype, "selected", void 0);
 __decorate$1([n$5()], GroupingButton.prototype, "buttonColor", void 0);
 __decorate$1([n$5()], GroupingButton.prototype, "fontSize", void 0);
 customElements.define("sonos-grouping-button", GroupingButton);
-//#endregion
-//#region src/sections/grouping/grouping-actions.ts
+// src/sections/grouping/grouping-actions.ts
 var GroupingActions = class extends i$5 {
 	render() {
 		const { store, selectedPredefinedGroup } = this;
@@ -5403,11 +6576,12 @@ var GroupingActions = class extends i$5 {
 		const unJoinAllIcon = store.config.grouping?.buttonIcons?.unJoinAll ?? "mdi:minus-box-multiple-outline";
 		const pgIcon = store.config.grouping?.buttonIcons?.predefinedGroup ?? "mdi:speaker-multiple";
 		const fontSize = store.config.grouping?.buttonFontSize;
-		const isCompact = store.config.grouping?.compact || E;
+		const isCompact = store.config.grouping?.compact || A;
 		const hideUngroupButtons = !!store.config.grouping?.hideUngroupAllButtons;
-		return x`
+		return b`
       <div class="predefined-groups" compact=${isCompact}>
         <sonos-grouping-button
+          class="select-all"
           ?hidden=${hideUngroupButtons || !notJoinedCount}
           @click=${() => this.dispatch({ type: "select-all" })}
           .icon=${joinAllIcon}
@@ -5415,6 +6589,7 @@ var GroupingActions = class extends i$5 {
           .fontSize=${fontSize}
         ></sonos-grouping-button>
         <sonos-grouping-button
+          class="select-none"
           ?hidden=${hideUngroupButtons || !joinedCount}
           @click=${() => this.dispatch({ type: "deselect-all" })}
           .icon=${unJoinAllIcon}
@@ -5423,7 +6598,7 @@ var GroupingActions = class extends i$5 {
         ></sonos-grouping-button>
         ${store.predefinedGroups.map((pg) => {
 			const isSelected = selectedPredefinedGroup?.name === pg.name;
-			return x` <sonos-grouping-button
+			return b` <sonos-grouping-button
             @click=${() => this.dispatch({
 				type: "select-predefined-group",
 				predefinedGroup: pg
@@ -5447,6 +6622,12 @@ var GroupingActions = class extends i$5 {
 	}
 	static get styles() {
 		return i$8`
+      .select-all {
+        --grouping-button-color: var(--primary-color);
+      }
+      .select-none {
+        --grouping-button-color: var(--error-color);
+      }
       .predefined-groups {
         margin: 1rem;
         display: flex;
@@ -5464,8 +6645,7 @@ var GroupingActions = class extends i$5 {
 __decorate$1([n$5({ attribute: false })], GroupingActions.prototype, "store", void 0);
 __decorate$1([n$5({ attribute: false })], GroupingActions.prototype, "selectedPredefinedGroup", void 0);
 customElements.define("sonos-grouping-actions", GroupingActions);
-//#endregion
-//#region src/sections/grouping/grouping-item-row.ts
+// src/sections/grouping/grouping-item-row.ts
 var GroupingItemRow = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -5473,18 +6653,26 @@ var GroupingItemRow = class extends i$5 {
 	}
 	render() {
 		const { item, applying, store } = this;
-		return x`
-      <div class="item" modified=${item.isModified || E} disabled=${item.isDisabled || applying || E} compact=${store.config.grouping?.compact || E}>
-        <ha-icon class="icon" selected=${item.isSelected || E} .icon="mdi:${item.icon}" @click=${this.handleToggle}></ha-icon>
+		const isModified = item.isModified || A;
+		const isDisabled = item.isDisabled || applying || A;
+		const isCompact = store.config.grouping?.compact || A;
+		const isSelected = item.isSelected || A;
+		const hideVolumes = !!store.config.grouping?.hideVolumes;
+		return b`
+      <div class="item" selected=${isSelected} modified=${isModified} disabled=${isDisabled} compact=${isCompact}>
+        <ha-icon class="icon" selected=${isSelected} .icon="mdi:${item.icon}" @click=${this.handleToggle}></ha-icon>
+        ${item.player.attributes.icon && store.config.grouping?.showCustomIcons !== false ? b`<ha-icon class="icon custom" .icon=${item.player.attributes.icon} @click=${this.handleToggle}></ha-icon>` : A}
         <div class="name-and-volume">
           <span class="name">${item.name}</span>
           <sonos-volume
             class="volume"
-            ?hidden=${!!store.config.grouping?.hideVolumes}
+            ?hidden=${hideVolumes}
             .store=${store}
             .player=${item.player}
             .updateMembers=${false}
             .slim=${true}
+            .showUpDownButtons=${!!store.config.player?.showVolumeUpAndDownButtons}
+            .name=${item.name}
           ></sonos-volume>
         </div>
       </div>
@@ -5514,7 +6702,12 @@ var GroupingItemRow = class extends i$5 {
         padding-right: 0.5rem;
         flex-shrink: 0;
       }
-      .icon[selected] {
+      .icon.custom {
+        color: var(--secondary-text-color);
+        cursor: pointer;
+        --mdc-icon-size: 48px;
+      }
+      .item[selected] .icon {
         color: var(--accent-color);
       }
       .item[modified] .name {
@@ -5528,9 +6721,14 @@ var GroupingItemRow = class extends i$5 {
         display: flex;
         flex-direction: column;
         flex: 1;
+        min-width: 0;
       }
       .volume {
-        --accent-color: var(--secondary-text-color);
+        flex: 1;
+        min-width: 0;
+      }
+      .item[selected] .volume {
+        --sonos-volume-slider-color: var(--accent-color);
       }
     `;
 	}
@@ -5539,8 +6737,7 @@ __decorate$1([n$5({ attribute: false })], GroupingItemRow.prototype, "store", vo
 __decorate$1([n$5({ attribute: false })], GroupingItemRow.prototype, "item", void 0);
 __decorate$1([n$5({ type: Boolean })], GroupingItemRow.prototype, "applying", void 0);
 customElements.define("sonos-grouping-item-row", GroupingItemRow);
-//#endregion
-//#region src/sections/grouping/grouping-section.ts
+// src/sections/grouping/grouping-section.ts
 var POST_SYNC_DELAY = 1e3;
 var Grouping = class extends i$5 {
 	constructor(..._args) {
@@ -5554,7 +6751,7 @@ var Grouping = class extends i$5 {
 		const { applying, selectedPredefinedGroup, modifiedItems, store } = this;
 		const hasChanges = modifiedItems.length > 0 || !!selectedPredefinedGroup;
 		const hideButtons = applying || !hasChanges || !!store.config.grouping?.skipApplyButton;
-		return x`
+		return b`
       <div class="wrapper">
         <sonos-grouping-actions
           .store=${store}
@@ -5562,7 +6759,7 @@ var Grouping = class extends i$5 {
           @grouping-action=${this.handleGroupingAction}
         ></sonos-grouping-actions>
         <div class="list">
-          ${items.map((item) => x`
+          ${items.map((item) => b`
               <sonos-grouping-item-row .store=${store} .item=${item} .applying=${applying} @toggle-item=${this.handleToggleItem}></sonos-grouping-item-row>
             `)}
         </div>
@@ -5635,6 +6832,13 @@ var Grouping = class extends i$5 {
 		this.selectedPredefinedGroup = void 0;
 	}
 	async selectPredefinedGroup(pg) {
+		if (pg.tapAction) {
+			this.dispatchEvent(customEvent(HASS_ACTION, {
+				config: { tap_action: pg.tapAction },
+				action: "tap"
+			}));
+			return;
+		}
 		let hasChanges = false;
 		for (const item of this.groupingItems) if (pg.entities.some((e) => e.player.id === item.player.id) !== item.isSelected) {
 			this.toggleModifiedItem(item);
@@ -5657,16 +6861,15 @@ __decorate$1([n$5({ attribute: false })], Grouping.prototype, "store", void 0);
 __decorate$1([r$3()], Grouping.prototype, "modifiedItems", void 0);
 __decorate$1([r$3()], Grouping.prototype, "selectedPredefinedGroup", void 0);
 __decorate$1([r$3()], Grouping.prototype, "applying", void 0);
-//#endregion
-//#region src/components/playing-bars.ts
+// src/components/playing-bars.ts
 var PlayingBars = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.show = false;
 	}
 	render() {
-		if (!this.show) return E;
-		return x`
+		if (!this.show) return A;
+		return b`
       <div class="bars">
         <div></div>
         <div></div>
@@ -5676,14 +6879,18 @@ var PlayingBars = class extends i$5 {
 	}
 	static get styles() {
 		return i$8`
+      /* Animate transform, not height: height forces layout/paint every
+         frame (constant ~10-15% CPU in Safari/WebKit, maxi #210), while
+         scaleY is GPU-composited. Fixed 1rem height scaled 0.15-1 gives
+         the same 0.15rem-1rem bars. */
       @keyframes sound {
         0% {
           opacity: 0.35;
-          height: 0.15rem;
+          transform: scaleY(0.15);
         }
         100% {
           opacity: 1;
-          height: 1rem;
+          transform: scaleY(1);
         }
       }
 
@@ -5701,7 +6908,9 @@ var PlayingBars = class extends i$5 {
       .bars > div {
         background: var(--secondary-text-color);
         bottom: 0;
-        height: 0.15rem;
+        height: 1rem;
+        transform-origin: bottom;
+        will-change: transform;
         position: absolute;
         width: 0.15rem;
         animation: sound 0ms -800ms linear infinite alternate;
@@ -5727,8 +6936,7 @@ var PlayingBars = class extends i$5 {
 };
 __decorate$1([n$5({ type: Boolean })], PlayingBars.prototype, "show", void 0);
 customElements.define("sonos-playing-bars", PlayingBars);
-//#endregion
-//#region src/sections/groups/group-icons.ts
+// src/sections/groups/group-icons.ts
 var GroupIcons = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -5738,10 +6946,10 @@ var GroupIcons = class extends i$5 {
 		const length = this.icons.length;
 		const iconsToShow = this.icons.slice(0, 4);
 		const iconClass = length > 1 ? "small" : "";
-		const iconsHtml = iconsToShow.map((icon) => x` <ha-icon class=${iconClass} .icon=${icon}></ha-icon>`);
-		if (length > 4) iconsHtml.splice(3, 1, x`<span>+${length - 3}</span>`);
-		if (length > 2) iconsHtml.splice(2, 0, x`<br />`);
-		return x` <div class="icons" ?empty=${length === 0}>${iconsHtml}</div>`;
+		const iconsHtml = iconsToShow.map((icon) => b` <ha-icon class=${iconClass} .icon=${icon}></ha-icon>`);
+		if (length > 4) iconsHtml.splice(3, 1, b`<span>+${length - 3}</span>`);
+		if (length > 2) iconsHtml.splice(2, 0, b`<br />`);
+		return b` <div class="icons" ?empty=${length === 0}>${iconsHtml}</div>`;
 	}
 	static get styles() {
 		return i$8`
@@ -5771,8 +6979,7 @@ var GroupIcons = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], GroupIcons.prototype, "icons", void 0);
 customElements.define("sonos-group-icons", GroupIcons);
-//#endregion
-//#region src/sections/groups/group.ts
+// src/sections/groups/group.ts
 var Group = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -5782,35 +6989,25 @@ var Group = class extends i$5 {
 		};
 	}
 	render() {
-		const { hideCurrentTrack, itemMargin, backgroundColor, speakersFontSize, titleFontSize, compact } = this.store.config.groups ?? {};
+		const { hideCurrentTrack, itemMargin, backgroundColor, selectedBackgroundColor, speakersFontSize, titleFontSize, compact } = this.store.config.groups ?? {};
+		const groupBackground = this.selected && typeof selectedBackgroundColor === "string" && selectedBackgroundColor.trim() || backgroundColor;
 		const currentTrack = hideCurrentTrack ? "" : this.player.getCurrentTrack();
 		const speakerList = getSpeakerList(this.player, this.store.predefinedGroups);
 		const icons = this.player.members.map((member) => member.attributes.icon).filter((icon) => icon);
-		const listItemStyle = o$1({
+		const buttonStyle = o$1({
 			...itemMargin ? { margin: itemMargin } : {},
-			...backgroundColor ? { background: backgroundColor } : {}
+			...groupBackground ? { background: groupBackground } : {}
 		});
 		const speakersStyle = o$1(speakersFontSize ? { fontSize: `${speakersFontSize}rem` } : {});
 		const titleStyle = o$1(titleFontSize ? { fontSize: `${titleFontSize}rem` } : {});
-		return x`
-      <mwc-list-item
-        hasMeta
-        class=${compact ? "compact" : ""}
-        ?selected=${this.selected}
-        ?activated=${this.selected}
-        @click=${() => this.handleGroupClicked()}
-        style=${listItemStyle}
-      >
-        <div class="row">
-          <sonos-group-icons .icons=${icons}></sonos-group-icons>
-          <div class="text">
-            <span class="speakers" style=${speakersStyle}>${speakerList}</span>
-            <span class="song-title" style=${titleStyle}>${currentTrack}</span>
-          </div>
-        </div>
-
-        <sonos-playing-bars slot="meta" .show=${this.player.isPlaying()}></sonos-playing-bars>
-      </mwc-list-item>
+		const isPlaying = this.player.isPlaying();
+		return b`
+      <ha-list-item-button class=${compact ? "compact" : ""} aria-current=${this.selected} @click=${this.handleGroupClicked} style=${buttonStyle}>
+        <sonos-group-icons slot="start" .icons=${icons}></sonos-group-icons>
+        <span slot="headline" class="speakers" style=${speakersStyle}>${speakerList}</span>
+        <span slot="supporting-text" class="song-title" style=${titleStyle} ?hidden=${!currentTrack}>${currentTrack}</span>
+        <sonos-playing-bars slot="end" .show=${isPlaying} ?hidden=${!isPlaying}></sonos-playing-bars>
+      </ha-list-item-button>
     `;
 	}
 	connectedCallback() {
@@ -5820,60 +7017,65 @@ var Group = class extends i$5 {
 	handleGroupClicked() {
 		if (!this.selected) {
 			this.selected = true;
-			if (!this.store.config.doNotRememberSelectedPlayer) if (this.store.config.storePlayerInSessionStorage) window.sessionStorage.setItem(SESSION_STORAGE_PLAYER_ID, this.player.id);
-			else {
-				const newUrl = window.location.href.replace(/#.*/g, "");
-				window.location.replace(`${newUrl}#${this.player.id}`);
+			if (!this.store.config.doNotRememberSelectedPlayer) {
+				if (this.store.config.storePlayerInSessionStorage) window.sessionStorage.setItem(SESSION_STORAGE_PLAYER_ID, this.player.id);
+				else {
+					const newUrl = window.location.href.replace(/#.*/g, "");
+					window.location.replace(`${newUrl}#${this.player.id}`);
+				}
 			}
 			this.dispatchEntityIdEvent();
 		}
 	}
 	static get styles() {
 		return i$8`
-      mwc-list-item {
-        height: fit-content;
-        margin: 1rem;
+      :host {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      ha-list-item-button {
+        --group-color: var(--primary-color);
+        --ha-row-item-padding-inline: 0 16px;
+        --ha-row-item-padding-block: 1em;
+        --ha-row-item-gap: 0;
+        --ha-list-item-focus-radius: 1rem;
+        margin: 0.5rem 1rem;
         border-radius: 1rem;
+        font: inherit;
+        text-align: start;
+        color: var(--secondary-text-color);
         background: var(--secondary-background-color);
-        padding-left: 0;
+        background: color-mix(in srgb, var(--group-color) 12%, var(--secondary-background-color));
       }
 
-      mwc-list-item.compact {
-        margin: 0.3rem;
+      [aria-current='true'] {
+        --group-color: var(--accent-color);
       }
 
-      .row {
-        display: flex;
-        margin: 1em 0;
-        align-items: center;
-      }
-
-      .text {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+      .compact {
+        --ha-row-item-padding-block: 0.1em;
+        margin: 0.15rem 0.3rem;
       }
 
       .speakers {
+        color: var(--secondary-text-color);
         white-space: initial;
         font-size: calc(var(--sonos-font-size, 1rem) * 1.1);
         font-weight: bold;
-        color: var(--secondary-text-color);
       }
 
       .song-title {
+        color: var(--secondary-text-color);
         font-size: calc(var(--sonos-font-size, 1rem) * 0.9);
-        font-weight: bold;
       }
 
-      .compact ha-icon {
-        --mdc-icon-size: 2em;
-      }
-      .compact div {
-        margin: 0.1em;
-      }
       sonos-playing-bars {
         margin-left: 0.5rem;
+      }
+
+      [hidden] {
+        display: none;
       }
     `;
 	}
@@ -5882,18 +7084,17 @@ __decorate$1([n$5({ attribute: false })], Group.prototype, "store", void 0);
 __decorate$1([n$5({ attribute: false })], Group.prototype, "player", void 0);
 __decorate$1([n$5({ type: Boolean })], Group.prototype, "selected", void 0);
 customElements.define("sonos-group", Group);
-//#endregion
-//#region src/sections/groups/groups-section.ts
+// src/sections/groups/groups-section.ts
 var Groups = class extends i$5 {
 	render() {
 		const { buttonWidth } = this.store.config.groups ?? {};
-		return x`
-      <mwc-list activatable class="list" style=${buttonWidth ? o$1({ width: `${buttonWidth}rem` }) : ""}>
+		return b`
+      <ha-list-base class="list" style=${buttonWidth ? o$1({ width: `${buttonWidth}rem` }) : ""}>
         ${this.store.allGroups.map((group) => {
 			const selected = this.store.activePlayer.id === group.id;
-			return x` <sonos-group .store=${this.store} .player=${group} .selected=${selected}></sonos-group> `;
+			return b`<sonos-group .store=${this.store} .player=${group} .selected=${selected}></sonos-group>`;
 		})}
-      </mwc-list>
+      </ha-list-base>
     `;
 	}
 	static get styles() {
@@ -5901,30 +7102,106 @@ var Groups = class extends i$5 {
 	}
 };
 __decorate$1([n$5({ attribute: false })], Groups.prototype, "store", void 0);
-//#endregion
-//#region src/sections/media-browser/favorites/favorites-list.ts
+// src/sections/media-browser/favorites/favorites-utils.ts
+function getFavoriteItems(items, config) {
+	const favorites = itemsWithFallbacks(items, config);
+	if (config.mediaBrowser?.favorites?.sortByType) favorites.sort((a, b) => (a.favoriteType ?? "").localeCompare(b.favoriteType ?? "") || a.title.localeCompare(b.title));
+	return favorites;
+}
+// src/sections/media-browser/favorites/favorite-type-header.ts
+var _FavoriteTypeHeader;
+var FavoriteTypeHeader = class extends i$5 {
+	willUpdate() {
+		this.hidden = !this.store.config.mediaBrowser?.favorites?.sortByType || !this.favoriteType || this.favoriteType === this.previousType;
+	}
+	render() {
+		const config = this.store.config.mediaBrowser?.favorites;
+		return b`
+      <div
+        style=${o$1({
+			color: config?.typeColor,
+			fontSize: config?.typeFontSize,
+			fontWeight: config?.typeFontWeight,
+			marginBottom: config?.typeMarginBottom
+		})}
+      >
+        ${this.favoriteType}
+      </div>
+    `;
+	}
+};
+_FavoriteTypeHeader = FavoriteTypeHeader;
+_FavoriteTypeHeader.styles = i$8`
+    :host {
+      display: block;
+      width: 100%;
+      margin-top: 0.2rem;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+  `;
+__decorate$1([n$5({ attribute: false })], FavoriteTypeHeader.prototype, "store", void 0);
+__decorate$1([n$5({ type: String })], FavoriteTypeHeader.prototype, "favoriteType", void 0);
+__decorate$1([n$5({ type: String })], FavoriteTypeHeader.prototype, "previousType", void 0);
+customElements.define("sonos-favorite-type-header", FavoriteTypeHeader);
+// src/sections/media-browser/favorites/favorites-list.ts
 var FavoritesList = class extends i$5 {
 	render() {
-		this.config = this.store.config;
-		return x`
-      <mwc-list multi class="list">
-        ${itemsWithFallbacks(this.items, this.config).map((item) => {
-			return x`
-            <sonos-media-row @click=${() => this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, item))} .item=${item} .store=${this.store}></sonos-media-row>
+		const items = getFavoriteItems(this.items, this.store.config);
+		const mediaBrowserConfig = this.store.config.mediaBrowser ?? {};
+		const options = {
+			twoLineItems: mediaBrowserConfig.twoLineItems,
+			showProvider: mediaBrowserConfig.showProvider
+		};
+		return b`
+      <ha-list-base class="list">
+        ${items.map((item, index) => {
+			return b`
+            <sonos-favorite-type-header
+              .store=${this.store}
+              .favoriteType=${item.favoriteType}
+              .previousType=${items[index - 1]?.favoriteType}
+            ></sonos-favorite-type-header>
+            ${(() => {
+				const display = browseItemDisplay(item, options);
+				return b`<sonos-media-row
+                @click=${() => this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, item))}
+                .item=${{
+					...item,
+					title: display.title
+				}}
+                .store=${this.store}
+                .twoLine=${!!options.twoLineItems}
+                .subtitle=${display.subtitle ?? ""}
+                .providerLabel=${display.provider}
+              ></sonos-media-row>`;
+			})()}
           `;
 		})}
-      </mwc-list>
+      </ha-list-base>
     `;
 	}
 	static get styles() {
-		return listStyle;
+		return [listStyle, i$8`
+        sonos-favorite-type-header {
+          margin-top: 1.2rem;
+          margin-left: 0;
+        }
+
+        sonos-favorite-type-header:first-child {
+          margin-top: 0.5rem;
+        }
+      `];
 	}
 };
 __decorate$1([n$5({ attribute: false })], FavoritesList.prototype, "store", void 0);
 __decorate$1([n$5({ type: Array })], FavoritesList.prototype, "items", void 0);
 customElements.define("sonos-favorites-list", FavoritesList);
-//#endregion
-//#region src/sections/media-browser/utils.ts
+// src/sections/media-browser/utils.ts
 var mediaGridCardStyles = i$8`
   .child {
     display: flex;
@@ -5940,6 +7217,24 @@ var mediaGridCardStyles = i$8`
 
   .child ha-card {
     overflow: hidden;
+  }
+
+  /* Two-line/provider grid items match the search grid tile: a dark box
+     (secondary background) behind image and text, primary-colored title. */
+  .child.boxed ha-card {
+    background: var(--secondary-background-color);
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .child.boxed .title {
+    color: var(--primary-text-color);
+    font-size: calc(var(--sonos-font-size, 1rem) * 0.85);
+  }
+
+  .child.boxed .browse-subtitle {
+    font-size: calc(var(--sonos-font-size, 1rem) * 0.75);
   }
 
   .child ha-card .thumbnail {
@@ -5988,10 +7283,30 @@ var mediaGridCardStyles = i$8`
     white-space: nowrap;
   }
 
+  .child .title.bold-title {
+    font-weight: 500;
+  }
+
   .child ha-card .title {
     margin-bottom: 6px;
     padding-left: 8px;
     padding-right: 8px;
+  }
+
+  .grid-text {
+    padding: 7px 8px 6px;
+  }
+
+  .grid-text .grid-line {
+    color: var(--secondary-text-color);
+    font-size: calc(var(--sonos-font-size, 1rem) * 0.8);
+    font-weight: normal;
+    line-height: 1.35;
+    min-height: 1.35em;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   ha-card:hover .image {
@@ -6000,12 +7315,12 @@ var mediaGridCardStyles = i$8`
   }
 `;
 function renderMediaGridCard(params) {
-	const { item, onClick, thumbnailContent, actionContent = E, titleContent, cardStyle } = params;
-	return x`
-    <div class="child" .item=${item} @click=${onClick}>
+	const { item, onClick, thumbnailContent, actionContent = A, titleContent, cardStyle, boxed } = params;
+	return b`
+    <div class="child ${boxed ? "boxed" : ""}" .item=${item} @click=${onClick}>
       <ha-card outlined style=${cardStyle ?? ""}>
         <div class="thumbnail">${thumbnailContent} ${actionContent}</div>
-        ${titleContent !== void 0 ? titleContent : x`<div class="title">${item.title}</div>`}
+        ${titleContent !== void 0 ? titleContent : b`<div class="title">${item.title}</div>`}
       </ha-card>
     </div>
   `;
@@ -6016,39 +7331,30 @@ async function playAll(store, children) {
 	return children[0];
 }
 function renderShortcutButton(shortcut, onClick, isActive = false) {
-	if (!shortcut?.media_content_id || !shortcut?.media_content_type || !shortcut?.name) return E;
+	if (!shortcut?.media_content_id || !shortcut?.media_content_type || !shortcut?.name) return A;
 	const icon = shortcut.icon ?? "M17,3H7A2,2 0 0,0 5,5V21L12,18L19,21V5C19,3.89 18.1,3 17,3Z";
-	return x`
+	return b`
     <sonos-icon-button class=${isActive ? "shortcut-active" : ""} @click=${onClick} title=${shortcut.name} .path=${icon.startsWith("mdi:") ? void 0 : icon}>
-      ${icon.startsWith("mdi:") ? x`<ha-icon .icon=${icon}></ha-icon>` : E}
+      ${icon.startsWith("mdi:") ? b`<ha-icon .icon=${icon}></ha-icon>` : A}
     </sonos-icon-button>
   `;
 }
-//#endregion
-//#region src/sections/media-browser/favorites/favorites-icons.ts
+// src/sections/media-browser/favorites/favorites-icons.ts
 var FavoritesIcons = class extends i$5 {
 	render() {
 		const mediaBrowserConfig = this.store.config.mediaBrowser ?? {};
 		const favoritesConfig = this.store.config.mediaBrowser?.favorites ?? {};
-		const items = itemsWithFallbacks(this.items, this.store.config);
-		let prevType = "";
-		this.sortItemsByFavoriteTypeIfConfigured(items, favoritesConfig);
-		const typeColor = favoritesConfig.typeColor;
-		const typeFontSize = favoritesConfig.typeFontSize;
-		const typeFontWeight = favoritesConfig.typeFontWeight;
-		const typeMarginBottom = favoritesConfig.typeMarginBottom;
-		return x`
-      <style>
-        .favorite-type {
-          ${typeColor ? `color: ${typeColor};` : ""}
-          ${typeFontSize ? `font-size: ${typeFontSize};` : ""}
-          ${typeFontWeight ? `font-weight: ${typeFontWeight};` : ""}
-          ${typeMarginBottom ? `margin-bottom: ${typeMarginBottom};` : ""}
-        }
-      </style>
+		const items = getFavoriteItems(this.items, this.store.config);
+		const options = {
+			twoLineItems: mediaBrowserConfig.twoLineItems,
+			showProvider: mediaBrowserConfig.showProvider
+		};
+		const displays = items.map((item) => browseItemDisplay(item, options));
+		const showSubtitleRow = !!options.twoLineItems && displays.some((d) => d.subtitle);
+		const showProviderRow = !!options.showProvider && displays.some((d) => d.provider);
+		return b`
       <div class="icons">
-        ${items.map((item) => {
-			const showFavoriteType = favoritesConfig.sortByType && item.favoriteType !== prevType || E;
+        ${items.map((item, index) => {
 			const showTitle = !item.thumbnail || !favoritesConfig.hideTitleForThumbnailIcons;
 			const thumbnailInset = favoritesConfig.iconPadding !== void 0 ? `${favoritesConfig.iconPadding}rem` : void 0;
 			const imageStyle = [thumbnailInset ? `top:${thumbnailInset};right:${thumbnailInset};bottom:${thumbnailInset};left:${thumbnailInset};` : "", item.thumbnail ? `background-image:url("${item.thumbnail}")` : ""].join(" ");
@@ -6056,28 +7362,30 @@ var FavoritesIcons = class extends i$5 {
 				color: favoritesConfig.iconTitleColor ?? "",
 				backgroundColor: favoritesConfig.iconTitleBackgroundColor ?? ""
 			});
-			const toRender = x`
-            <div class="favorite-type" show=${showFavoriteType}>${item.favoriteType}</div>
+			return b`
+            <sonos-favorite-type-header
+              .store=${this.store}
+              .favoriteType=${item.favoriteType}
+              .previousType=${items[index - 1]?.favoriteType}
+            ></sonos-favorite-type-header>
             <div style=${this.buttonStyle(mediaBrowserConfig.itemsPerRow || 4)}>
               ${renderMediaGridCard({
 				item,
+				boxed: !!(options.twoLineItems || options.showProvider),
 				onClick: () => this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, item)),
-				thumbnailContent: item.thumbnail ? x`<div class="image" style=${imageStyle}></div>` : x`<div class="image image-placeholder" style=${thumbnailInset ? imageStyle : ""}></div>`,
-				titleContent: showTitle ? x`<div class="title" style=${titleStyle}>${item.title}</div>` : E,
+				thumbnailContent: item.thumbnail ? b`<div class="image" style=${imageStyle}></div>` : b`<div class="image image-placeholder" style=${thumbnailInset ? imageStyle : ""}></div>`,
+				titleContent: showTitle ? b`<div class="title ${options.twoLineItems || options.showProvider ? "bold-title" : ""}" style=${titleStyle}>
+                        ${displays[index].title}
+                      </div>
+                      ${showSubtitleRow ? b`<div class="browse-subtitle">${displays[index].subtitle || "\xA0"}</div>` : A}
+                      ${showProviderRow ? b`<div class="browse-subtitle">${displays[index].provider || "\xA0"}</div>` : A}` : A,
 				cardStyle: favoritesConfig.iconBorder ? `border:${favoritesConfig.iconBorder};` : ""
 			})}
             </div>
           `;
-			prevType = item.favoriteType;
-			return toRender;
 		})}
       </div>
     `;
-	}
-	sortItemsByFavoriteTypeIfConfigured(items, config) {
-		if (config.sortByType) items.sort((a, b) => {
-			return a.favoriteType?.localeCompare(b.favoriteType ?? "") || a.title.localeCompare(b.title);
-		});
 	}
 	buttonStyle(favoritesItemsPerRow) {
 		const margin = `${this.store.config.mediaBrowser?.favorites?.iconMarginPercentage ?? 1}%`;
@@ -6100,16 +7408,20 @@ var FavoritesIcons = class extends i$5 {
           background: var(--secondary-background-color);
         }
 
-        .favorite-type {
-          width: 100%;
-          display: none;
-          margin-top: 0.2rem;
-          margin-left: 15px;
-          font-weight: bold;
+        .browse-subtitle {
+          color: var(--secondary-text-color);
+          font-size: calc(var(--sonos-font-size, 1rem) * 0.8);
+          line-height: 1.4;
+          min-height: 1.4em;
+          padding: 0 8px;
+          text-align: left;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
-        .favorite-type[show] {
-          display: block;
+        .browse-subtitle:last-child {
+          padding-bottom: 8px;
         }
       `
 		];
@@ -6118,8 +7430,7 @@ var FavoritesIcons = class extends i$5 {
 __decorate$1([n$5({ attribute: false })], FavoritesIcons.prototype, "store", void 0);
 __decorate$1([n$5({ attribute: false })], FavoritesIcons.prototype, "items", void 0);
 customElements.define("sonos-favorites-icons", FavoritesIcons);
-//#endregion
-//#region src/sections/media-browser/favorites/favorites.ts
+// src/sections/media-browser/favorites/favorites.ts
 var Favorites = class Favorites extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -6128,6 +7439,11 @@ var Favorites = class Favorites extends i$5 {
 		this.cachedFavoritesPlayerId = null;
 		this.onFavoriteSelected = async (event) => {
 			const mediaItem = event.detail;
+			event.stopPropagation();
+			if ((this.store.config.mediaBrowser?.favorites?.expandOnTap ?? false) && mediaItem.can_expand && mediaItem.media_content_id) {
+				this.dispatchEvent(customEvent("favorite-browse", mediaItem));
+				return;
+			}
 			await this.playFavorite(mediaItem);
 			this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, mediaItem));
 		};
@@ -6181,12 +7497,12 @@ var Favorites = class Favorites extends i$5 {
 		else await this.store.mediaControlService.setSource(player, mediaItem.title);
 	}
 	render() {
-		if (!this.cachedFavorites) return E;
-		if (!this.cachedFavorites.length) return x`<div class="no-items">No favorites found</div>`;
-		if (this.layout !== "list") return x`
+		if (!this.cachedFavorites) return A;
+		if (!this.cachedFavorites.length) return b`<div class="no-items">No favorites found</div>`;
+		if (this.layout !== "list") return b`
         <sonos-favorites-icons .items=${this.cachedFavorites} .store=${this.store} @item-selected=${this.onFavoriteSelected}></sonos-favorites-icons>
       `;
-		else return x`
+		else return b`
         <sonos-favorites-list .items=${this.cachedFavorites} .store=${this.store} @item-selected=${this.onFavoriteSelected}></sonos-favorites-list>
       `;
 	}
@@ -6213,8 +7529,7 @@ var Favorites = class Favorites extends i$5 {
 __decorate$1([n$5({ attribute: false })], Favorites.prototype, "store", void 0);
 __decorate$1([n$5({ type: String })], Favorites.prototype, "layout", void 0);
 __decorate$1([r$3()], Favorites.prototype, "cachedFavorites", void 0);
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/shared/BaseLayout.js
+// node_modules/@lit-labs/virtualizer/layouts/shared/BaseLayout.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -6584,15 +7899,19 @@ var init_BaseLayout = __esmMin((() => {
 		}
 	};
 }));
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/shared/SizeGapPaddingBaseLayout.js
+// node_modules/@lit-labs/virtualizer/layouts/shared/SizeGapPaddingBaseLayout.js
 init_BaseLayout();
+/**
+* @license
+* Copyright 2021 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
 function paddingValueToNumber(v) {
-	if (v === "match-gap") return Infinity;
+	if (v === "match-gap") return 1e400;
 	return parseInt(v);
 }
 function gapValueToNumber(v) {
-	if (v === "auto") return Infinity;
+	if (v === "auto") return 1e400;
 	return parseInt(v);
 }
 function gap1(direction) {
@@ -6715,8 +8034,7 @@ var SizeGapPaddingBaseLayout = class extends BaseLayout {
 		}
 	}
 };
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/shared/GridBaseLayout.js
+// node_modules/@lit-labs/virtualizer/layouts/shared/GridBaseLayout.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -6745,12 +8063,12 @@ var GridBaseLayout = class extends SizeGapPaddingBaseLayout {
 		const [padding2Start, padding2End] = this._padding2;
 		["_gap1", "_gap2"].forEach((gap) => {
 			const gapValue = this[gap];
-			if (gapValue === Infinity && ![
+			if (gapValue === 1e400 && ![
 				"space-between",
 				"space-around",
 				"space-evenly"
 			].includes(justify)) throw new Error(`grid layout: gap can only be set to 'auto' when justify is set to 'space-between', 'space-around' or 'space-evenly'`);
-			if (gapValue === Infinity && gap === "_gap2") throw new Error(`grid layout: ${gap2(this.direction)}-gap cannot be set to 'auto' when direction is set to ${this.direction}`);
+			if (gapValue === 1e400 && gap === "_gap2") throw new Error(`grid layout: ${gap2(this.direction)}-gap cannot be set to 'auto' when direction is set to ${this.direction}`);
 		});
 		const usePaddingAndGap2 = this.flex || [
 			"start",
@@ -6761,15 +8079,15 @@ var GridBaseLayout = class extends SizeGapPaddingBaseLayout {
 			rolumns: -1,
 			itemSize1: -1,
 			itemSize2: -1,
-			gap1: this._gap1 === Infinity ? -1 : this._gap1,
+			gap1: this._gap1 === 1e400 ? -1 : this._gap1,
 			gap2: usePaddingAndGap2 ? this._gap2 : 0,
 			padding1: {
-				start: padding1Start === Infinity ? this._gap1 : padding1Start,
-				end: padding1End === Infinity ? this._gap1 : padding1End
+				start: padding1Start === 1e400 ? this._gap1 : padding1Start,
+				end: padding1End === 1e400 ? this._gap1 : padding1End
 			},
 			padding2: usePaddingAndGap2 ? {
-				start: padding2Start === Infinity ? this._gap2 : padding2Start,
-				end: padding2End === Infinity ? this._gap2 : padding2End
+				start: padding2Start === 1e400 ? this._gap2 : padding2Start,
+				end: padding2End === 1e400 ? this._gap2 : padding2End
 			} : {
 				start: 0,
 				end: 0
@@ -6820,10 +8138,10 @@ var GridBaseLayout = class extends SizeGapPaddingBaseLayout {
 					metrics.gap2 = Math.round(spaceToDivide / (metrics.rolumns + 1));
 					pos = metrics.gap2;
 				}
-				if (this._gap1 === Infinity) {
+				if (this._gap1 === 1e400) {
 					metrics.gap1 = metrics.gap2;
-					if (padding1Start === Infinity) metrics.padding1.start = pos;
-					if (padding1End === Infinity) metrics.padding1.end = pos;
+					if (padding1Start === 1e400) metrics.padding1.start = pos;
+					if (padding1End === 1e400) metrics.padding1.end = pos;
 				}
 			}
 			for (let i = 0; i < metrics.rolumns; i++) {
@@ -6834,9 +8152,13 @@ var GridBaseLayout = class extends SizeGapPaddingBaseLayout {
 		this._metrics = metrics;
 	}
 };
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/grid.js
+// node_modules/@lit-labs/virtualizer/layouts/grid.js
 init_BaseLayout();
+/**
+* @license
+* Copyright 2021 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
 var grid = (config) => Object.assign({ type: GridLayout }, config);
 var GridLayout = class extends GridBaseLayout {
 	/**
@@ -6891,8 +8213,7 @@ var GridLayout = class extends GridBaseLayout {
 		this._scrollSize = size;
 	}
 };
-//#endregion
-//#region node_modules/lit-html/directives/class-map.js
+// node_modules/lit-html/directives/class-map.js
 /**
 * @license
 * Copyright 2018 Google LLC
@@ -6902,11 +8223,11 @@ var GridLayout = class extends GridBaseLayout {
 		if (super(t), t.type !== t$1.ATTRIBUTE || "class" !== t.name || t.strings?.length > 2) throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.");
 	}
 	render(t) {
-		return " " + Object.keys(t).filter(((s) => t[s])).join(" ") + " ";
+		return " " + Object.keys(t).filter((s) => t[s]).join(" ") + " ";
 	}
 	update(s, [i]) {
 		if (void 0 === this.st) {
-			this.st = /* @__PURE__ */ new Set(), void 0 !== s.strings && (this.nt = new Set(s.strings.join(" ").split(/\s/).filter(((t) => "" !== t))));
+			this.st = /* @__PURE__ */ new Set(), void 0 !== s.strings && (this.nt = new Set(s.strings.join(" ").split(/\s/).filter((t) => "" !== t)));
 			for (const t in i) i[t] && !this.nt?.has(t) && this.st.add(t);
 			return this.render(i);
 		}
@@ -6916,11 +8237,10 @@ var GridLayout = class extends GridBaseLayout {
 			const s = !!i[t];
 			s === this.st.has(t) || this.nt?.has(t) || (s ? (r.add(t), this.st.add(t)) : (r.remove(t), this.st.delete(t)));
 		}
-		return T;
+		return E;
 	}
 });
-//#endregion
-//#region src/upstream/common/slugify.ts
+// src/upstream/common/slugify.ts
 var slugify = (value, delimiter = "_") => {
 	const a = "àáâäæãåāăąабçćčđďдèéêëēėęěеёэфğǵгḧхîïíīįìıİийкłлḿмñńǹňнôöòóœøōõőоṕпŕřрßśšşșсťțтûüùúūǘůűųувẃẍÿýыžźżз·";
 	const b = `aaaaaaaaaaabcccdddeeeeeeeeeeefggghhiiiiiiiiijkllmmnnnnnoooooooooopprrrsssssstttuuuuuuuuuuvwxyyyzzzz${delimiter}`;
@@ -6943,32 +8263,28 @@ var slugify = (value, delimiter = "_") => {
 	}
 	return slugified;
 };
-//#endregion
-//#region src/upstream/data/media_source.ts
+// src/upstream/data/media_source.ts
 var browseLocalMediaPlayer = (hass, mediaContentId) => hass.callWS({
 	type: "media_source/browse_media",
 	media_content_id: mediaContentId
 });
 var MANUAL_MEDIA_SOURCE_PREFIX = "__MANUAL_ENTRY__";
 var isManualMediaSourceContentId = (mediaContentId) => mediaContentId.startsWith(MANUAL_MEDIA_SOURCE_PREFIX);
-//#endregion
-//#region src/upstream/resources/styles.ts
+// src/upstream/resources/styles.ts
 var haStyle = i$8`
   .mdc-deprecated-list-item__graphic {
     margin-inline-end: 16px;
     margin-inline-start: 0;
   }
 `;
-//#endregion
-//#region node_modules/tslib/tslib.es6.mjs
+// node_modules/tslib/tslib.es6.mjs
 function __decorate(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 }
-//#endregion
-//#region node_modules/lit-html/directives/repeat.js
+// node_modules/lit-html/directives/repeat.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -6978,7 +8294,8 @@ var u = (e, s, t) => {
 	const r = /* @__PURE__ */ new Map();
 	for (let l = s; l <= t; l++) r.set(e[l], l);
 	return r;
-}, c = e$2(class extends i$4 {
+};
+var c = e$2(class extends i$4 {
 	constructor(e) {
 		if (super(e), e.type !== t$1.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
@@ -6997,38 +8314,37 @@ var u = (e, s, t) => {
 		return this.dt(e, s, t).values;
 	}
 	update(s, [t, r, c]) {
-		const d = p(s), { values: p$3, keys: a } = this.dt(t, r, c);
+		const d = M(s), { values: p$3, keys: a } = this.dt(t, r, c);
 		if (!Array.isArray(d)) return this.ut = a, p$3;
 		const h = this.ut ??= [], v$2 = [];
 		let m, y, x = 0, j = d.length - 1, k = 0, w = p$3.length - 1;
 		for (; x <= j && k <= w;) if (null === d[x]) x++;
 		else if (null === d[j]) j--;
-		else if (h[x] === a[k]) v$2[k] = v(d[x], p$3[k]), x++, k++;
-		else if (h[j] === a[w]) v$2[w] = v(d[j], p$3[w]), j--, w--;
-		else if (h[x] === a[w]) v$2[w] = v(d[x], p$3[w]), r$2(s, v$2[w + 1], d[x]), x++, w--;
-		else if (h[j] === a[k]) v$2[k] = v(d[j], p$3[k]), r$2(s, d[x], d[j]), j--, k++;
+		else if (h[x] === a[k]) v$2[k] = u$1(d[x], p$3[k]), x++, k++;
+		else if (h[j] === a[w]) v$2[w] = u$1(d[j], p$3[w]), j--, w--;
+		else if (h[x] === a[w]) v$2[w] = u$1(d[x], p$3[w]), v(s, v$2[w + 1], d[x]), x++, w--;
+		else if (h[j] === a[k]) v$2[k] = u$1(d[j], p$3[k]), v(s, d[x], d[j]), j--, k++;
 		else if (void 0 === m && (m = u(a, k, w), y = u(h, x, j)), m.has(h[x])) if (m.has(h[j])) {
 			const e = y.get(a[k]), t = void 0 !== e ? d[e] : null;
 			if (null === t) {
-				const e = r$2(s, d[x]);
-				v(e, p$3[k]), v$2[k] = e;
-			} else v$2[k] = v(t, p$3[k]), r$2(s, d[x], t), d[e] = null;
+				const e = v(s, d[x]);
+				u$1(e, p$3[k]), v$2[k] = e;
+			} else v$2[k] = u$1(t, p$3[k]), v(s, d[x], t), d[e] = null;
 			k++;
-		} else M(d[j]), j--;
-		else M(d[x]), x++;
+		} else h$2(d[j]), j--;
+		else h$2(d[x]), x++;
 		for (; k <= w;) {
-			const e = r$2(s, v$2[w + 1]);
-			v(e, p$3[k]), v$2[k++] = e;
+			const e = v(s, v$2[w + 1]);
+			u$1(e, p$3[k]), v$2[k++] = e;
 		}
 		for (; x <= j;) {
 			const e = d[x++];
-			null !== e && M(e);
+			null !== e && h$2(e);
 		}
-		return this.ut = a, m$1(s, v$2), T;
+		return this.ut = a, p(s, v$2), E;
 	}
 });
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/events.js
+// node_modules/@lit-labs/virtualizer/events.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -7056,8 +8372,7 @@ var UnpinnedEvent = class UnpinnedEvent extends Event {
 	}
 };
 UnpinnedEvent.eventName = "unpinned";
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/ScrollerController.js
+// node_modules/@lit-labs/virtualizer/ScrollerController.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -7066,7 +8381,8 @@ UnpinnedEvent.eventName = "unpinned";
 var ScrollerShim = class {
 	constructor(element) {
 		this._element = null;
-		this._node = element ?? window;
+		const node = element ?? window;
+		this._node = node;
 		if (element) this._element = element;
 	}
 	get element() {
@@ -7224,17 +8540,36 @@ var ScrollerController = class extends ScrollerShim {
 		}
 	}
 };
-//#endregion
-//#region \0vite/preload-helper.js
+// \0vite/preload-helper.js
 var scriptRel = "modulepreload";
 var assetsURL = function(dep) {
 	return "/" + dep;
 };
 var seen = {};
+var failedCssLinks = {};
+var isCssPreloadUrl = function isCssPreloadUrl(url) {
+	return url.pathname.endsWith(".css");
+};
+var preloadOnce = function preloadOnce(seen, href, preload) {
+	if (href in seen) return seen[href];
+	const promise = preload();
+	if (!promise) {
+		seen[href] = void 0;
+		return;
+	}
+	const preloadPromise = promise.then(() => {
+		seen[href] = void 0;
+	}, (err) => {
+		delete seen[href];
+		throw err;
+	});
+	seen[href] = preloadPromise;
+	return preloadPromise;
+};
 var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	let promise = Promise.resolve();
 	if (deps && deps.length > 0) {
-		const links = document.getElementsByTagName("link");
+		let preloadedHrefs;
 		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
 		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
 		function allSettled(promises) {
@@ -7246,29 +8581,57 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 				reason
 			}))));
 		}
-		promise = allSettled(deps.map((dep) => {
-			dep = assetsURL(dep, importerUrl);
-			if (dep in seen) return;
-			seen[dep] = true;
-			const isCss = dep.endsWith(".css");
-			const cssSelector = isCss ? "[rel=\"stylesheet\"]" : "";
-			if (!!importerUrl) for (let i = links.length - 1; i >= 0; i--) {
-				const link = links[i];
-				if (link.href === dep && (!isCss || link.rel === "stylesheet")) return;
-			}
-			else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
-			const link = document.createElement("link");
-			link.rel = isCss ? "stylesheet" : scriptRel;
-			if (!isCss) link.as = "script";
-			link.crossOrigin = "";
-			link.href = dep;
-			if (cspNonce) link.setAttribute("nonce", cspNonce);
-			document.head.appendChild(link);
-			if (isCss) return new Promise((res, rej) => {
-				link.addEventListener("load", res);
-				link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
+		function importMetaResolve(specifier) {
+			if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+			return new URL(
+				specifier,
+				/** #__KEEP__ */
+				import.meta.url
+			);
+		}
+		promise = allSettled(deps.map((depString) => {
+			depString = assetsURL(depString, importerUrl);
+			const dep = importMetaResolve(depString);
+			const isCss = isCssPreloadUrl(dep);
+			return preloadOnce(seen, dep.href, () => {
+				if (preloadedHrefs === void 0) {
+					preloadedHrefs = {
+						all: /* @__PURE__ */ new Set(),
+						styles: /* @__PURE__ */ new Set()
+					};
+					const links = document.getElementsByTagName("link");
+					for (let i = links.length - 1; i >= 0; i--) {
+						const link = links[i];
+						preloadedHrefs.all.add(link.href);
+						if (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);
+					}
+				}
+				const preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;
+				const failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;
+				if (!failedCssLink && preloadedHrefSet.has(dep.href)) return;
+				const link = document.createElement("link");
+				link.rel = isCss ? "stylesheet" : scriptRel;
+				if (!isCss) link.as = "script";
+				link.crossOrigin = "";
+				link.href = dep.href;
+				if (cspNonce) link.setAttribute("nonce", cspNonce);
+				if (failedCssLink) delete failedCssLinks[dep.href];
+				if (failedCssLink?.isConnected) failedCssLink.replaceWith(link);
+				else document.head.appendChild(link);
+				if (isCss) return new Promise((res, rej) => {
+					const handleSettle = (e) => {
+						link.removeEventListener("load", handleSettle);
+						link.removeEventListener("error", handleSettle);
+						if (e.type === "error") {
+							failedCssLinks[dep.href] = link;
+							rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));
+						} else res(e);
+					};
+					link.addEventListener("load", handleSettle);
+					link.addEventListener("error", handleSettle);
+				});
 			});
-		}));
+		}).filter((p) => p !== void 0));
 	}
 	function handlePreloadError(err) {
 		const e = new Event("vite:preloadError", { cancelable: true });
@@ -7284,12 +8647,16 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 		return baseModule().catch(handlePreloadError);
 	});
 };
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/shared/SizeCache.js
+// node_modules/@lit-labs/virtualizer/layouts/shared/SizeCache.js
 var SizeCache;
 var init_SizeCache = __esmMin((() => {
 	SizeCache = class {
 		constructor(config) {
+			/**
+			* @license
+			* Copyright 2021 Google LLC
+			* SPDX-License-Identifier: BSD-3-Clause
+			*/
 			this._map = /* @__PURE__ */ new Map();
 			this._roundAverageSize = false;
 			this.totalSize = 0;
@@ -7316,12 +8683,13 @@ var init_SizeCache = __esmMin((() => {
 		}
 	};
 }));
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/layouts/flow.js
-var flow_exports = /* @__PURE__ */ __exportAll({
-	FlowLayout: () => FlowLayout,
-	flow: () => flow
-});
+// node_modules/@lit-labs/virtualizer/layouts/flow.js
+var flow_exports = /* @__PURE__ */ __exportAll({ FlowLayout: () => FlowLayout });
+/**
+* @license
+* Copyright 2021 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
 function leadingMargin(direction) {
 	return direction === "horizontal" ? "marginLeft" : "marginTop";
 }
@@ -7335,11 +8703,10 @@ function collapseMargins(a, b) {
 	const m = [a, b].sort();
 	return m[1] <= 0 ? Math.min(...m) : m[0] >= 0 ? Math.max(...m) : m[0] + m[1];
 }
-var flow, MetricsCache, FlowLayout;
+var MetricsCache, FlowLayout;
 var init_flow = __esmMin((() => {
 	init_SizeCache();
 	init_BaseLayout();
-	flow = (config) => Object.assign({ type: FlowLayout }, config);
 	MetricsCache = class {
 		constructor() {
 			this._childSizeCache = new SizeCache();
@@ -7486,7 +8853,7 @@ var init_flow = __esmMin((() => {
 			if (lastItem.pos + this._metricsCache.getChildSize(this._last) < lower) return this._calculateAnchor(lower, upper);
 			if (firstMin > upper) return this._calculateAnchor(lower, upper);
 			let candidateIdx = this._firstVisible - 1;
-			let cMax = -Infinity;
+			let cMax = -1e400;
 			while (cMax < lower) cMax = this._getPhysicalItem(++candidateIdx).pos + this._metricsCache.getChildSize(candidateIdx);
 			return candidateIdx;
 		}
@@ -7664,8 +9031,7 @@ var init_flow = __esmMin((() => {
 		}
 	};
 }));
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/Virtualizer.js
+// node_modules/@lit-labs/virtualizer/Virtualizer.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -8123,7 +9489,7 @@ var Virtualizer = class {
 		}
 	}
 	element(index) {
-		if (index === Infinity) index = this._items.length - 1;
+		if (index === 1e400) index = this._items.length - 1;
 		return this._items?.[index] === void 0 ? void 0 : { scrollIntoView: (options = {}) => this._scrollElementIntoView({
 			...options,
 			index
@@ -8245,15 +9611,14 @@ function getClippingAncestors(el, includeSelf = false) {
 		return style.overflow !== "visible";
 	});
 }
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/virtualize.js
+// node_modules/@lit-labs/virtualizer/virtualize.js
 /**
 * @license
 * Copyright 2021 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
 var defaultKeyFunction = (item) => item;
-var defaultRenderItem = (item, idx) => x`${idx}: ${JSON.stringify(item, null, 2)}`;
+var defaultRenderItem = (item, idx) => b`${idx}: ${JSON.stringify(item, null, 2)}`;
 var VirtualizeDirective = class extends f {
 	constructor(part) {
 		super(part);
@@ -8277,7 +9642,7 @@ var VirtualizeDirective = class extends f {
 		this._items = config.items || [];
 		if (this._virtualizer) this._updateVirtualizerConfig(part, config);
 		else this._initialize(part, config);
-		return itemsChanged ? T : this.render();
+		return itemsChanged ? E : this.render();
 	}
 	async _updateVirtualizerConfig(part, config) {
 		if (!await this._virtualizer.updateLayoutConfig(config.layout || {})) {
@@ -8321,8 +9686,7 @@ var VirtualizeDirective = class extends f {
 	}
 };
 var virtualize = e$2(VirtualizeDirective);
-//#endregion
-//#region node_modules/@lit-labs/virtualizer/LitVirtualizer.js
+// node_modules/@lit-labs/virtualizer/LitVirtualizer.js
 /**
 * @license
 * Copyright 2021 Google LLC
@@ -8342,7 +9706,7 @@ var LitVirtualizer = class extends i$5 {
 	}
 	render() {
 		const { items, renderItem, keyFunction, layout, scroller } = this;
-		return x`${virtualize({
+		return b`${virtualize({
 			items,
 			renderItem,
 			keyFunction,
@@ -8372,11 +9736,9 @@ __decorate([n$5({
 	reflect: true,
 	type: Boolean
 })], LitVirtualizer.prototype, "scroller", void 0);
-//#endregion
-//#region src/upstream/resources/virtualizer.ts
-if (!customElements.get("lit-virtualizer")) customElements.define("lit-virtualizer", LitVirtualizer);
-//#endregion
-//#region src/upstream/util/brands-url.ts
+// src/upstream/resources/virtualizer.ts
+if (!customElements.get("sonos-lit-virtualizer")) customElements.define("sonos-lit-virtualizer", LitVirtualizer);
+// src/upstream/util/brands-url.ts
 var brandsUrl = (options) => `https://brands.home-assistant.io/_/${options.domain}/${options.darkOptimized ? "dark_" : ""}${options.type}.png`;
 var isBrandUrl = (url) => {
 	return url?.startsWith("https://brands.home-assistant.io/") ?? false;
@@ -8384,13 +9746,11 @@ var isBrandUrl = (url) => {
 var extractDomainFromBrandUrl = (url) => {
 	return url.match(/brands\.home-assistant\.io\/[^/]+\/([^/]+)\//)?.[1] ?? "";
 };
-//#endregion
-//#region src/upstream/util/documentation-url.ts
+// src/upstream/util/documentation-url.ts
 var documentationUrl = (_hass, path) => {
 	return `https://www.home-assistant.io${path}`;
 };
-//#endregion
-//#region src/upstream/ha-media-player-browse.ts
+// src/upstream/ha-media-player-browse.ts
 var MANUAL_ITEM = {
 	can_expand: true,
 	can_play: false,
@@ -8410,6 +9770,11 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 		this.dialog = false;
 		this.navigateIds = [];
 		this.hideContentType = false;
+		this.twoLineItems = false;
+		this.showProvider = false;
+		this.showFavorites = false;
+		this.favoriteUris = /* @__PURE__ */ new Set();
+		this.favoriteLoadingUris = /* @__PURE__ */ new Set();
 		this.narrow = false;
 		this.scrolled = false;
 		this._observed = false;
@@ -8418,8 +9783,9 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 			const backgroundImage = child.thumbnail ? this._getThumbnailURLorBase64(child.thumbnail).then((value) => `url(${value})`) : "none";
 			return renderMediaGridCard({
 				item: child,
+				boxed: !!(this.twoLineItems || this.showProvider),
 				onClick: this._childClicked,
-				thumbnailContent: child.thumbnail ? x`
+				thumbnailContent: child.thumbnail ? b`
             <div
               class="${e({
 					"centered-image": ["app", "directory"].includes(child.media_class),
@@ -8427,7 +9793,7 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 				})} image"
               style="background-image: ${m(backgroundImage, "")}"
             ></div>
-          ` : x`
+          ` : b`
             <div class="icon-holder image">
               <ha-svg-icon
                 class=${child.iconPath ? "icon" : "folder"}
@@ -8435,48 +9801,69 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
               ></ha-svg-icon>
             </div>
           `,
-				actionContent: child.can_play ? x`
-            <ha-icon-button
-              class="play ${e({ can_expand: child.can_expand })}"
-              .item=${child}
-              .label=${this.hass.localize(`ui.components.media-browser.${this.action}-media`)}
-              .path=${this.action === "play" ? mdiPlay : mdiPlus}
-              @click=${this._actionClicked}
-            ></ha-icon-button>
-          ` : E,
-				titleContent: x`
-        <ha-tooltip .for="grid-${slugify(child.title)}" distance="-4"> ${child.title} </ha-tooltip>
-        <div .id="grid-${slugify(child.title)}" class="title">${child.title}</div>
-      `
+				actionContent: b`
+        ${this._renderFavoriteButton(child, "grid-favorite")}
+        ${child.can_play ? b`
+                <ha-icon-button
+                  class="play ${e({ can_expand: child.can_expand })}"
+                  .item=${child}
+                  .label=${this.hass.localize(`ui.components.media-browser.${this.action}-media`)}
+                  .path=${this.action === "play" ? mdiPlay : mdiPlus}
+                  @click=${this._actionClicked}
+                ></ha-icon-button>
+              ` : A}
+      `,
+				titleContent: (() => {
+					const { display, showSubtitleRow, showProviderRow } = this._browseDisplay(child);
+					return b`
+          <ha-tooltip .for="grid-${slugify(child.title)}" distance="-4"> ${child.title} </ha-tooltip>
+          <div .id="grid-${slugify(child.title)}" class="title ${this.twoLineItems || this.showProvider ? "bold-title" : ""}">${display.title}</div>
+          ${showSubtitleRow ? b`<div class="browse-subtitle">${display.subtitle || "\xA0"}</div>` : A}
+          ${showProviderRow ? b`<div class="browse-subtitle browse-provider">${display.provider || "\xA0"}</div>` : A}
+        `;
+				})()
 			});
 		};
 		this._renderListItem = (child) => {
 			const mediaClass = MediaClassBrowserSettings[this._currentItem.media_class];
 			const backgroundImage = mediaClass.show_list_images && child.thumbnail ? this._getThumbnailURLorBase64(child.thumbnail).then((value) => `url(${value})`) : "none";
-			return x`
-      <ha-list-item @click=${this._childClicked} .item=${child} .graphic=${mediaClass.show_list_images ? "medium" : "avatar"}>
-        ${backgroundImage === "none" && !child.can_play ? x`<ha-svg-icon
-              .path=${MediaClassBrowserSettings[child.media_class === "directory" ? child.children_media_class || child.media_class : child.media_class].icon}
-              slot="graphic"
-            ></ha-svg-icon>` : x`<div
-              class=${e({
-				graphic: true,
-				thumbnail: mediaClass.show_list_images === true
-			})}
-              style="background-image: ${m(backgroundImage, "")}"
-              slot="graphic"
-            >
-              ${child.can_play ? x`<ha-icon-button
-                    class="play ${e({ show: !mediaClass.show_list_images || !child.thumbnail })}"
-                    .item=${child}
-                    .label=${this.hass.localize(`ui.components.media-browser.${this.action}-media`)}
-                    .path=${this.action === "play" ? mdiPlay : mdiPlus}
-                    @click=${this._actionClicked}
-                  ></ha-icon-button>` : E}
-            </div>`}
-        <span class="title">${child.title}</span>
-      </ha-list-item>
+			const { display, showSubtitleRow, showProviderRow } = this._browseDisplay(child);
+			return b`
+      <div
+        class="browse-list-row ${e({
+				"list-thumbnail": mediaClass.show_list_images === true,
+				"two-line": this.twoLineItems,
+				"has-favorite": this._isFavoritable(child)
+			})}"
+      >
+        <ha-list-item-button @click=${this._childClicked} .item=${child}>
+          <div class="graphic" slot="start" style="background-image: ${m(backgroundImage, "")}">
+            ${backgroundImage === "none" && !child.can_play ? b`<ha-svg-icon
+                  .path=${MediaClassBrowserSettings[child.media_class === "directory" ? child.children_media_class || child.media_class : child.media_class].icon}
+                ></ha-svg-icon>` : A}
+          </div>
+          <span slot="headline" class="title ${this.twoLineItems || this.showProvider ? "bold-title" : ""}">${display.title}</span>
+          ${showSubtitleRow || showProviderRow ? b`<span slot="supporting-text" class="browse-subtitle">
+                  ${showSubtitleRow ? b`<div>${display.subtitle || "\xA0"}</div>` : A}
+                  ${showProviderRow ? b`<div>${display.provider || "\xA0"}</div>` : A}
+                </span>` : A}
+        </ha-list-item-button>
+        ${child.can_play ? b`<ha-icon-button
+              class="play ${e({ show: !mediaClass.show_list_images || !child.thumbnail })}"
+              .item=${child}
+              .label=${this.hass.localize(`ui.components.media-browser.${this.action}-media`)}
+              .path=${this.action === "play" ? mdiPlay : mdiPlus}
+              @click=${this._actionClicked}
+              @keydown=${stopListActivation}
+            ></ha-icon-button>` : A}
+        ${this._renderFavoriteButton(child, "list-favorite")}
+      </div>
     `;
+		};
+		this._favoriteClicked = (ev) => {
+			ev.stopPropagation();
+			const item = ev.currentTarget.item;
+			fireEvent(this, "favorite-toggle", { item });
 		};
 		this._actionClicked = (ev) => {
 			ev.stopPropagation();
@@ -8522,9 +9909,13 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 	}
 	willUpdate(changedProps) {
 		super.willUpdate(changedProps);
-		if (!this.hasUpdated);
+		this.hasUpdated;
 		if (changedProps.has("entityId")) this._setError(void 0);
 		else if (!changedProps.has("navigateIds")) return;
+		else {
+			const oldIds = changedProps.get("navigateIds");
+			if (oldIds && oldIds.length === this.navigateIds.length && oldIds.every((oldVal, idx) => oldVal.media_content_id === this.navigateIds[idx].media_content_id && oldVal.media_content_type === this.navigateIds[idx].media_content_type)) return;
+		}
 		this._setError(void 0);
 		const oldNavigateIds = changedProps.get("navigateIds");
 		const navigateIds = this.navigateIds;
@@ -8605,15 +9996,19 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 		}
 	}
 	render() {
-		if (this._error) return x`
+		if (this._error) return b`
         <div class="container">
           <ha-alert alert-type="error"> ${this._renderError(this._error)} </ha-alert>
         </div>
       `;
-		if (!this._currentItem) return x`<ha-spinner></ha-spinner>`;
+		if (!this._currentItem) return b`<ha-spinner></ha-spinner>`;
 		const currentItem = this._currentItem;
 		const subtitle = this.hass.localize(`ui.components.media-browser.class.${currentItem.media_class}`);
-		let children = filterOutIgnoredMediaSources(currentItem.children || []);
+		const filter = this.navigateIds.length === 1 && !this.navigateIds[0]?.media_content_id ? {
+			showOnlyItems: this.showOnlyItems,
+			hideItems: this.hideItems
+		} : void 0;
+		let children = filterOutIgnoredMediaSources(currentItem.children || [], filter);
 		const canPlayChildren = /* @__PURE__ */ new Set();
 		if (this.accept && children.length > 0) {
 			let checks = [];
@@ -8631,11 +10026,11 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 				return !child.media_content_type || child.can_expand || canPlay;
 			});
 		}
-		const mediaClass = MediaClassBrowserSettings[currentItem.media_class];
+		MediaClassBrowserSettings[currentItem.media_class];
 		const childrenMediaClass = currentItem.children_media_class ? MediaClassBrowserSettings[currentItem.children_media_class] : MediaClassBrowserSettings.directory;
 		const backgroundImage = currentItem.thumbnail ? this._getThumbnailURLorBase64(currentItem.thumbnail).then((value) => `url(${value})`) : "none";
-		return x`
-              ${currentItem.can_play ? x`
+		return b`
+              ${currentItem.can_play ? b`
                       <div
                         class="header ${e({
 			"no-img": !currentItem.thumbnail,
@@ -8644,9 +10039,9 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
                         @transitionend=${this._setHeaderHeight}
                       >
                         <div class="header-content">
-                          ${currentItem.thumbnail ? x`
+                          ${currentItem.thumbnail ? b`
                                 <div class="img" style="background-image: ${m(backgroundImage, "")}">
-                                  ${this.narrow && currentItem?.can_play && (!this.accept || canPlayChildren.has(currentItem.media_content_id)) ? x`
+                                  ${this.narrow && currentItem?.can_play && (!this.accept || canPlayChildren.has(currentItem.media_content_id)) ? b`
                                         <ha-fab mini .item=${currentItem} @click=${this._actionClicked}>
                                           <ha-svg-icon
                                             slot="icon"
@@ -8657,13 +10052,13 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
                                         </ha-fab>
                                       ` : ""}
                                 </div>
-                              ` : E}
+                              ` : A}
                           <div class="header-info">
                             <div class="breadcrumb">
                               <h1 class="title">${currentItem.title}</h1>
-                              ${subtitle ? x` <h2 class="subtitle">${subtitle}</h2> ` : ""}
+                              ${subtitle ? b` <h2 class="subtitle">${subtitle}</h2> ` : ""}
                             </div>
-                            ${currentItem.can_play && (!currentItem.thumbnail || !this.narrow) ? x`
+                            ${currentItem.can_play && (!currentItem.thumbnail || !this.narrow) ? b`
                                   <ha-button .item=${currentItem} @click=${this._actionClicked}>
                                     <ha-svg-icon
                                       .label=${this.hass.localize(`ui.components.media-browser.${this.action}-media`)}
@@ -8682,11 +10077,11 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
             @scroll=${this._scroll}
             @touchmove=${this._scroll}
           >
-            ${this._error ? x`
+            ${this._error ? b`
                     <div class="container">
                       <ha-alert alert-type="error"> ${this._renderError(this._error)} </ha-alert>
                     </div>
-                  ` : isManualMediaSourceContentId(currentItem.media_content_id) ? x`<ha-browse-media-manual
+                  ` : isManualMediaSourceContentId(currentItem.media_content_id ?? "") ? b`<ha-browse-media-manual
                       .item=${{
 			media_content_id: this.defaultId || "",
 			media_content_type: this.defaultType || ""
@@ -8695,16 +10090,16 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
                       .hideContentType=${this.hideContentType}
                       .contentIdHelper=${this.contentIdHelper}
                       @manual-media-picked=${this._manualPicked}
-                    ></ha-browse-media-manual>` : isTTSMediaSource(currentItem.media_content_id) ? x`
+                    ></ha-browse-media-manual>` : isTTSMediaSource(currentItem.media_content_id ?? "") ? b`
                         <ha-browse-media-tts
                           .item=${currentItem}
                           .hass=${this.hass}
                           .action=${this.action}
                           @tts-picked=${this._ttsPicked}
                         ></ha-browse-media-tts>
-                      ` : !children.length && !currentItem.not_shown ? x`
+                      ` : !children.length && !currentItem.not_shown ? b`
                           <div class="container no-items">
-                            ${currentItem.media_content_id === "media-source://media_source/local/." ? x`
+                            ${currentItem.media_content_id === "media-source://media_source/local/." ? b`
                                   <div class="highlight-add-button">
                                     <span>
                                       <ha-svg-icon .path=${mdiArrowUpRight}></ha-svg-icon>
@@ -8713,35 +10108,35 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
                                   </div>
                                 ` : this.hass.localize("ui.components.media-browser.no_items")}
                           </div>
-                        ` : this.preferredLayout === "list" ? x`
-                            <ha-list>
-                              <lit-virtualizer
+                        ` : this.preferredLayout === "list" ? b`
+                            <ha-list-base>
+                              <sonos-lit-virtualizer
                                 scroller
                                 .items=${children}
                                 style=${o$1({ height: `${children.length * 72 + 26}px` })}
                                 .renderItem=${this._renderListItem}
-                              ></lit-virtualizer>
-                              ${currentItem.not_shown ? x`
-                                    <ha-list-item noninteractive class="not-shown" .graphic=${mediaClass.show_list_images ? "medium" : "avatar"}>
-                                      <span class="title">
+                              ></sonos-lit-virtualizer>
+                              ${currentItem.not_shown ? b`
+                                    <ha-list-item-base class="not-shown">
+                                      <span slot="headline" class="title">
                                         ${this.hass.localize("ui.components.media-browser.not_shown", { count: currentItem.not_shown })}
                                       </span>
-                                    </ha-list-item>
+                                    </ha-list-item-base>
                                   ` : ""}
-                            </ha-list>
-                          ` : this.itemsPerRow ? x`
+                            </ha-list-base>
+                          ` : this.itemsPerRow ? b`
                               <div class="children flex-grid" style="--items-per-row: ${this.itemsPerRow}">
                                 ${children.map((child) => this._renderGridItem(child))}
                               </div>
-                              ${currentItem.not_shown ? x`
+                              ${currentItem.not_shown ? b`
                                     <div class="grid not-shown">
                                       <div class="title">
                                         ${this.hass.localize("ui.components.media-browser.not_shown", { count: currentItem.not_shown })}
                                       </div>
                                     </div>
                                   ` : ""}
-                            ` : this.preferredLayout === "grid" || this.preferredLayout === "auto" && childrenMediaClass.layout === "grid" ? x`
-                                <lit-virtualizer
+                            ` : this.preferredLayout === "grid" || this.preferredLayout === "auto" && childrenMediaClass.layout === "grid" ? b`
+                                <sonos-lit-virtualizer
                                   scroller
                                   .layout=${grid({
 			itemSize: getGridItemSize(this.itemsPerRow, childrenMediaClass.thumbnail_ratio === "portrait"),
@@ -8756,35 +10151,47 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 			portrait: childrenMediaClass.thumbnail_ratio === "portrait",
 			not_shown: !!currentItem.not_shown
 		})}"
-                                ></lit-virtualizer>
-                                ${currentItem.not_shown ? x`
+                                ></sonos-lit-virtualizer>
+                                ${currentItem.not_shown ? b`
                                       <div class="grid not-shown">
                                         <div class="title">
                                           ${this.hass.localize("ui.components.media-browser.not_shown", { count: currentItem.not_shown })}
                                         </div>
                                       </div>
                                     ` : ""}
-                              ` : x`
-                                <ha-list>
-                                  <lit-virtualizer
+                              ` : b`
+                                <ha-list-base>
+                                  <sonos-lit-virtualizer
                                     scroller
                                     .items=${children}
                                     style=${o$1({ height: `${children.length * 72 + 26}px` })}
                                     .renderItem=${this._renderListItem}
-                                  ></lit-virtualizer>
-                                  ${currentItem.not_shown ? x`
-                                        <ha-list-item noninteractive class="not-shown" .graphic=${mediaClass.show_list_images ? "medium" : "avatar"}>
-                                          <span class="title">
+                                  ></sonos-lit-virtualizer>
+                                  ${currentItem.not_shown ? b`
+                                        <ha-list-item-base class="not-shown">
+                                          <span slot="headline" class="title">
                                             ${this.hass.localize("ui.components.media-browser.not_shown", { count: currentItem.not_shown })}
                                           </span>
-                                        </ha-list-item>
+                                        </ha-list-item-base>
                                       ` : ""}
-                                </ha-list>
+                                </ha-list-base>
                               `}
           </div>
         </div>
       </div>
     `;
+	}
+	_browseDisplay(child) {
+		const options = {
+			twoLineItems: this.twoLineItems,
+			showProvider: this.showProvider
+		};
+		const displays = (this._currentItem?.children ?? [child]).map((item) => browseItemDisplay(item, options));
+		return {
+			display: browseItemDisplay(child, options),
+			showSubtitleRow: this.twoLineItems && displays.some((d) => d.subtitle),
+			showProviderRow: this.showProvider && displays.some((d) => d.provider)
+		};
 	}
 	async _getThumbnailURLorBase64(thumbnailUrl) {
 		if (!thumbnailUrl) return "";
@@ -8805,6 +10212,26 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 			darkOptimized: this.hass.themes?.darkMode
 		});
 		return thumbnailUrl;
+	}
+	_isFavoritable(child) {
+		return this.showFavorites && !!getMusicAssistantFavoriteMediaType(child.media_content_id);
+	}
+	_renderFavoriteButton(child, className) {
+		if (!this._isFavoritable(child)) return A;
+		const isFavorite = this.favoriteUris.has(child.media_content_id);
+		const loading = this.favoriteLoadingUris.has(child.media_content_id);
+		return b`
+      <ha-icon-button
+        class="${className}${isFavorite ? " is-favorite" : ""}"
+        .item=${child}
+        .label=${isFavorite ? "Remove from favorites" : "Add to favorites"}
+        .path=${isFavorite ? mdiHeart : mdiHeartOutline}
+        ?disabled=${loading}
+        aria-pressed=${isFavorite}
+        @click=${this._favoriteClicked}
+        @keydown=${stopListActivation}
+      ></ha-icon-button>
+    `;
 	}
 	_runAction(item) {
 		fireEvent(this, "media-picked", {
@@ -8857,19 +10284,19 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 		this.hass.localize("ui.components.media-browser.media_browsing_error"), this._renderError(error);
 	}
 	_renderError(err) {
-		if (err.message === "Media directory does not exist.") return x`
+		if (err.message === "Media directory does not exist.") return b`
         <h2>${this.hass.localize("ui.components.media-browser.no_local_media_found")}</h2>
         <p>
           ${this.hass.localize("ui.components.media-browser.no_media_folder")}
           <br />
-          ${this.hass.localize("ui.components.media-browser.setup_local_help", { documentation: x`<a href=${documentationUrl(this.hass, "/more-info/local-media/setup-media")} target="_blank" rel="noreferrer"
+          ${this.hass.localize("ui.components.media-browser.setup_local_help", { documentation: b`<a href=${documentationUrl(this.hass, "/more-info/local-media/setup-media")} target="_blank" rel="noreferrer"
               >${this.hass.localize("ui.components.media-browser.documentation")}</a
             >` })}
           <br />
           ${this.hass.localize("ui.components.media-browser.local_media_files")}
         </p>
       `;
-		return x`<span class="error">${err.message}</span>`;
+		return b`<span class="error">${err.message}</span>`;
 	}
 	async _setHeaderHeight() {
 		await this.updateComplete;
@@ -9042,23 +10469,14 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
 
         /* ============= CHILDREN ============= */
 
-        ha-list {
-          --mdc-list-vertical-padding: 0;
-          --mdc-list-item-graphic-margin: 0;
-          --mdc-theme-text-icon-on-background: var(--secondary-text-color);
+        ha-list-base {
           margin-top: 10px;
         }
 
-        ha-list li:last-child {
-          display: none;
-        }
-
-        ha-list li[divider] {
-          border-bottom-color: var(--divider-color);
-        }
-
-        ha-list-item {
-          width: 100%;
+        ha-list-item-button {
+          --ha-row-item-padding-block: 4px;
+          --ha-row-item-gap: 12px;
+          color: var(--secondary-text-color);
         }
 
         div.children {
@@ -9078,6 +10496,8 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
         .flex-grid .child {
           width: calc(100% / var(--items-per-row) - 2%);
           margin: 1%;
+          content-visibility: auto;
+          contain-intrinsic-size: auto 12rem;
         }
 
         :host([dialog]) .children {
@@ -9188,7 +10608,43 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
             opacity 0.1s ease-out;
         }
 
-        ha-list-item .graphic {
+        .browse-list-row {
+          position: relative;
+          --list-graphic-size: 40px;
+        }
+
+        .browse-list-row.two-line {
+          --list-graphic-size: 56px;
+        }
+
+        .browse-list-row .title.bold-title {
+          font-weight: 500;
+        }
+
+        .browse-subtitle {
+          color: var(--secondary-text-color);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .children .browse-subtitle {
+          font-size: calc(var(--sonos-font-size, 1rem) * 0.8);
+          line-height: 1.4;
+          min-height: 1.4em;
+          padding: 0 8px;
+          text-align: left;
+        }
+
+        .children .browse-subtitle:last-child {
+          padding-bottom: 8px;
+        }
+
+        .browse-list-row.list-thumbnail {
+          --list-graphic-size: 56px;
+        }
+
+        .browse-list-row .graphic {
           background-size: contain;
           background-repeat: no-repeat;
           background-position: center;
@@ -9196,31 +10652,78 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
           display: flex;
           align-content: center;
           align-items: center;
+          justify-content: center;
           line-height: initial;
+          width: var(--list-graphic-size);
+          height: var(--list-graphic-size);
         }
 
-        ha-list-item .graphic .play {
+        .browse-list-row .play {
+          position: absolute;
+          top: 50%;
+          inset-inline-start: calc(var(--ha-space-4, 16px) + (var(--list-graphic-size) - 40px) / 2);
+          translate: 0 -50%;
           opacity: 0;
+          pointer-events: none;
           transition: all 0.5s;
           background-color: rgba(var(--rgb-card-background-color), 0.5);
           border-radius: var(--ha-border-radius-circle);
-          --mdc-icon-button-size: 40px;
+          --ha-icon-button-size: 40px;
         }
 
-        ha-list-item:hover .graphic .play {
+        .browse-list-row:is(:hover, :focus-within) .play,
+        .browse-list-row .play.show {
           opacity: 1;
+          pointer-events: auto;
           color: var(--primary-text-color);
         }
 
-        ha-list-item .graphic .play.show {
-          opacity: 1;
+        .browse-list-row .play.show {
           background-color: transparent;
         }
 
-        ha-list-item .title {
-          margin-left: 16px;
-          margin-inline-start: 16px;
-          margin-inline-end: initial;
+        @media (hover: none) {
+          .browse-list-row .play {
+            opacity: 1;
+            pointer-events: auto;
+            color: var(--primary-text-color);
+          }
+        }
+
+        .browse-list-row.has-favorite {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .browse-list-row.has-favorite ha-list-item-button {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+
+        .browse-list-row .list-favorite {
+          flex: 0 0 auto;
+          margin-inline-end: 4px;
+          color: var(--secondary-text-color);
+          --ha-icon-button-size: 40px;
+        }
+
+        .child .grid-favorite {
+          position: absolute;
+          top: 4px;
+          inset-inline-end: 4px;
+          z-index: 1;
+          color: var(--primary-text-color);
+          background-color: rgba(var(--rgb-card-background-color), 0.6);
+          border-radius: var(--ha-border-radius-circle);
+          --ha-icon-button-size: 36px;
+          --mdc-icon-size: 20px;
+        }
+
+        .list-favorite.is-favorite,
+        .grid-favorite.is-favorite {
+          color: var(--primary-color);
         }
 
         /* ============= Narrow ============= */
@@ -9342,13 +10845,13 @@ var HaMediaPlayerBrowse = class HaMediaPlayerBrowse extends i$5 {
           --mdc-theme-secondary: rgba(var(--rgb-primary-color), 0.5);
         }
 
-        lit-virtualizer {
+        sonos-lit-virtualizer {
           display: block;
           height: 100%;
           overflow: auto !important;
         }
 
-        lit-virtualizer.not_shown {
+        sonos-lit-virtualizer.not_shown {
           height: calc(100% - 36px);
         }
 
@@ -9370,6 +10873,13 @@ __decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "accept
 __decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "defaultId", void 0);
 __decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "defaultType", void 0);
 __decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "hideContentType", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "showOnlyItems", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "hideItems", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "twoLineItems", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "showProvider", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "showFavorites", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "favoriteUris", void 0);
+__decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "favoriteLoadingUris", void 0);
 __decorate$1([n$5({ attribute: false })], HaMediaPlayerBrowse.prototype, "contentIdHelper", void 0);
 __decorate$1([n$5({
 	type: Boolean,
@@ -9384,512 +10894,11 @@ __decorate$1([r$3()], HaMediaPlayerBrowse.prototype, "_parentItem", void 0);
 __decorate$1([r$3()], HaMediaPlayerBrowse.prototype, "_currentItem", void 0);
 __decorate$1([e$3(".header")], HaMediaPlayerBrowse.prototype, "_header", void 0);
 __decorate$1([e$3(".content")], HaMediaPlayerBrowse.prototype, "_content", void 0);
-__decorate$1([e$3("lit-virtualizer")], HaMediaPlayerBrowse.prototype, "_virtualizer", void 0);
+__decorate$1([e$3("sonos-lit-virtualizer")], HaMediaPlayerBrowse.prototype, "_virtualizer", void 0);
 __decorate$1([t$2({ passive: true })], HaMediaPlayerBrowse.prototype, "_scroll", null);
 HaMediaPlayerBrowse = __decorate$1([t$3("sonos-ha-media-player-browse")], HaMediaPlayerBrowse);
-//#endregion
-//#region node_modules/lit-html/directives/keyed.js
-/**
-* @license
-* Copyright 2021 Google LLC
-* SPDX-License-Identifier: BSD-3-Clause
-*/ var i = e$2(class extends i$4 {
-	constructor() {
-		super(...arguments), this.key = E;
-	}
-	render(r, t) {
-		return this.key = r, t;
-	}
-	update(r, [t, e]) {
-		return t !== this.key && (m$1(r), this.key = t), e;
-	}
-});
-//#endregion
-//#region src/sections/media-browser/styles.ts
-var mediaBrowserStyles = i$8`
-  :host {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-  }
-  .header {
-    display: flex;
-    align-items: center;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--divider-color);
-    background: var(--card-background-color);
-  }
-  .title {
-    flex: 1;
-    font-weight: 500;
-    font-size: calc(var(--sonos-font-size, 1rem) * 1.1);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-align: center;
-  }
-  .title-section {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .title-section .title {
-    flex: 0;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 100%;
-  }
-  .player-name {
-    font-size: calc(var(--sonos-font-size, 1rem) * 0.8);
-    color: var(--secondary-text-color);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-align: center;
-    max-width: 100%;
-  }
-  .spacer {
-    width: 48px;
-  }
-  .no-items {
-    text-align: center;
-    margin-top: 50%;
-  }
-  sonos-icon-button.startpath-active {
-    color: var(--accent-color);
-  }
-  sonos-icon-button.shortcut-active {
-    color: var(--accent-color);
-  }
-  .play-all-warning {
-    padding: 8px 12px;
-    background: var(--warning-color, #ffa726);
-    color: var(--primary-text-color);
-    font-size: 0.85rem;
-    text-align: center;
-  }
-  .loading-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-  }
-  .loading-spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--secondary-text-color);
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  sonos-ha-media-player-browse,
-  sonos-favorites {
-    --mdc-icon-size: 24px;
-    --media-browse-item-size: 100px;
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-  }
-`;
-//#endregion
-//#region src/sections/media-browser/layout-menu.ts
-var selectedStyle = { color: "var(--accent-color)" };
-function renderLayoutMenu(layout, onSelect) {
-	return x`
-    <ha-dropdown @wa-select=${onSelect}>
-      <sonos-icon-button slot="trigger" .path=${mdiDotsVertical}></sonos-icon-button>
-      <ha-dropdown-item value="auto" .selected=${layout === "auto"} style=${o$1(layout === "auto" ? selectedStyle : {})}>
-        <ha-svg-icon slot="icon" .path=${mdiAlphaABoxOutline}></ha-svg-icon>
-        Auto
-      </ha-dropdown-item>
-      <ha-dropdown-item value="grid" .selected=${layout === "grid"} style=${o$1(layout === "grid" ? selectedStyle : {})}>
-        <ha-svg-icon slot="icon" .path=${mdiGrid}></ha-svg-icon>
-        Grid
-      </ha-dropdown-item>
-      <ha-dropdown-item value="list" .selected=${layout === "list"} style=${o$1(layout === "list" ? selectedStyle : {})}>
-        <ha-svg-icon slot="icon" .path=${mdiListBoxOutline}></ha-svg-icon>
-        List
-      </ha-dropdown-item>
-    </ha-dropdown>
-  `;
-}
-//#endregion
-//#region src/sections/media-browser/browser.ts
-var currentPath = null;
-var currentPathTitle = "";
-var ROOT_NAV = {
-	media_content_id: void 0,
-	media_content_type: void 0
-};
-var START_PATH_KEY$1 = "sonos-card-media-browser-start";
-var MediaBrowserBrowser = class extends i$5 {
-	constructor(..._args) {
-		super(..._args);
-		this.layout = "auto";
-		this.navigateIds = [];
-		this.currentTitle = "";
-		this.isCurrentPathStart = false;
-		this.playAllLoading = false;
-		this.playAllWarning = "";
-		this.mediaLoaded = false;
-		this.toggleStartPath = () => {
-			if (this.isCurrentPathStart) localStorage.removeItem(START_PATH_KEY$1);
-			else localStorage.setItem(START_PATH_KEY$1, JSON.stringify(this.navigateIds));
-			this.isCurrentPathStart = !this.isCurrentPathStart;
-		};
-		this.goToFavorites = () => {
-			this.dispatchEvent(new CustomEvent("go-to-favorites"));
-		};
-		this.goBack = () => {
-			if (this.navigateIds.length <= 1) return;
-			this.navigateIds = this.navigateIds.slice(0, -1);
-			this.currentTitle = this.navigateIds[this.navigateIds.length - 1]?.title || "";
-			this.saveCurrentState();
-			this.updateIsCurrentPathStart();
-		};
-		this.handleLayoutChange = (ev) => {
-			this.dispatchEvent(new CustomEvent("layout-change", { detail: ev.detail.item.value }));
-		};
-		this.onMediaPicked = async (event) => {
-			const mediaItem = event.detail.item;
-			await this.store.mediaControlService.playMedia(this.store.activePlayer, mediaItem);
-			this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, mediaItem));
-		};
-		this.onMediaBrowsed = (event) => {
-			this.navigateIds = event.detail.ids;
-			const isRoot = this.navigateIds.length === 1 && !this.navigateIds[0].media_content_id;
-			const lastItem = this.navigateIds[this.navigateIds.length - 1];
-			this.currentTitle = isRoot ? "" : lastItem?.title || event.detail.current?.title || "";
-			this.mediaLoaded = !this.mediaLoaded;
-			this.saveCurrentState();
-			this.updateIsCurrentPathStart();
-		};
-	}
-	connectedCallback() {
-		super.connectedCallback();
-		if (currentPath) {
-			this.navigateIds = currentPath;
-			this.currentTitle = currentPathTitle;
-		} else this.restoreFromStartPath();
-		this.updateIsCurrentPathStart();
-	}
-	restoreFromStartPath() {
-		const startPath = localStorage.getItem(START_PATH_KEY$1);
-		if (!startPath) {
-			this.navigateIds = [ROOT_NAV];
-			return;
-		}
-		try {
-			this.navigateIds = JSON.parse(startPath);
-			this.currentTitle = this.navigateIds[this.navigateIds.length - 1]?.title || "";
-		} catch {
-			this.navigateIds = [ROOT_NAV];
-		}
-	}
-	navigateToShortcut(shortcut) {
-		this.navigateIds = [ROOT_NAV, {
-			media_content_id: shortcut.media_content_id,
-			media_content_type: shortcut.media_content_type,
-			title: shortcut.name
-		}];
-		this.currentTitle = shortcut.name || "";
-		this.saveCurrentState();
-		this.updateIsCurrentPathStart();
-	}
-	saveCurrentState() {
-		currentPath = this.navigateIds;
-		currentPathTitle = this.currentTitle;
-	}
-	updateIsCurrentPathStart() {
-		this.isCurrentPathStart = localStorage.getItem(START_PATH_KEY$1) === JSON.stringify(this.navigateIds);
-	}
-	render() {
-		const config = this.store.config.mediaBrowser ?? {};
-		const shortcut = config.shortcut;
-		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
-		const hideActivePlayerName = config.hideActivePlayerName ?? false;
-		return x`
-      ${this.playAllLoading ? x`<div class="loading-overlay"><div class="loading-spinner"></div></div>` : E}
-      ${this.playAllWarning ? x`<div class="play-all-warning">${this.playAllWarning}</div>` : E}
-      ${config.hideHeader ? "" : x`<div class="header">
-            ${this.navigateIds.length > 1 ? x`<sonos-icon-button .path=${mdiArrowLeft} @click=${this.goBack}></sonos-icon-button>` : x`<div class="spacer"></div>`}
-            <div class="title-section">
-              <span class="title">${this.currentTitle || "Media Browser"}</span>
-              <span class="player-name" ?hidden=${hideActivePlayerName}>${playerName}</span>
-            </div>
-            ${this.renderPlayAllButton()} ${renderShortcutButton(shortcut, () => this.navigateToShortcut(shortcut), this.isShortcutActive(shortcut))}
-            <sonos-icon-button .path=${mdiStar} @click=${this.goToFavorites} title="Favorites"></sonos-icon-button>
-            <sonos-icon-button
-              class=${this.isCurrentPathStart ? "startpath-active" : ""}
-              .path=${this.isCurrentPathStart ? mdiFolderStar : mdiFolderStarOutline}
-              @click=${this.toggleStartPath}
-              title=${this.isCurrentPathStart ? "Unset start page" : "Set as start page"}
-            ></sonos-icon-button>
-            ${renderLayoutMenu(this.layout, this.handleLayoutChange)}
-          </div>`}
-      ${i(this.layout, x`<sonos-ha-media-player-browse
-          .hass=${this.store.hass}
-          .entityId=${this.store.activePlayer.id}
-          .navigateIds=${this.navigateIds}
-          .preferredLayout=${this.layout}
-          .itemsPerRow=${config.itemsPerRow}
-          .action=${"play"}
-          @media-picked=${this.onMediaPicked}
-          @media-browsed=${this.onMediaBrowsed}
-        ></sonos-ha-media-player-browse>`)}
-    `;
-	}
-	isShortcutActive(shortcut) {
-		return !!shortcut && this.navigateIds.some((nav) => nav.media_content_id === shortcut.media_content_id);
-	}
-	renderPlayAllButton() {
-		const playableCount = this.mediaBrowser?.getPlayableChildren().length ?? 0;
-		if (playableCount === 0 || this.playAllLoading) return E;
-		return x`<sonos-icon-button .path=${mdiPlay} @click=${this.handlePlayAll} title="Play all (${playableCount} tracks)"></sonos-icon-button>`;
-	}
-	async handlePlayAll() {
-		const children = this.mediaBrowser?.getPlayableChildren() || [];
-		if (!children.length) return;
-		this.playAllWarning = "";
-		this.playAllLoading = true;
-		try {
-			const firstItem = await playAll(this.store, children);
-			if (firstItem) this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, firstItem));
-			if (children.length > 1) {
-				let lastCount = 0;
-				for (let attempt = 0; attempt < 4; attempt++) {
-					await new Promise((resolve) => setTimeout(resolve, 1500));
-					const queue = await this.store.hassService.getQueue(this.store.activePlayer);
-					if (queue.length >= children.length) break;
-					if (queue.length <= lastCount) {
-						this.playAllWarning = `Only ${queue.length} of ${children.length} items were added to the queue. Some media types do not support queueing.`;
-						setTimeout(() => this.playAllWarning = "", 8e3);
-						break;
-					}
-					lastCount = queue.length;
-				}
-			}
-		} catch (e) {
-			console.error("Failed to play all:", e);
-		} finally {
-			this.playAllLoading = false;
-		}
-	}
-	static get styles() {
-		return mediaBrowserStyles;
-	}
-};
-__decorate$1([n$5({ attribute: false })], MediaBrowserBrowser.prototype, "store", void 0);
-__decorate$1([n$5({ type: String })], MediaBrowserBrowser.prototype, "layout", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "navigateIds", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "currentTitle", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "isCurrentPathStart", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "playAllLoading", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "playAllWarning", void 0);
-__decorate$1([r$3()], MediaBrowserBrowser.prototype, "mediaLoaded", void 0);
-__decorate$1([e$3("sonos-ha-media-player-browse")], MediaBrowserBrowser.prototype, "mediaBrowser", void 0);
-//#endregion
-//#region src/sections/media-browser/media-browser-section.ts
-var START_PATH_KEY = "sonos-card-media-browser-start";
-var LAYOUT_KEY = "sonos-card-media-browser-layout";
-var FAVORITES_VIEW = "favorites";
-var currentView = null;
-var MediaBrowser = class extends i$5 {
-	constructor(..._args) {
-		super(..._args);
-		this.isCurrentPathStart = false;
-		this.layout = "auto";
-		this.view = "favorites";
-		this.handleMenuAction = (ev) => {
-			this.setLayout(ev.detail.item.value);
-		};
-		this.toggleStartPath = () => {
-			if (this.isCurrentPathStart) localStorage.removeItem(START_PATH_KEY);
-			else localStorage.setItem(START_PATH_KEY, FAVORITES_VIEW);
-			this.isCurrentPathStart = !this.isCurrentPathStart;
-		};
-		this.goToFavorites = () => {
-			this.view = "favorites";
-			currentView = "favorites";
-			this.updateIsCurrentPathStart();
-		};
-		this.goToBrowser = () => {
-			this.view = "browser";
-			currentView = "browser";
-			this.updateIsCurrentPathStart();
-		};
-		this.onShortcutClick = () => {
-			const shortcut = this.store.config.mediaBrowser?.shortcut;
-			if (!shortcut) return;
-			this.view = "browser";
-			currentView = "browser";
-			this.updateComplete.then(() => this.browserComponent?.navigateToShortcut(shortcut));
-		};
-		this.onMediaItemSelected = (event) => {
-			this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, event.detail));
-		};
-		this.onBrowserLayoutChange = (event) => {
-			this.setLayout(event.detail);
-		};
-	}
-	connectedCallback() {
-		super.connectedCallback();
-		this.initializeView();
-		this.loadLayout();
-	}
-	loadLayout() {
-		const savedLayout = localStorage.getItem(LAYOUT_KEY);
-		if (savedLayout && [
-			"auto",
-			"grid",
-			"list"
-		].includes(savedLayout)) this.layout = savedLayout;
-	}
-	setLayout(layout) {
-		this.layout = layout;
-		localStorage.setItem(LAYOUT_KEY, layout);
-	}
-	initializeView() {
-		if (this.store.config.mediaBrowser?.onlyFavorites ?? false) {
-			this.view = "favorites";
-			this.updateIsCurrentPathStart();
-			return;
-		}
-		if (currentView !== null) {
-			this.view = currentView;
-			this.updateIsCurrentPathStart();
-			return;
-		}
-		const startPath = localStorage.getItem(START_PATH_KEY);
-		if (startPath && startPath !== FAVORITES_VIEW) this.view = "browser";
-		else this.view = "favorites";
-		this.updateIsCurrentPathStart();
-	}
-	updateIsCurrentPathStart() {
-		const startPath = localStorage.getItem(START_PATH_KEY);
-		if (this.view === "favorites") this.isCurrentPathStart = startPath === FAVORITES_VIEW || startPath === null;
-		else this.isCurrentPathStart = false;
-	}
-	render() {
-		return this.view === "favorites" ? this.renderFavorites() : this.renderBrowser();
-	}
-	renderFavorites() {
-		const config = this.store.config.mediaBrowser ?? {};
-		const title = config.favorites?.title ?? "Favorites";
-		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
-		const onlyFavorites = config.onlyFavorites ?? false;
-		const hideActivePlayerName = config.hideActivePlayerName ?? false;
-		return x`
-      ${config.hideHeader ? "" : x`<div class="header">
-            <div class="title-section">
-              <span class="title">${title}</span>
-              <span class="player-name" ?hidden=${hideActivePlayerName}>${playerName}</span>
-            </div>
-            ${onlyFavorites ? "" : renderShortcutButton(config.shortcut, this.onShortcutClick)}
-            ${onlyFavorites ? "" : x`<sonos-icon-button .path=${mdiPlayBoxMultiple} @click=${this.goToBrowser} title="Browse Media"></sonos-icon-button>
-                  <sonos-icon-button
-                    class=${this.isCurrentPathStart ? "startpath-active" : ""}
-                    .path=${this.isCurrentPathStart ? mdiFolderStar : mdiFolderStarOutline}
-                    @click=${this.toggleStartPath}
-                    title=${this.isCurrentPathStart ? "Unset start page" : "Set as start page"}
-                  ></sonos-icon-button>`}
-            ${renderLayoutMenu(this.layout, this.handleMenuAction)}
-          </div>`}
-      <sonos-favorites .store=${this.store} .layout=${this.layout} @item-selected=${this.onMediaItemSelected}></sonos-favorites>
-    `;
-	}
-	renderBrowser() {
-		return x`
-      <sonos-media-browser-browser
-        .store=${this.store}
-        .layout=${this.layout}
-        @item-selected=${this.onMediaItemSelected}
-        @go-to-favorites=${this.goToFavorites}
-        @layout-change=${this.onBrowserLayoutChange}
-      ></sonos-media-browser-browser>
-    `;
-	}
-	static get styles() {
-		return mediaBrowserStyles;
-	}
-};
-__decorate$1([n$5({ attribute: false })], MediaBrowser.prototype, "store", void 0);
-__decorate$1([r$3()], MediaBrowser.prototype, "isCurrentPathStart", void 0);
-__decorate$1([r$3()], MediaBrowser.prototype, "layout", void 0);
-__decorate$1([r$3()], MediaBrowser.prototype, "view", void 0);
-__decorate$1([e$3("sonos-media-browser-browser")], MediaBrowser.prototype, "browserComponent", void 0);
-//#endregion
-//#region src/components/operation-overlay.ts
-var OperationOverlay = class extends i$5 {
-	render() {
-		if (!this.progress) return E;
-		return x`
-      <div class="operation-overlay">
-        <div class="operation-overlay-content">
-          <ha-spinner></ha-spinner>
-          <div class="operation-progress-text">${this.progress.total > 1 ? `${this.progress.label} ${this.progress.current} of ${this.progress.total}` : `${this.progress.label}...`}</div>
-          <ha-control-button-group>
-            <ha-control-button class="accent" @click=${this.onCancel}> ${this.hass?.localize("ui.common.cancel") || "Cancel"} </ha-control-button>
-          </ha-control-button-group>
-        </div>
-      </div>
-    `;
-	}
-	onCancel() {
-		this.dispatchEvent(customEvent("cancel-operation"));
-	}
-	static get styles() {
-		return i$8`
-      .operation-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.85);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 100;
-      }
-      .operation-overlay-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        padding: 2rem;
-        text-align: center;
-      }
-      .operation-progress-text {
-        font-size: 1.2rem;
-        color: var(--primary-text-color, #fff);
-      }
-      .accent {
-        --control-button-background-color: var(--accent-color);
-      }
-    `;
-	}
-};
-__decorate$1([n$5({ attribute: false })], OperationOverlay.prototype, "progress", void 0);
-__decorate$1([n$5({ attribute: false })], OperationOverlay.prototype, "hass", void 0);
-customElements.define("sonos-operation-overlay", OperationOverlay);
-//#endregion
-//#region src/components/play-menu.ts
+// src/components/play-menu.ts
+var _PlayMenu;
 var PLAY_MENU_ACTIONS = [
 	{ enqueue: "replace" },
 	{
@@ -9906,15 +10915,16 @@ var PlayMenu = class extends i$5 {
 		super(..._args);
 		this.disabled = false;
 		this.hasSelection = false;
+		this.showRadio = true;
 		this.inline = false;
 	}
 	render() {
-		if (!this.hasSelection) return E;
+		if (!this.hasSelection) return A;
 		if (this.inline) return this.renderInlineMenu();
 		return this.renderButtonMenu();
 	}
 	renderButtonMenu() {
-		return x`
+		return b`
       <ha-dropdown @wa-select=${this.handleAction}>
         <sonos-icon-button slot="trigger" .path=${mdiPlay} title="Play options" ?disabled=${this.disabled}></sonos-icon-button>
         ${this.renderMenuItems()}
@@ -9922,11 +10932,11 @@ var PlayMenu = class extends i$5 {
     `;
 	}
 	renderInlineMenu() {
-		return x`
+		return b`
       <div class="inline-menu" @click=${(e) => e.stopPropagation()}>
         <sonos-icon-button class="close-btn" .path=${mdiClose} @click=${this.closeMenu} title="Close"></sonos-icon-button>
-        ${PLAY_MENU_ACTIONS.map((_action, index) => x`
-            <div class="inline-menu-item" @click=${() => this.selectAction(index)}>
+        ${PLAY_MENU_ACTIONS.map((action, index) => b`
+            <div class="inline-menu-item" ?hidden=${action.radioMode && !this.showRadio} @click=${() => this.selectAction(index)}>
               <ha-svg-icon .path=${this.getActionIcon(index)}></ha-svg-icon>
               <span>${this.getActionLabel(index)}</span>
             </div>
@@ -9935,12 +10945,12 @@ var PlayMenu = class extends i$5 {
     `;
 	}
 	renderMenuItems() {
-		return x`
+		return b`
       <ha-dropdown-item value="0">
         <ha-svg-icon slot="icon" .path=${mdiPlayBoxMultiple}></ha-svg-icon>
         Play Now (clear queue)
       </ha-dropdown-item>
-      <ha-dropdown-item value="1">
+      <ha-dropdown-item value="1" ?hidden=${!this.showRadio}>
         <ha-svg-icon slot="icon" .path=${mdiAccessPoint}></ha-svg-icon>
         Start Radio
       </ha-dropdown-item>
@@ -9993,10 +11003,14 @@ var PlayMenu = class extends i$5 {
 	closeMenu() {
 		this.dispatchEvent(customEvent("play-menu-close"));
 	}
-	static {
-		this.styles = i$8`
+};
+_PlayMenu = PlayMenu;
+_PlayMenu.styles = i$8`
     :host {
       display: contents;
+    }
+    [hidden] {
+      display: none !important;
     }
     .inline-menu {
       position: relative;
@@ -10033,14 +11047,724 @@ var PlayMenu = class extends i$5 {
       flex-shrink: 0;
     }
   `;
-	}
-};
 __decorate$1([n$5({ type: Boolean })], PlayMenu.prototype, "disabled", void 0);
 __decorate$1([n$5({ type: Boolean })], PlayMenu.prototype, "hasSelection", void 0);
+__decorate$1([n$5({ type: Boolean })], PlayMenu.prototype, "showRadio", void 0);
 __decorate$1([n$5({ type: Boolean })], PlayMenu.prototype, "inline", void 0);
 customElements.define("sonos-play-menu", PlayMenu);
-//#endregion
-//#region src/sections/queue/queue-search-utils.ts
+// node_modules/lit-html/directives/keyed.js
+/**
+* @license
+* Copyright 2021 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/ var i = e$2(class extends i$4 {
+	constructor() {
+		super(...arguments), this.key = A;
+	}
+	render(r, t) {
+		return this.key = r, t;
+	}
+	update(r, [t, e]) {
+		return t !== this.key && (p(r), this.key = t), e;
+	}
+});
+// src/sections/media-browser/styles.ts
+var mediaBrowserStyles = i$8`
+  :host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+  }
+  .title {
+    flex: 1;
+    font-weight: bold;
+    font-size: calc(var(--sonos-font-size, 1rem) * 1.2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .title-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.5rem;
+  }
+  .title-section .title {
+    flex: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .player-name {
+    font-size: calc(var(--sonos-font-size, 1rem) * 0.85);
+    color: var(--secondary-text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    max-width: 100%;
+  }
+  .no-items {
+    text-align: center;
+    margin-top: 50%;
+  }
+  sonos-icon-button.startpath-active {
+    color: var(--primary-color);
+  }
+  sonos-icon-button.shortcut-active {
+    color: var(--primary-color);
+  }
+  sonos-icon-button.favorite-active {
+    color: var(--primary-color);
+  }
+  .play-all-warning {
+    padding: 8px 12px;
+    background: var(--warning-color, #ffa726);
+    color: var(--primary-text-color);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--secondary-text-color);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  sonos-ha-media-player-browse,
+  sonos-favorites {
+    --mdc-icon-size: 24px;
+    --media-browse-item-size: 100px;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+`;
+// src/sections/media-browser/layout-menu.ts
+var selectedStyle = { color: "var(--primary-color)" };
+function renderLayoutMenu(layout, onSelect) {
+	return b`
+    <ha-dropdown @wa-select=${onSelect}>
+      <sonos-icon-button slot="trigger" .path=${mdiDotsVertical}></sonos-icon-button>
+      <ha-dropdown-item value="auto" .selected=${layout === "auto"} style=${o$1(layout === "auto" ? selectedStyle : {})}>
+        <ha-svg-icon slot="icon" .path=${mdiAlphaABoxOutline}></ha-svg-icon>
+        Auto
+      </ha-dropdown-item>
+      <ha-dropdown-item value="grid" .selected=${layout === "grid"} style=${o$1(layout === "grid" ? selectedStyle : {})}>
+        <ha-svg-icon slot="icon" .path=${mdiGrid}></ha-svg-icon>
+        Grid
+      </ha-dropdown-item>
+      <ha-dropdown-item value="list" .selected=${layout === "list"} style=${o$1(layout === "list" ? selectedStyle : {})}>
+        <ha-svg-icon slot="icon" .path=${mdiListBoxOutline}></ha-svg-icon>
+        List
+      </ha-dropdown-item>
+    </ha-dropdown>
+  `;
+}
+// src/sections/media-browser/browser.ts
+var rememberedPaths = /* @__PURE__ */ new WeakMap();
+var ROOT_NAV = {
+	media_content_id: void 0,
+	media_content_type: void 0
+};
+var musicAssistantCache = /* @__PURE__ */ new WeakMap();
+var FAVORITE_URIS_TTL_MS = 6e4;
+var START_PATH_KEY$1 = "sonos-card-media-browser-start";
+var MediaBrowserBrowser = class extends i$5 {
+	constructor(..._args) {
+		super(..._args);
+		this.layout = "auto";
+		this.navigateIds = [];
+		this.currentTitle = "";
+		this.isCurrentPathStart = false;
+		this.playAllLoading = false;
+		this.playAllWarning = "";
+		this.mediaLoaded = false;
+		this.fromFavorites = false;
+		this.favoriteUris = /* @__PURE__ */ new Set();
+		this.favoriteLoadingUris = /* @__PURE__ */ new Set();
+		this.massConfigEntryId = "";
+		this.massQueueConfigEntryId = "";
+		this.favoritesRequestId = 0;
+		this.favoriteMutationSeq = 0;
+		this.favoriteMutations = /* @__PURE__ */ new Map();
+		this.toggleStartPath = () => {
+			if (this.isCurrentPathStart) localStorage.removeItem(START_PATH_KEY$1);
+			else localStorage.setItem(START_PATH_KEY$1, JSON.stringify(this.navigateIds));
+			this.isCurrentPathStart = !this.isCurrentPathStart;
+		};
+		this.goToFavorites = () => {
+			if (this.fromFavorites) this.resetFavoritePath();
+			this.dispatchEvent(new CustomEvent("go-to-favorites"));
+		};
+		this.goBack = () => {
+			if (this.fromFavorites && (this.navigateIds.length <= 1 || this.navigateIds.length === 2 && !this.navigateIds[0].media_content_id)) {
+				this.goToFavorites();
+				return;
+			}
+			if (this.navigateIds.length <= 1) return;
+			this.navigateIds = this.navigateIds.slice(0, -1);
+			this.currentTitle = this.navigateIds[this.navigateIds.length - 1]?.title || "";
+			this.saveCurrentState();
+			this.updateIsCurrentPathStart();
+		};
+		this.handleHeaderPlayAction = async (event) => {
+			const item = this.headerPlayItem();
+			if (!item?.media_content_id) return;
+			this.musicAssistantService ??= new MusicAssistantService(this.store.hass);
+			try {
+				await this.musicAssistantService.playMedia(this.store.activePlayer, item.media_content_id, event.detail.enqueue, event.detail.radioMode);
+				this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, item));
+			} catch (e) {
+				console.error("Failed to play from media browser header:", e);
+			}
+		};
+		this.onFavoriteToggle = (event) => {
+			this.toggleFavorite(event.detail.item);
+		};
+		this.handleLayoutChange = (ev) => {
+			this.dispatchEvent(new CustomEvent("layout-change", { detail: ev.detail.item.value }));
+		};
+		this.onMediaPicked = async (event) => {
+			const mediaItem = event.detail.item;
+			await this.store.mediaControlService.playMedia(this.store.activePlayer, mediaItem);
+			this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, mediaItem));
+		};
+		this.onMediaBrowsed = (event) => {
+			this.navigateIds = event.detail.ids;
+			const isRoot = this.navigateIds.length === 1 && !this.navigateIds[0].media_content_id;
+			const lastItem = this.navigateIds[this.navigateIds.length - 1];
+			this.currentTitle = isRoot ? "" : lastItem?.title || event.detail.current?.title || "";
+			this.mediaLoaded = !this.mediaLoaded;
+			this.currentItem = event.detail.current;
+			this.saveCurrentState();
+			this.updateIsCurrentPathStart();
+			if (this.isMusicAssistant && this.massConfigEntryId) {
+				const types = /* @__PURE__ */ new Set();
+				const currentType = getMusicAssistantFavoriteMediaType(event.detail.current?.media_content_id);
+				if (currentType) types.add(currentType);
+				for (const child of event.detail.current?.children ?? []) {
+					const childType = getMusicAssistantFavoriteMediaType(child.media_content_id);
+					if (childType) types.add(childType);
+				}
+				if (types.size) this.refreshFavorites([...types]);
+			}
+		};
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.initialFavorite) this.navigateToFavorite(this.initialFavorite);
+		else if (rememberedPaths.has(this.store.config)) {
+			const remembered = rememberedPaths.get(this.store.config);
+			this.navigateIds = remembered.ids;
+			this.currentTitle = remembered.title;
+			this.fromFavorites = remembered.fromFavorites;
+		} else this.restoreFromStartPath();
+		this.updateIsCurrentPathStart();
+		if (this.isMusicAssistant) this.discoverMusicAssistant();
+	}
+	get isMusicAssistant() {
+		return this.store.config.entityPlatform === "music_assistant";
+	}
+	async discoverMusicAssistant() {
+		this.musicAssistantService = new MusicAssistantService(this.store.hass);
+		const cached = musicAssistantCache.get(this.store.config);
+		if (cached) {
+			this.massConfigEntryId = cached.massConfigEntryId;
+			this.massQueueConfigEntryId = cached.massQueueConfigEntryId;
+			this.favoriteUris = cached.favoriteUris;
+			if (!this.massQueueConfigEntryId) try {
+				this.massQueueConfigEntryId = await this.musicAssistantService.discoverMassQueueConfigEntryId() ?? "";
+				if (this.massQueueConfigEntryId) musicAssistantCache.set(this.store.config, {
+					...cached,
+					massQueueConfigEntryId: this.massQueueConfigEntryId
+				});
+			} catch (error) {
+				console.warn("Failed to discover Music Assistant configuration:", error);
+			}
+			if (Date.now() - cached.fetchedAt < FAVORITE_URIS_TTL_MS) return;
+			await this.refreshFavorites();
+			return;
+		}
+		try {
+			this.massConfigEntryId = this.store.config.search?.massConfigEntryId ?? await this.musicAssistantService.discoverConfigEntryId();
+			this.massQueueConfigEntryId = await this.musicAssistantService.discoverMassQueueConfigEntryId() ?? "";
+		} catch (error) {
+			console.warn("Failed to discover Music Assistant configuration:", error);
+			return;
+		}
+		await this.refreshFavorites();
+	}
+	async refreshFavorites(mediaTypes) {
+		if (!this.musicAssistantService || !this.massConfigEntryId) return;
+		const types = mediaTypes?.length ? mediaTypes : void 0;
+		const requestId = ++this.favoritesRequestId;
+		const mutationSeqAtStart = this.favoriteMutationSeq;
+		const fetched = await this.musicAssistantService.getFavoriteUris(this.massConfigEntryId, types);
+		if (requestId !== this.favoritesRequestId) return;
+		const next = types ? new Set([...this.favoriteUris].filter((uri) => !types.includes(getMusicAssistantFavoriteMediaType(uri)))) : /* @__PURE__ */ new Set();
+		fetched.forEach((uri) => next.add(uri));
+		for (const [uri, mutation] of this.favoriteMutations) if (mutation.seq > mutationSeqAtStart) {
+			if (mutation.favorite) next.add(uri);
+			else next.delete(uri);
+		}
+		this.favoriteUris = next;
+		musicAssistantCache.set(this.store.config, {
+			massConfigEntryId: this.massConfigEntryId,
+			massQueueConfigEntryId: this.massQueueConfigEntryId,
+			favoriteUris: next,
+			fetchedAt: Date.now()
+		});
+	}
+	restoreFromStartPath() {
+		const startPage = validStartPage(this.store.config.mediaBrowser?.startPage);
+		if (startPage) {
+			this.navigateToShortcut(startPage);
+			return;
+		}
+		const startPath = localStorage.getItem(START_PATH_KEY$1);
+		if (!startPath) {
+			this.navigateIds = [ROOT_NAV];
+			return;
+		}
+		try {
+			this.navigateIds = JSON.parse(startPath);
+			this.currentTitle = this.navigateIds[this.navigateIds.length - 1]?.title || "";
+		} catch {
+			this.navigateIds = [ROOT_NAV];
+		}
+	}
+	navigateToFavorite(item) {
+		if (this.fromFavorites && this.navigateIds.length === 1 && this.navigateIds[0].media_content_id === item.media_content_id && this.navigateIds[0].media_content_type === item.media_content_type) return;
+		this.fromFavorites = true;
+		this.navigateIds = [{
+			media_content_id: item.media_content_id,
+			media_content_type: item.media_content_type,
+			title: item.title
+		}];
+		this.currentTitle = item.title || "";
+		this.saveCurrentState();
+		this.updateIsCurrentPathStart();
+	}
+	navigateToShortcut(shortcut) {
+		this.fromFavorites = false;
+		this.navigateIds = [ROOT_NAV, {
+			media_content_id: shortcut.media_content_id,
+			media_content_type: shortcut.media_content_type,
+			title: shortcut.name
+		}];
+		this.currentTitle = shortcut.name || "";
+		this.saveCurrentState();
+		this.updateIsCurrentPathStart();
+	}
+	saveCurrentState() {
+		rememberedPaths.set(this.store.config, {
+			ids: this.navigateIds,
+			title: this.currentTitle,
+			fromFavorites: this.fromFavorites
+		});
+	}
+	updateIsCurrentPathStart() {
+		const startPath = localStorage.getItem(START_PATH_KEY$1);
+		this.isCurrentPathStart = startPath === JSON.stringify(this.navigateIds);
+	}
+	resetFavoritePath() {
+		this.fromFavorites = false;
+		this.currentTitle = "";
+		this.restoreFromStartPath();
+		this.saveCurrentState();
+		this.updateIsCurrentPathStart();
+	}
+	render() {
+		const config = this.store.config.mediaBrowser ?? {};
+		const shortcut = config.shortcut;
+		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
+		const hideActivePlayerName = config.hideActivePlayerName ?? false;
+		return b`
+      ${this.playAllLoading ? b`<div class="loading-overlay"><div class="loading-spinner"></div></div>` : A}
+      ${this.playAllWarning ? b`<div class="play-all-warning">${this.playAllWarning}</div>` : A}
+      ${config.hideHeader ? "" : b`<div class="header">
+              ${this.navigateIds.length > 1 || this.fromFavorites ? b`<sonos-icon-button .path=${mdiArrowLeft} @click=${this.goBack}></sonos-icon-button>` : A}
+              <div class="title-section">
+                <span class="title">${this.currentTitle || "Media Browser"}</span>
+                <span class="player-name" ?hidden=${hideActivePlayerName}>${playerName}</span>
+              </div>
+              ${this.renderHeaderFavoriteButton()} ${this.renderHeaderPlayMenu() ?? this.renderPlayAllButton()}
+              ${renderShortcutButton(shortcut, () => this.navigateToShortcut(shortcut), this.isShortcutActive(shortcut))}
+              <sonos-icon-button .path=${mdiStar} @click=${this.goToFavorites} title="Favorites"></sonos-icon-button>
+              ${validStartPage(config.startPage) ? A : b`<sonos-icon-button
+                      class=${this.isCurrentPathStart ? "startpath-active" : ""}
+                      .path=${this.isCurrentPathStart ? mdiFolderStar : mdiFolderStarOutline}
+                      @click=${this.toggleStartPath}
+                      title=${this.isCurrentPathStart ? "Unset start page" : "Set as start page"}
+                    ></sonos-icon-button>`}
+              ${renderLayoutMenu(this.layout, this.handleLayoutChange)}
+            </div>`}
+      ${config.hideHeader && this.fromFavorites ? b`<div class="header"><sonos-icon-button .path=${mdiArrowLeft} @click=${this.goBack} title="Back to favorites"></sonos-icon-button></div>` : A}
+      ${i(this.layout, b`<sonos-ha-media-player-browse
+          .hass=${this.store.hass}
+          .entityId=${this.store.activePlayer.id}
+          .navigateIds=${this.navigateIds}
+          .preferredLayout=${this.layout}
+          .itemsPerRow=${config.itemsPerRow}
+          .showOnlyItems=${config.showOnlyItems}
+          .hideItems=${config.hideItems}
+          .twoLineItems=${config.twoLineItems ?? false}
+          .showProvider=${config.showProvider ?? false}
+          .showFavorites=${this.isMusicAssistant && !!this.massQueueConfigEntryId && !!getMusicAssistantFavoriteMediaType(this.currentItem?.media_content_id)}
+          .favoriteUris=${this.favoriteUris}
+          .favoriteLoadingUris=${this.favoriteLoadingUris}
+          .action=${"play"}
+          @media-picked=${this.onMediaPicked}
+          @media-browsed=${this.onMediaBrowsed}
+          @favorite-toggle=${this.onFavoriteToggle}
+        ></sonos-ha-media-player-browse>`)}
+    `;
+	}
+	renderHeaderFavoriteButton() {
+		const item = this.currentItem;
+		if (!this.isMusicAssistant || !item || !getMusicAssistantFavoriteMediaType(item.media_content_id)) return A;
+		const isFavorite = this.favoriteUris.has(item.media_content_id);
+		return b`<sonos-icon-button
+      class=${isFavorite ? "favorite-active" : ""}
+      .path=${isFavorite ? mdiHeart : mdiHeartOutline}
+      ?disabled=${this.favoriteLoadingUris.has(item.media_content_id) || !this.massQueueConfigEntryId}
+      title=${isFavorite ? "Remove from favorites" : "Add to favorites"}
+      @click=${() => this.toggleFavorite(item)}
+    ></sonos-icon-button>`;
+	}
+	renderHeaderPlayMenu() {
+		if (!this.headerPlayItem()) return;
+		return b`<sonos-play-menu .hasSelection=${true} .showRadio=${true} @play-menu-action=${this.handleHeaderPlayAction}></sonos-play-menu>`;
+	}
+	headerPlayItem() {
+		const item = this.currentItem;
+		const target = this.navigateIds[this.navigateIds.length - 1]?.media_content_id;
+		if (!this.isMusicAssistant || !item?.media_content_id || item.media_content_id !== target || !canStartMusicAssistantRadio(item.media_content_id)) return;
+		return item;
+	}
+	async toggleFavorite(item) {
+		const uri = item.media_content_id;
+		const mediaType = getMusicAssistantFavoriteMediaType(uri);
+		if (!uri || !mediaType || !this.musicAssistantService || !this.massQueueConfigEntryId || this.favoriteLoadingUris.has(uri)) return;
+		const isFavorite = this.favoriteUris.has(uri);
+		this.favoriteLoadingUris = new Set(this.favoriteLoadingUris).add(uri);
+		try {
+			if (await toggleMassItemProperty(this.musicAssistantService, this.massQueueConfigEntryId, {
+				title: item.title,
+				uri,
+				mediaType,
+				favorite: isFavorite
+			}, "favorite")) {
+				this.favoriteMutations.set(uri, {
+					seq: ++this.favoriteMutationSeq,
+					favorite: !isFavorite
+				});
+				const next = new Set(this.favoriteUris);
+				if (isFavorite) next.delete(uri);
+				else next.add(uri);
+				this.favoriteUris = next;
+				const cached = musicAssistantCache.get(this.store.config);
+				if (cached) musicAssistantCache.set(this.store.config, {
+					...cached,
+					favoriteUris: next
+				});
+			}
+		} finally {
+			const next = new Set(this.favoriteLoadingUris);
+			next.delete(uri);
+			this.favoriteLoadingUris = next;
+		}
+	}
+	isShortcutActive(shortcut) {
+		return !!shortcut && this.navigateIds.some((nav) => nav.media_content_id === shortcut.media_content_id);
+	}
+	renderPlayAllButton() {
+		const playableCount = this.mediaBrowser?.getPlayableChildren().length ?? 0;
+		if (playableCount === 0 || this.playAllLoading) return A;
+		return b`<sonos-icon-button .path=${mdiPlay} @click=${this.handlePlayAll} title="Play all (${playableCount} tracks)"></sonos-icon-button>`;
+	}
+	async handlePlayAll() {
+		const children = this.mediaBrowser?.getPlayableChildren() || [];
+		if (!children.length) return;
+		this.playAllWarning = "";
+		this.playAllLoading = true;
+		try {
+			const firstItem = await playAll(this.store, children);
+			if (firstItem) this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, firstItem));
+			if (children.length > 1) {
+				let lastCount = 0;
+				for (let attempt = 0; attempt < 4; attempt++) {
+					await new Promise((resolve) => setTimeout(resolve, 1500));
+					const queue = await this.store.hassService.getQueue(this.store.activePlayer);
+					if (queue.length >= children.length) break;
+					if (queue.length <= lastCount) {
+						this.playAllWarning = `Only ${queue.length} of ${children.length} items were added to the queue. Some media types do not support queueing.`;
+						setTimeout(() => this.playAllWarning = "", 8e3);
+						break;
+					}
+					lastCount = queue.length;
+				}
+			}
+		} catch (e) {
+			console.error("Failed to play all:", e);
+		} finally {
+			this.playAllLoading = false;
+		}
+	}
+	static get styles() {
+		return mediaBrowserStyles;
+	}
+};
+__decorate$1([n$5({ attribute: false })], MediaBrowserBrowser.prototype, "store", void 0);
+__decorate$1([n$5({ type: String })], MediaBrowserBrowser.prototype, "layout", void 0);
+__decorate$1([n$5({ attribute: false })], MediaBrowserBrowser.prototype, "initialFavorite", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "navigateIds", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "currentTitle", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "isCurrentPathStart", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "playAllLoading", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "playAllWarning", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "mediaLoaded", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "fromFavorites", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "favoriteUris", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "favoriteLoadingUris", void 0);
+__decorate$1([r$3()], MediaBrowserBrowser.prototype, "currentItem", void 0);
+__decorate$1([e$3("sonos-ha-media-player-browse")], MediaBrowserBrowser.prototype, "mediaBrowser", void 0);
+// src/sections/media-browser/media-browser-section.ts
+var START_PATH_KEY = "sonos-card-media-browser-start";
+var LAYOUT_KEY = "sonos-card-media-browser-layout";
+var FAVORITES_VIEW = "favorites";
+var rememberedViews = /* @__PURE__ */ new WeakMap();
+var MediaBrowser = class extends i$5 {
+	constructor(..._args) {
+		super(..._args);
+		this.isCurrentPathStart = false;
+		this.layout = "auto";
+		this.view = "favorites";
+		this.pendingFavorite = void 0;
+		this.handleMenuAction = (ev) => {
+			this.setLayout(ev.detail.item.value);
+		};
+		this.toggleStartPath = () => {
+			if (this.isCurrentPathStart) localStorage.removeItem(START_PATH_KEY);
+			else localStorage.setItem(START_PATH_KEY, FAVORITES_VIEW);
+			this.isCurrentPathStart = !this.isCurrentPathStart;
+		};
+		this.goToFavorites = () => {
+			this.view = "favorites";
+			rememberedViews.set(this.store.config, "favorites");
+			this.updateIsCurrentPathStart();
+		};
+		this.goToBrowser = () => {
+			this.view = "browser";
+			rememberedViews.set(this.store.config, "browser");
+			this.updateIsCurrentPathStart();
+		};
+		this.onShortcutClick = () => {
+			const shortcut = this.store.config.mediaBrowser?.shortcut;
+			if (!shortcut) return;
+			this.view = "browser";
+			rememberedViews.set(this.store.config, "browser");
+			this.updateComplete.then(() => this.browserComponent?.navigateToShortcut(shortcut));
+		};
+		this.onFavoriteBrowse = (event) => {
+			this.pendingFavorite = event.detail;
+			this.view = "browser";
+			rememberedViews.set(this.store.config, "browser");
+			this.updateComplete.then(() => {
+				this.pendingFavorite = void 0;
+			});
+		};
+		this.onMediaItemSelected = (event) => {
+			this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED, event.detail));
+		};
+		this.onBrowserLayoutChange = (event) => {
+			this.setLayout(event.detail);
+		};
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		this.initializeView();
+		this.loadLayout();
+	}
+	loadLayout() {
+		const savedLayout = localStorage.getItem(LAYOUT_KEY);
+		if (savedLayout && [
+			"auto",
+			"grid",
+			"list"
+		].includes(savedLayout)) this.layout = savedLayout;
+	}
+	setLayout(layout) {
+		this.layout = layout;
+		localStorage.setItem(LAYOUT_KEY, layout);
+	}
+	initializeView() {
+		if (this.store.config.mediaBrowser?.onlyFavorites ?? false) {
+			this.view = "favorites";
+			this.updateIsCurrentPathStart();
+			return;
+		}
+		const rememberedView = rememberedViews.get(this.store.config);
+		if (rememberedView) {
+			this.view = rememberedView;
+			this.updateIsCurrentPathStart();
+			return;
+		}
+		if (validStartPage(this.store.config.mediaBrowser?.startPage)) {
+			this.view = "browser";
+			this.updateIsCurrentPathStart();
+			return;
+		}
+		const startPath = localStorage.getItem(START_PATH_KEY);
+		if (startPath && startPath !== FAVORITES_VIEW) this.view = "browser";
+		else this.view = "favorites";
+		this.updateIsCurrentPathStart();
+	}
+	updateIsCurrentPathStart() {
+		const startPath = localStorage.getItem(START_PATH_KEY);
+		if (this.view === "favorites") this.isCurrentPathStart = startPath === FAVORITES_VIEW || startPath === null;
+		else this.isCurrentPathStart = false;
+	}
+	render() {
+		return this.view === "favorites" ? this.renderFavorites() : this.renderBrowser();
+	}
+	renderFavorites() {
+		const config = this.store.config.mediaBrowser ?? {};
+		const title = config.favorites?.title ?? "Favorites";
+		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
+		const onlyFavorites = config.onlyFavorites ?? false;
+		const hideActivePlayerName = config.hideActivePlayerName ?? false;
+		return b`
+      ${config.hideHeader ? "" : b`<div class="header">
+              <div class="title-section">
+                <span class="title">${title}</span>
+                <span class="player-name" ?hidden=${hideActivePlayerName}>${playerName}</span>
+              </div>
+              ${onlyFavorites ? "" : renderShortcutButton(config.shortcut, this.onShortcutClick)}
+              ${onlyFavorites ? "" : b`<sonos-icon-button .path=${mdiPlayBoxMultiple} @click=${this.goToBrowser} title="Browse Media"></sonos-icon-button> ${validStartPage(config.startPage) ? "" : b`<sonos-icon-button
+                              class=${this.isCurrentPathStart ? "startpath-active" : ""}
+                              .path=${this.isCurrentPathStart ? mdiFolderStar : mdiFolderStarOutline}
+                              @click=${this.toggleStartPath}
+                              title=${this.isCurrentPathStart ? "Unset start page" : "Set as start page"}
+                            ></sonos-icon-button>`}`}
+              ${renderLayoutMenu(this.layout, this.handleMenuAction)}
+            </div>`}
+      <sonos-favorites
+        .store=${this.store}
+        .layout=${this.layout}
+        @item-selected=${this.onMediaItemSelected}
+        @favorite-browse=${this.onFavoriteBrowse}
+      ></sonos-favorites>
+    `;
+	}
+	renderBrowser() {
+		return b`
+      <sonos-media-browser-browser
+        .store=${this.store}
+        .layout=${this.layout}
+        .initialFavorite=${this.pendingFavorite}
+        @item-selected=${this.onMediaItemSelected}
+        @go-to-favorites=${this.goToFavorites}
+        @layout-change=${this.onBrowserLayoutChange}
+      ></sonos-media-browser-browser>
+    `;
+	}
+	static get styles() {
+		return mediaBrowserStyles;
+	}
+};
+__decorate$1([n$5({ attribute: false })], MediaBrowser.prototype, "store", void 0);
+__decorate$1([r$3()], MediaBrowser.prototype, "isCurrentPathStart", void 0);
+__decorate$1([r$3()], MediaBrowser.prototype, "layout", void 0);
+__decorate$1([r$3()], MediaBrowser.prototype, "view", void 0);
+__decorate$1([r$3()], MediaBrowser.prototype, "pendingFavorite", void 0);
+__decorate$1([e$3("sonos-media-browser-browser")], MediaBrowser.prototype, "browserComponent", void 0);
+// src/components/operation-overlay.ts
+var OperationOverlay = class extends i$5 {
+	render() {
+		if (!this.progress) return A;
+		return b`
+      <div class="operation-overlay">
+        <div class="operation-overlay-content">
+          <ha-spinner></ha-spinner>
+          <div class="operation-progress-text">${this.progress.total > 1 ? `${this.progress.label} ${this.progress.current} of ${this.progress.total}` : `${this.progress.label}...`}</div>
+          <ha-control-button-group>
+            <ha-control-button class="accent" @click=${this.onCancel}> ${this.hass?.localize("ui.common.cancel") || "Cancel"} </ha-control-button>
+          </ha-control-button-group>
+        </div>
+      </div>
+    `;
+	}
+	onCancel() {
+		this.dispatchEvent(customEvent("cancel-operation"));
+	}
+	static get styles() {
+		return i$8`
+      .operation-overlay {
+        position: absolute;
+        top: 0.5rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .operation-overlay-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 1rem;
+        background: var(--card-background-color, var(--secondary-background-color));
+        border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+        border-radius: 1.5rem;
+        box-shadow: var(--ha-card-box-shadow, 0 2px 8px rgba(0, 0, 0, 0.2));
+        pointer-events: auto;
+      }
+      .operation-progress-text {
+        font-size: 1rem;
+        color: var(--primary-text-color);
+      }
+      .accent {
+        --control-button-background-color: var(--primary-color);
+      }
+    `;
+	}
+};
+__decorate$1([n$5({ attribute: false })], OperationOverlay.prototype, "progress", void 0);
+__decorate$1([n$5({ attribute: false })], OperationOverlay.prototype, "hass", void 0);
+customElements.define("sonos-operation-overlay", OperationOverlay);
+// src/sections/queue/queue-search-utils.ts
 var QUEUE_SEARCH_STORAGE_KEY = "sonos-queue-search-state";
 function restoreQueueSearchState() {
 	const saved = localStorage.getItem(QUEUE_SEARCH_STORAGE_KEY);
@@ -10076,14 +11800,13 @@ function createQueueSearchMatch(index, currentMatchIndex, matchIndices) {
 		matchIndices
 	};
 }
-//#endregion
-//#region src/sections/queue/queue-search.styles.ts
+// src/sections/queue/queue-search.styles.ts
 var queueSearchStyles = i$8`
   :host {
     display: contents;
   }
   :host > sonos-icon-button[selected] {
-    color: var(--accent-color);
+    color: var(--primary-color);
   }
   .search-row {
     display: flex;
@@ -10108,7 +11831,7 @@ var queueSearchStyles = i$8`
   }
   input:focus {
     outline: none;
-    border-color: var(--accent-color, #03a9f4);
+    border-color: var(--primary-color, #03a9f4);
   }
   input.no-match {
     border-color: var(--error-color, red);
@@ -10124,11 +11847,11 @@ var queueSearchStyles = i$8`
     --icon-size: 1.2rem;
   }
   .search-row sonos-icon-button[selected] {
-    color: var(--accent-color);
+    color: var(--primary-color);
   }
 `;
-//#endregion
-//#region src/sections/queue/queue-search-panel.ts
+// src/sections/queue/queue-search-panel.ts
+var _QueueSearchPanel;
 var QueueSearchPanel = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -10142,7 +11865,7 @@ var QueueSearchPanel = class extends i$5 {
 	render() {
 		const hasText = this.searchText.length > 0;
 		const hasMatches = this.matchCount > 0;
-		return x`
+		return b`
       <div class="search-row">
         <input
           type="text"
@@ -10196,8 +11919,9 @@ var QueueSearchPanel = class extends i$5 {
 	dispatchAction(action) {
 		this.dispatchEvent(customEvent("queue-search-ui-action", action));
 	}
-	static {
-		this.styles = i$8`
+};
+_QueueSearchPanel = QueueSearchPanel;
+_QueueSearchPanel.styles = i$8`
     :host {
       display: block;
       position: absolute;
@@ -10230,7 +11954,7 @@ var QueueSearchPanel = class extends i$5 {
     }
     input:focus {
       outline: none;
-      border-color: var(--accent-color, #03a9f4);
+      border-color: var(--primary-color, #03a9f4);
     }
     input.no-match {
       border-color: var(--error-color, red);
@@ -10246,11 +11970,9 @@ var QueueSearchPanel = class extends i$5 {
       --icon-size: 1.2rem;
     }
     .search-row sonos-icon-button[selected] {
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
   `;
-	}
-};
 __decorate$1([n$5()], QueueSearchPanel.prototype, "searchText", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueSearchPanel.prototype, "selectMode", void 0);
 __decorate$1([n$5({ type: Number })], QueueSearchPanel.prototype, "matchCount", void 0);
@@ -10258,8 +11980,8 @@ __decorate$1([n$5({ type: Number })], QueueSearchPanel.prototype, "currentMatchI
 __decorate$1([n$5({ type: Boolean })], QueueSearchPanel.prototype, "hasNoMatch", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueSearchPanel.prototype, "showOnlyMatches", void 0);
 customElements.define("sonos-queue-search-panel", QueueSearchPanel);
-//#endregion
-//#region src/sections/queue/queue-search.ts
+// src/sections/queue/queue-search.ts
+var _QueueSearch;
 var QueueSearch = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -10337,7 +12059,7 @@ var QueueSearch = class extends i$5 {
 	}
 	render() {
 		const hasNoMatch = this.searchText.length > 0 && this.matchIndices.length === 0;
-		return x`
+		return b`
       <sonos-icon-button
         .path=${mdiMagnify}
         @click=${this.toggleExpanded}
@@ -10402,7 +12124,8 @@ var QueueSearch = class extends i$5 {
 			this.showOnlyMatches = false;
 			return;
 		}
-		this.currentMatchIndex = getCurrentMatchIndex(matchIndices, continueFromCurrent, this.matchIndices[this.currentMatchIndex] ?? -1);
+		const lastHighlighted = this.matchIndices[this.currentMatchIndex] ?? -1;
+		this.currentMatchIndex = getCurrentMatchIndex(matchIndices, continueFromCurrent, lastHighlighted);
 		const match = createQueueSearchMatch(matchIndices[this.currentMatchIndex], this.currentMatchIndex, matchIndices);
 		this.dispatch({
 			type: "match",
@@ -10459,10 +12182,9 @@ var QueueSearch = class extends i$5 {
 	dispatch(action) {
 		this.dispatchEvent(customEvent("queue-search-action", action));
 	}
-	static {
-		this.styles = queueSearchStyles;
-	}
 };
+_QueueSearch = QueueSearch;
+_QueueSearch.styles = queueSearchStyles;
 __decorate$1([n$5({ attribute: false })], QueueSearch.prototype, "items", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueSearch.prototype, "selectMode", void 0);
 __decorate$1([r$3()], QueueSearch.prototype, "expanded", void 0);
@@ -10472,25 +12194,38 @@ __decorate$1([r$3()], QueueSearch.prototype, "currentMatchIndex", void 0);
 __decorate$1([r$3()], QueueSearch.prototype, "showOnlyMatches", void 0);
 __decorate$1([e$3("sonos-queue-search-panel")], QueueSearch.prototype, "panel", void 0);
 customElements.define("sonos-queue-search", QueueSearch);
-//#endregion
-//#region src/components/selection-actions.ts
+// src/components/selection-actions.ts
+var _SelectionActions;
 var SelectionActions = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.hasSelection = false;
 		this.disabled = false;
 		this.showInvert = true;
+		this.showRadio = true;
 	}
 	render() {
-		return x`
-      ${this.showInvert ? x`<sonos-icon-button .path=${mdiSelectInverse} @click=${this.invertSelection} title="Invert selection"></sonos-icon-button>` : E}
-      <sonos-play-menu .hasSelection=${this.hasSelection} .disabled=${this.disabled} @play-menu-action=${this.onPlayMenuAction}></sonos-play-menu>
+		return b`
+      ${this.showInvert ? b`<sonos-icon-button
+              .path=${mdiSelectInverse}
+              ?disabled=${this.disabled}
+              @click=${this.invertSelection}
+              title="Invert selection"
+            ></sonos-icon-button>` : A}
+      <sonos-play-menu
+        .hasSelection=${this.hasSelection}
+        .disabled=${this.disabled}
+        .showRadio=${this.showRadio}
+        @play-menu-action=${this.onPlayMenuAction}
+      ></sonos-play-menu>
     `;
 	}
 	invertSelection() {
+		if (this.disabled) return;
 		this.dispatchEvent(customEvent("invert-selection"));
 	}
 	onPlayMenuAction(e) {
+		if (this.disabled) return;
 		const action = e.detail;
 		switch (action.enqueue) {
 			case "replace":
@@ -10509,25 +12244,23 @@ var SelectionActions = class extends i$5 {
 			case "add":
 				this.dispatchEvent(customEvent("queue-selected-at-end", { enqueue: "add" }));
 				break;
-			case "replace_next":
-				this.dispatchEvent(customEvent("queue-selected", { enqueue: "replace_next" }));
-				break;
+			case "replace_next": this.dispatchEvent(customEvent("queue-selected", { enqueue: "replace_next" }));
 		}
 	}
-	static {
-		this.styles = i$8`
+};
+_SelectionActions = SelectionActions;
+_SelectionActions.styles = i$8`
     :host {
       display: contents;
     }
   `;
-	}
-};
 __decorate$1([n$5({ type: Boolean })], SelectionActions.prototype, "hasSelection", void 0);
 __decorate$1([n$5({ type: Boolean })], SelectionActions.prototype, "disabled", void 0);
 __decorate$1([n$5({ type: Boolean })], SelectionActions.prototype, "showInvert", void 0);
+__decorate$1([n$5({ type: Boolean })], SelectionActions.prototype, "showRadio", void 0);
 customElements.define("sonos-selection-actions", SelectionActions);
-//#endregion
-//#region src/sections/queue/queue-header.ts
+// src/sections/queue/queue-header.ts
+var _QueueHeader;
 var QueueHeader = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -10537,11 +12270,12 @@ var QueueHeader = class extends i$5 {
 		this.selectMode = false;
 		this.hasSelection = false;
 		this.operationRunning = false;
+		this.queueUnavailable = false;
 	}
 	render() {
 		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
 		const hideActivePlayerName = this.store.config.queue?.hideActivePlayerName ?? false;
-		return x`
+		return b`
       <div class="header">
         <div class="title-section">
           <div class="title-row">
@@ -10551,8 +12285,13 @@ var QueueHeader = class extends i$5 {
           <span class="player-name" ?hidden=${hideActivePlayerName}>${playerName}</span>
         </div>
         <div class="header-icons">
-          <sonos-queue-search .items=${this.items} .selectMode=${this.selectMode} @queue-search-action=${this.onSearchAction}></sonos-queue-search>
-          <div ?hidden=${!this.selectMode}>
+          <sonos-queue-search
+            ?hidden=${this.queueUnavailable}
+            .items=${this.items}
+            .selectMode=${this.selectMode}
+            @queue-search-action=${this.onSearchAction}
+          ></sonos-queue-search>
+          <div ?hidden=${!this.selectMode || this.queueUnavailable}>
             <sonos-selection-actions
               .hasSelection=${this.hasSelection}
               .disabled=${this.operationRunning}
@@ -10566,17 +12305,25 @@ var QueueHeader = class extends i$5 {
               @click=${() => this.dispatchAction({ type: "delete-selected" })}
               title="Delete selected"
               ?hidden=${!this.hasSelection}
+              ?disabled=${this.operationRunning}
             ></sonos-icon-button>
-            <div class="delete-all-btn" @click=${() => this.dispatchAction({ type: "clear-queue" })} title="Delete all">
-              <sonos-icon-button .path=${mdiTrashCanOutline}></sonos-icon-button>
+            <div
+              class="delete-all-btn ${this.operationRunning ? "disabled" : ""}"
+              @click=${() => this.dispatchAction({ type: "clear-queue" })}
+              title="Delete all"
+              aria-disabled=${this.operationRunning}
+            >
+              <sonos-icon-button .path=${mdiTrashCanOutline} ?disabled=${this.operationRunning}></sonos-icon-button>
               <span class="all-label">*</span>
             </div>
           </div>
-          <div ?hidden=${this.selectMode}>
-            <sonos-shuffle .store=${this.store}></sonos-shuffle>
-            <sonos-repeat .store=${this.store}></sonos-repeat>
+          <div ?hidden=${this.selectMode && !this.queueUnavailable}>
+            <sonos-shuffle ?hidden=${this.queueUnavailable} .store=${this.store}></sonos-shuffle>
+            <sonos-repeat ?hidden=${this.queueUnavailable} .store=${this.store}></sonos-repeat>
+            <sonos-autoplay .store=${this.store}></sonos-autoplay>
           </div>
           <sonos-icon-button
+            ?hidden=${this.queueUnavailable}
             .path=${mdiCheckboxMultipleMarkedOutline}
             @click=${() => this.dispatchAction({ type: "toggle-select-mode" })}
             ?selected=${this.selectMode}
@@ -10596,10 +12343,12 @@ var QueueHeader = class extends i$5 {
 		}));
 	}
 	dispatchAction(action) {
+		if (this.operationRunning) return;
 		this.dispatchEvent(customEvent("queue-header-action", action));
 	}
-	static {
-		this.styles = i$8`
+};
+_QueueHeader = QueueHeader;
+_QueueHeader.styles = i$8`
     :host {
       display: block;
       flex-shrink: 0;
@@ -10659,6 +12408,11 @@ var QueueHeader = class extends i$5 {
       position: relative;
       cursor: pointer;
     }
+    .delete-all-btn.disabled {
+      cursor: default;
+      opacity: 0.4;
+      pointer-events: none;
+    }
     .delete-all-btn .all-label {
       position: absolute;
       bottom: -16px;
@@ -10671,28 +12425,55 @@ var QueueHeader = class extends i$5 {
       text-shadow: 0 0 2px black;
     }
   `;
-	}
-};
 __decorate$1([n$5()], QueueHeader.prototype, "queueTitle", void 0);
 __decorate$1([n$5({ type: Number })], QueueHeader.prototype, "itemCount", void 0);
 __decorate$1([n$5({ attribute: false })], QueueHeader.prototype, "items", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueHeader.prototype, "selectMode", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueHeader.prototype, "hasSelection", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueHeader.prototype, "operationRunning", void 0);
+__decorate$1([n$5({ type: Boolean })], QueueHeader.prototype, "queueUnavailable", void 0);
 __decorate$1([n$5({ attribute: false })], QueueHeader.prototype, "store", void 0);
 customElements.define("sonos-queue-header", QueueHeader);
-//#endregion
-//#region src/components/media-row.ts
+// src/utils/scroll-utils.ts
+function scrollContainerToChild(container, child, block = "start", behavior = "smooth") {
+	const containerRect = container.getBoundingClientRect();
+	const childRect = child.getBoundingClientRect();
+	let top = container.scrollTop + (childRect.top - containerRect.top);
+	if (block === "nearest") {
+		if (childRect.top >= containerRect.top && childRect.bottom <= containerRect.bottom) return;
+		if (childRect.bottom > containerRect.bottom && childRect.top >= containerRect.top) top = container.scrollTop + (childRect.bottom - containerRect.bottom);
+	}
+	top = Math.max(0, top);
+	if (typeof container.scrollTo === "function") container.scrollTo({
+		top,
+		behavior
+	});
+	else container.scrollTop = top;
+}
+// src/components/media-row.ts
 var MediaRow = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.selected = false;
 		this.playing = false;
+		this.played = false;
 		this.searchHighlight = false;
 		this.showCheckbox = false;
 		this.checked = false;
 		this.showQueueButton = false;
 		this.queueButtonDisabled = false;
+		this.twoLine = false;
+		this.showItemControls = false;
+		this.showDragHandle = false;
+		this.reserveDragHandleSpace = false;
+		this.canPlayNext = false;
+		this.canDelete = false;
+		this.canMoveUp = false;
+		this.canMoveDown = false;
+		this.controlsDisabled = false;
+		this.dropPosition = null;
+		this.dragging = false;
+		this.dragOffsetY = null;
 		this.showFavoriteBadge = false;
 		this.showLibraryBadge = false;
 		this.isFavorite = null;
@@ -10705,100 +12486,317 @@ var MediaRow = class extends i$5 {
 		const bgColor = this.selected ? selectedItemBackgroundColor : itemBackgroundColor;
 		const textColor = this.selected ? selectedItemTextColor : itemTextColor;
 		const listItemHeight = this.store.config.listItemHeight;
-		const cssVars = (bgColor ? `--secondary-background-color: ${bgColor};` : "") + (textColor ? `--secondary-text-color: ${textColor};` : "") + (listItemHeight ? `height: ${listItemHeight}rem;` : "");
+		const rowStyle = o$1({
+			background: bgColor,
+			"--secondary-text-color": textColor,
+			"--queue-item-text-color": textColor,
+			"--row-height": listItemHeight ? `${listItemHeight}rem` : this.twoLine ? "3.5rem" : void 0,
+			transform: this.dragOffsetY !== null ? `translateY(${this.dragOffsetY}px)` : void 0,
+			position: this.dragOffsetY !== null ? "relative" : void 0,
+			zIndex: this.dragOffsetY !== null ? "2" : void 0
+		});
+		const parsedTitle = this.twoLine && this.subtitle === void 0 ? parseQueueTitle(this.item.title) : null;
 		const hasBadges = this.showFavoriteBadge || this.showLibraryBadge || this.isFavorite !== null || this.isInLibrary !== null;
 		const showClickableHeart = this.isFavorite !== null;
 		const showClickableLibrary = this.isInLibrary !== null;
-		return x`
-      <mwc-list-item
-        ?hasMeta=${this.playing || hasBadges}
-        ?selected=${this.selected}
-        ?activated=${this.selected}
-        class="button ${this.searchHighlight ? "search-highlight" : ""}"
-        style="${cssVars}"
-      >
-        <div class="row">
-          ${this.showCheckbox ? x`<div class="icon-slot">
-                <ha-checkbox .checked=${this.checked} @change=${this.onCheckboxChange} @click=${(e) => e.stopPropagation()}></ha-checkbox>
-              </div>` : this.showQueueButton ? x`<div class="icon-slot">
-                  <sonos-icon-button
-                    class=${e({
-			"queue-btn": true,
-			disabled: this.queueButtonDisabled
+		return b`
+      <div
+        class=${e({
+			"row-frame": true,
+			current: this.selected,
+			played: this.played && !this.selected,
+			"search-highlight": this.searchHighlight,
+			dragging: this.dragging,
+			"drop-before": this.dropPosition === "before",
+			"drop-after": this.dropPosition === "after"
 		})}
-                    .path=${mdiSkipNext}
-                    ?disabled=${this.queueButtonDisabled}
-                    @click=${this.onQueueClick}
-                  ></sonos-icon-button>
-                </div>` : E}
-          ${renderFavoritesItem(this.item)}
+        style=${rowStyle}
+      >
+        ${this.showDragHandle ? b`<div
+                class="drag-handle ${this.controlsDisabled ? "disabled" : ""}"
+                title="Drag to reorder"
+                role="button"
+                tabindex=${this.controlsDisabled ? -1 : 0}
+                aria-label=${`Reorder ${this.item.title}. Use the up and down arrow keys to move it.`}
+                aria-disabled=${this.controlsDisabled}
+                @pointerdown=${this.onHandlePointerDown}
+                @keydown=${this.onHandleKeyDown}
+                @click=${(e) => e.stopPropagation()}
+              >
+                <ha-svg-icon .path=${mdiDragVertical}></ha-svg-icon>
+              </div>` : this.reserveDragHandleSpace ? b`<div class="drag-handle-placeholder" aria-hidden="true"></div>` : A}
+        ${this.showCheckbox ? b`<ha-checkbox
+                class="icon-slot"
+                aria-label=${`Select ${this.item.title}`}
+                .checked=${this.checked}
+                ?disabled=${this.controlsDisabled}
+                @change=${this.onCheckboxChange}
+                @click=${(e) => e.stopPropagation()}
+                @keydown=${stopListActivation}
+              ></ha-checkbox>` : this.showQueueButton && !this.showItemControls && !this.showDragHandle && !this.selected ? b`<sonos-icon-button
+                  class="icon-slot queue-btn"
+                  title="Play next"
+                  .path=${mdiSkipNext}
+                  ?disabled=${this.controlsDisabled || this.queueButtonDisabled}
+                  @click=${this.onQueueClick}
+                  @keydown=${stopListActivation}
+                ></sonos-icon-button>` : A}
+        <ha-list-item-button aria-current=${this.selected}>
+          <div class="row" slot="headline">
+            ${this.twoLine ? b`
+                    ${this.item.thumbnail ? b`<div class="thumbnail large" style=${`background-image: url("${this.item.thumbnail}")`}></div>` : b`<div class="thumbnail large placeholder"><ha-svg-icon .path=${mdiMusicNote}></ha-svg-icon></div>`}
+                    <div class="two-line">
+                      <div class="queue-title">${this.subtitle !== void 0 ? this.item.title : parsedTitle?.title}</div>
+                      <div class="queue-artist" ?hidden=${!(this.subtitle || parsedTitle?.artist)}>${this.subtitle || parsedTitle?.artist}</div>
+                    </div>
+                  ` : renderFavoritesItem(this.item)}
+            ${this.providerLabel ? b`<span class="visually-hidden">, ${this.providerLabel}</span>` : A}
+          </div>
+        </ha-list-item-button>
+        ${this.providerLabel ? b`<span class="provider-label">${this.providerLabel}</span>` : A}
+        <div class="meta-content" ?hidden=${!this.playing && !hasBadges}>
+          <sonos-playing-bars .show=${this.playing} ?hidden=${!this.playing}></sonos-playing-bars>
+          ${hasBadges ? b`<div class="badges" @keydown=${stopListActivation}>
+                  ${showClickableHeart ? b`<button
+                          type="button"
+                          class="badge-toggle"
+                          aria-label="Favorite"
+                          aria-pressed=${this.isFavorite}
+                          ?disabled=${this.controlsDisabled || this.favoriteLoading}
+                          @click=${this.onFavoriteClick}
+                        >
+                          ${this.favoriteLoading ? b`<ha-circular-progress indeterminate size="tiny"></ha-circular-progress>` : b`<ha-svg-icon class=${this.isFavorite ? "accent" : ""} .path=${this.isFavorite ? mdiHeart : mdiHeartOutline}></ha-svg-icon>`}
+                        </button>` : this.showFavoriteBadge ? b`<ha-svg-icon class="accent" .path=${mdiHeart}></ha-svg-icon>` : A}
+                  ${showClickableLibrary ? b`<button
+                          type="button"
+                          class="badge-toggle"
+                          aria-label="In library"
+                          aria-pressed=${this.isInLibrary}
+                          ?disabled=${this.controlsDisabled || this.libraryLoading}
+                          @click=${this.onLibraryClick}
+                        >
+                          ${this.libraryLoading ? b`<ha-circular-progress indeterminate size="tiny"></ha-circular-progress>` : b`<ha-svg-icon class=${this.isInLibrary ? "accent" : ""} .path=${mdiBookshelf}></ha-svg-icon>`}
+                        </button>` : this.showLibraryBadge ? b`<ha-svg-icon class="accent" .path=${mdiBookshelf}></ha-svg-icon>` : A}
+                </div>` : A}
         </div>
-        <div class="meta-content" slot="meta">
-          <sonos-playing-bars .show=${this.playing}></sonos-playing-bars>
-          ${hasBadges ? x`<div class="badges">
-                ${showClickableHeart ? x`<div class="badge-toggle ${this.favoriteLoading ? "loading" : ""}" @click=${this.onFavoriteClick}>
-                      ${this.favoriteLoading ? x`<ha-circular-progress indeterminate size="tiny"></ha-circular-progress>` : x`<ha-svg-icon class=${this.isFavorite ? "accent" : ""} .path=${this.isFavorite ? mdiHeart : mdiHeartOutline}></ha-svg-icon>`}
-                    </div>` : this.showFavoriteBadge ? x`<ha-svg-icon class="accent" .path=${mdiHeart}></ha-svg-icon>` : E}
-                ${showClickableLibrary ? x`<div class="badge-toggle ${this.libraryLoading ? "loading" : ""}" @click=${this.onLibraryClick}>
-                      ${this.libraryLoading ? x`<ha-circular-progress indeterminate size="tiny"></ha-circular-progress>` : x`<ha-svg-icon class=${this.isInLibrary ? "accent" : ""} .path=${mdiBookshelf}></ha-svg-icon>`}
-                    </div>` : this.showLibraryBadge ? x`<ha-svg-icon class="accent" .path=${mdiBookshelf}></ha-svg-icon>` : E}
-              </div>` : E}
-          <slot></slot>
+        <div class="item-controls" ?hidden=${!this.showItemControls}>
+          <sonos-icon-button
+            class="item-control"
+            title="Play next"
+            .path=${mdiSkipNext}
+            ?hidden=${!this.canPlayNext}
+            ?disabled=${this.controlsDisabled || this.queueButtonDisabled}
+            @click=${this.onPlayNextClick}
+            @keydown=${stopListActivation}
+          ></sonos-icon-button>
+          <sonos-icon-button
+            class="item-control"
+            title="Delete from queue"
+            .path=${mdiTrashCanOutline}
+            ?hidden=${!this.canDelete}
+            ?disabled=${this.controlsDisabled}
+            @click=${this.onDeleteClick}
+            @keydown=${stopListActivation}
+          ></sonos-icon-button>
         </div>
-      </mwc-list-item>
+      </div>
     `;
 	}
 	onCheckboxChange(e) {
+		if (this.controlsDisabled) return;
 		const checkbox = e.target;
 		this.dispatchEvent(customEvent("checkbox-change", { checked: checkbox.checked }));
 	}
 	onQueueClick(e) {
 		e.stopPropagation();
+		if (this.controlsDisabled || this.queueButtonDisabled) return;
 		this.dispatchEvent(customEvent("queue-item"));
+	}
+	onPlayNextClick(e) {
+		e.stopPropagation();
+		if (this.controlsDisabled || this.queueButtonDisabled) return;
+		this.dispatchEvent(customEvent("queue-item"));
+	}
+	onHandleKeyDown(e) {
+		if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+		e.preventDefault();
+		e.stopPropagation();
+		if (this.controlsDisabled) return;
+		if (e.key === "ArrowUp" && this.canMoveUp) this.dispatchEvent(customEvent("move-up"));
+		else if (e.key === "ArrowDown" && this.canMoveDown) this.dispatchEvent(customEvent("move-down"));
+	}
+	onHandlePointerDown(e) {
+		if (this.controlsDisabled) return;
+		e.preventDefault();
+		const handle = e.currentTarget;
+		if (typeof handle.setPointerCapture === "function") try {
+			handle.setPointerCapture(e.pointerId);
+		} catch {}
+		this.dispatchEvent(customEvent("pointer-drag-start", {
+			pointerId: e.pointerId,
+			clientY: e.clientY
+		}));
+	}
+	onDeleteClick(e) {
+		e.stopPropagation();
+		if (this.controlsDisabled) return;
+		this.dispatchEvent(customEvent("delete-item"));
 	}
 	onFavoriteClick(e) {
 		e.stopPropagation();
-		if (!this.favoriteLoading) this.dispatchEvent(customEvent("favorite-toggle", { isFavorite: this.isFavorite }));
+		if (!this.controlsDisabled && !this.favoriteLoading) this.dispatchEvent(customEvent("favorite-toggle", { isFavorite: this.isFavorite }));
 	}
 	onLibraryClick(e) {
 		e.stopPropagation();
-		if (!this.libraryLoading) this.dispatchEvent(customEvent("library-toggle", { isInLibrary: this.isInLibrary }));
-	}
-	async firstUpdated(_changedProperties) {
-		super.firstUpdated(_changedProperties);
-		await this.scrollToSelected(_changedProperties);
-	}
-	async updated(_changedProperties) {
-		super.updated(_changedProperties);
-		await this.scrollToSelected(_changedProperties);
-	}
-	async scrollToSelected(changedProperties) {
-		await new Promise((r) => setTimeout(r, 0));
-		const selectedChanged = changedProperties.has("selected") && this.selected;
-		const highlightChanged = changedProperties.has("searchHighlight") && this.searchHighlight;
-		if (selectedChanged || highlightChanged) this.scrollIntoView({
-			behavior: "smooth",
-			block: "center"
-		});
+		if (!this.controlsDisabled && !this.libraryLoading) this.dispatchEvent(customEvent("library-toggle", { isInLibrary: this.isInLibrary }));
 	}
 	static get styles() {
 		return [i$8`
         :host {
           display: block;
           min-width: 0;
+          padding-block: 0.15rem;
         }
-        .mdc-deprecated-list-item__text {
-          width: 100%;
-        }
-        .button {
-          margin: 0.3rem;
-          border-radius: 0.3rem;
-          height: 1.8rem;
+        .row-frame {
+          display: flex;
+          align-items: center;
+          min-width: 0;
+          box-sizing: border-box;
+          /* Bound the row height here as well: in Safari/iOS the list
+             button's own sizing can still win over the variables below,
+             making rows roughly twice as tall (issue #896). */
+          height: var(--row-height, 1.8rem);
+          overflow: hidden;
+          margin-inline: 0.3rem;
           padding-inline: 0.1rem;
+          border-radius: 0.3rem;
+          color: var(--secondary-text-color);
         }
 
-        .button.search-highlight {
-          outline: 2px solid var(--accent-color, #03a9f4);
+        ha-list-item-button {
+          flex: 1;
+          min-width: 0;
+          /* Set the row sizing variables on the button itself, not on the
+             parent frame: a value inherited from an ancestor loses to the
+             component's own defaults (48px min-height, 12px padding) in
+             some browsers/themes, which made rows roughly twice as tall
+             as intended (issue #896). */
+          --ha-row-item-min-height: var(--row-height, 1.8rem);
+          --ha-row-item-padding-inline: 0;
+          --ha-row-item-padding-block: 0;
+          --ha-row-item-gap: 0;
+          --ha-list-item-focus-radius: 0.3rem;
+          color: inherit;
+        }
+
+        ha-list-item-button::part(base) {
+          height: var(--ha-row-item-min-height);
+          min-height: var(--ha-row-item-min-height);
+          padding-block: 0;
+        }
+
+        /* Hover spans the whole row frame, like the current-row
+           highlight. The list button's own hover ripple only covers
+           the button, so it stopped before the row controls; turn
+           that layer off and let the frame carry the hover. */
+        .row-frame:hover {
+          background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+        }
+
+        ha-list-item-button {
+          --ha-ripple-hover-opacity: 0;
+          --md-ripple-hover-opacity: 0;
+        }
+
+        .current {
+          background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+        }
+
+        .row-frame.current:hover {
+          background: color-mix(in srgb, var(--primary-color) 16%, transparent);
+        }
+
+        .dragging {
+          opacity: 0.5;
+        }
+
+        /* Already-played queue items are greyed out compared to the
+           current and upcoming ones. */
+        .played {
+          opacity: 0.55;
+        }
+
+        .drop-before {
+          box-shadow: inset 0 2px 0 var(--primary-color, #03a9f4);
+        }
+
+        .drop-after {
+          box-shadow: inset 0 -2px 0 var(--primary-color, #03a9f4);
+        }
+
+        .visually-hidden {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
+        .provider-label {
+          flex-shrink: 0;
+          margin-inline: 0.5rem 0.25rem;
+          font-size: 0.8em;
+          white-space: nowrap;
+          opacity: 0.75;
+        }
+
+        .drag-handle {
+          width: 32px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: grab;
+          color: var(--secondary-text-color);
+          touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+
+        /* Played and current rows have no drag handle; reserve its
+           width so their thumbnail lines up with upcoming rows and
+           the current-row highlight spans the same inset. */
+        .drag-handle-placeholder {
+          width: 32px;
+          flex-shrink: 0;
+        }
+
+        .drag-handle ha-svg-icon {
+          width: 20px;
+          height: 20px;
+        }
+
+        /* The handle stays in place while an operation runs (removing it
+           shifted every row and made the list jump); it is only dimmed and
+           inert until the operation finishes. */
+        .drag-handle.disabled {
+          opacity: 0.4;
+          cursor: default;
+        }
+
+        .drag-handle:active {
+          cursor: grabbing;
+        }
+
+        .drag-handle:focus-visible {
+          outline: 2px solid var(--primary-color, #03a9f4);
+          outline-offset: -2px;
+          border-radius: 0.3rem;
+        }
+
+        .search-highlight {
+          outline: 2px solid var(--primary-color, #03a9f4);
           outline-offset: -2px;
         }
 
@@ -10818,19 +12816,13 @@ var MediaRow = class extends i$5 {
         }
 
         ha-checkbox {
-          --mdc-checkbox-unchecked-color: var(--secondary-text-color);
-          flex-shrink: 0;
+          --ha-checkbox-unchecked-color: var(--secondary-text-color);
         }
 
         .queue-btn {
           flex-shrink: 0;
-          --mdc-icon-button-size: 36px;
-          --mdc-icon-size: 20px;
-        }
-
-        .queue-btn.disabled {
-          color: var(--disabled-text-color);
-          cursor: default;
+          --icon-button-size: min(36px, var(--row-height, 1.8rem));
+          --icon-size: 20px;
         }
 
         .thumbnail {
@@ -10841,10 +12833,73 @@ var MediaRow = class extends i$5 {
           background-position: left;
         }
 
+        .thumbnail.large {
+          width: 3rem;
+          height: 3rem;
+          flex-shrink: 0;
+          border-radius: 50%;
+          background-size: cover;
+          background-position: center;
+          margin-right: 0.75rem;
+        }
+
+        .thumbnail.large.placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--secondary-background-color);
+          color: var(--secondary-text-color);
+        }
+
+        .thumbnail.large.placeholder ha-svg-icon {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+
+        .two-line {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+        }
+
+        .queue-title {
+          font-size: calc(var(--sonos-font-size, 1rem) * 1.1);
+          font-weight: bold;
+          color: var(--queue-item-text-color, var(--primary-text-color));
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .queue-artist {
+          font-size: calc(var(--sonos-font-size, 1rem) * 0.95);
+          color: var(--queue-item-text-color, var(--secondary-text-color));
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .item-controls {
+          display: flex;
+          align-items: center;
+          gap: 0.1rem;
+          flex-shrink: 0;
+        }
+
+        .item-control {
+          --icon-button-size: 2rem;
+          --icon-size: 1.25rem;
+          background: var(--secondary-background-color);
+          border-radius: 50%;
+        }
+
         .title {
           font-size: calc(var(--sonos-font-size, 1rem) * 1.1);
           align-self: center;
           flex: 1;
+          min-width: 0;
         }
 
         .meta-content {
@@ -10854,25 +12909,32 @@ var MediaRow = class extends i$5 {
           padding-inline: 4px;
         }
 
+        [hidden] {
+          display: none;
+        }
+
         .badges {
           display: flex;
           align-items: center;
           gap: 2px;
         }
 
-        .badges > *:not(.badge-toggle) {
-          --mdc-icon-size: 16px;
+        .badges ha-svg-icon {
           width: 16px;
           height: 16px;
           opacity: 0.7;
         }
 
         .badges ha-svg-icon.accent {
-          color: var(--accent-color, #03a9f4);
+          color: var(--primary-color, #03a9f4);
           opacity: 1;
         }
 
         .badge-toggle {
+          border: 0;
+          padding: 0;
+          background: transparent;
+          color: inherit;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -10881,32 +12943,16 @@ var MediaRow = class extends i$5 {
           height: 20px;
         }
 
-        .badge-toggle ha-svg-icon {
-          --mdc-icon-size: 16px;
-          width: 16px;
-          height: 16px;
-          opacity: 0.7;
-        }
-
         .badge-toggle:hover ha-svg-icon {
           opacity: 1;
         }
 
-        .badge-toggle.loading {
-          pointer-events: none;
+        .badge-toggle:disabled {
+          cursor: default;
         }
 
         .badge-toggle ha-circular-progress {
           --md-circular-progress-size: 14px;
-        }
-
-        mwc-list-item {
-          --mdc-list-item-meta-size: auto;
-          overflow: visible;
-        }
-
-        .mdc-deprecated-list-item__meta {
-          margin-right: 4px;
         }
       `, mediaItemTitleStyle];
 	}
@@ -10915,20 +12961,35 @@ __decorate$1([n$5({ attribute: false })], MediaRow.prototype, "store", void 0);
 __decorate$1([n$5({ attribute: false })], MediaRow.prototype, "item", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "selected", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "playing", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "played", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "searchHighlight", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showCheckbox", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "checked", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showQueueButton", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "queueButtonDisabled", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "twoLine", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showItemControls", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showDragHandle", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "reserveDragHandleSpace", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "canPlayNext", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "canDelete", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "canMoveUp", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "canMoveDown", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "controlsDisabled", void 0);
+__decorate$1([n$5({ attribute: false })], MediaRow.prototype, "dropPosition", void 0);
+__decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "dragging", void 0);
+__decorate$1([n$5({ attribute: false })], MediaRow.prototype, "dragOffsetY", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showFavoriteBadge", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "showLibraryBadge", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "isFavorite", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "favoriteLoading", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "isInLibrary", void 0);
 __decorate$1([n$5({ type: Boolean })], MediaRow.prototype, "libraryLoading", void 0);
+__decorate$1([n$5({ attribute: false })], MediaRow.prototype, "providerLabel", void 0);
+__decorate$1([n$5({ attribute: false })], MediaRow.prototype, "subtitle", void 0);
 customElements.define("sonos-media-row", MediaRow);
-//#endregion
-//#region src/sections/queue/queue-list.ts
+// src/sections/queue/queue-list.ts
+var _QueueList;
 var QueueList = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -10937,67 +12998,396 @@ var QueueList = class extends i$5 {
 		this.selectedIndex = -1;
 		this.searchHighlightIndex = -1;
 		this.selectMode = false;
+		this.operationRunning = false;
+		this.suppressScrollToSelected = false;
 		this.showQueueButton = false;
 		this.displayItems = [];
 		this.shownIndices = [];
 		this.selectedIndices = /* @__PURE__ */ new Set();
-	}
-	scrollToItem(index) {
-		this.shadowRoot?.querySelectorAll("sonos-media-row")?.[index]?.scrollIntoView({
-			behavior: "smooth",
-			block: "center"
-		});
-	}
-	render() {
-		return x`
-      <div class="list ${this.searchExpanded ? "search-active" : ""}">
-        <div class="loading" ?hidden=${!this.loading}><ha-spinner></ha-spinner></div>
-        <mwc-list multi ?hidden=${this.loading}>
-          ${this.displayItems.map((item, index) => {
+		this.draggedIndex = null;
+		this.dropIndex = null;
+		this.dropPosition = null;
+		this.pointerDragging = false;
+		this.pointerStartY = 0;
+		this.pointerOffsetY = 0;
+		this.dragStartScrollTop = 0;
+		this.suppressNextClick = false;
+		this.activePointerId = null;
+		this.pendingFocusIndex = null;
+		this.autoScrollRaf = 0;
+		this.autoScrollSpeed = 0;
+		this.autoScrollClientY = null;
+		this.hasScrolledToSelected = false;
+		this.lastVirtualized = null;
+		this.pendingScrollFrame = 0;
+		this.pendingScrollToHighlight = false;
+		this.renderQueueItem = (item, index) => {
+			const queueConfig = this.store?.config?.queue ?? {};
+			const showItemControls = queueConfig.showItemControls ?? true;
+			const twoLineItems = queueConfig.twoLineItems ?? true;
+			const showDeleteButton = queueConfig.showDeleteButton ?? true;
+			const lastShownIndex = this.shownIndices.length > 0 ? Math.max(...this.shownIndices) : this.displayItems.length - 1;
 			const realIndex = this.shownIndices.length > 0 ? this.shownIndices[index] : index;
 			const isSelected = this.selectedIndex >= 0 && realIndex === this.selectedIndex;
 			const isPlaying = isSelected && this.store.activePlayer.isPlaying();
 			const isSearchHighlight = this.searchHighlightIndex === realIndex;
 			const isChecked = this.selectedIndices.has(realIndex);
 			const queueButtonDisabled = isSelected || this.selectedIndex >= 0 && realIndex === this.selectedIndex + 1;
-			return x`
-              <sonos-media-row
-                @click=${() => this.dispatchAction({
-				type: "item-click",
-				payload: { displayIndex: index }
-			})}
-                .item=${item}
-                .selected=${isSelected}
-                .playing=${isPlaying}
-                .searchHighlight=${isSearchHighlight}
-                .showCheckbox=${this.selectMode}
-                .showQueueButton=${this.showQueueButton}
-                .queueButtonDisabled=${queueButtonDisabled}
-                .checked=${isChecked}
-                @checkbox-change=${(e) => this.dispatchAction({
+			const afterCurrent = realIndex > this.selectedIndex;
+			return b`
+      <sonos-media-row
+        data-real-index=${realIndex}
+        @click=${() => this.onRowClick(index)}
+        .item=${item}
+        .selected=${isSelected}
+        .playing=${isPlaying}
+        .played=${this.selectedIndex >= 0 && realIndex < this.selectedIndex}
+        .searchHighlight=${isSearchHighlight}
+        .showCheckbox=${this.selectMode}
+        .showQueueButton=${this.showQueueButton}
+        .queueButtonDisabled=${queueButtonDisabled}
+        .checked=${isChecked}
+        .twoLine=${twoLineItems}
+        .showItemControls=${showItemControls && !this.selectMode && !isSelected}
+        .showDragHandle=${showItemControls && !this.selectMode && this.selectedIndex >= 0 && afterCurrent}
+        .reserveDragHandleSpace=${showItemControls && !this.selectMode && this.selectedIndex >= 0 && !afterCurrent}
+        .canPlayNext=${showItemControls && !this.selectMode && !isSelected}
+        .canDelete=${showDeleteButton && afterCurrent}
+        .canMoveUp=${showItemControls && !this.selectMode && this.selectedIndex >= 0 && realIndex > this.selectedIndex + 1}
+        .canMoveDown=${showItemControls && !this.selectMode && this.selectedIndex >= 0 && afterCurrent && realIndex < lastShownIndex}
+        .controlsDisabled=${this.operationRunning}
+        .dropPosition=${this.dropIndex === realIndex ? this.dropPosition : null}
+        .dragging=${this.draggedIndex === realIndex}
+        .dragOffsetY=${this.pointerDragging && this.draggedIndex === realIndex ? this.pointerOffsetY : null}
+        @pointer-drag-start=${(e) => this.onPointerDragStart(realIndex, e)}
+        @checkbox-change=${(e) => this.dispatchAction({
 				type: "checkbox-change",
 				payload: {
 					realIndex,
 					checked: e.detail.checked
 				}
 			})}
-                @queue-item=${() => this.dispatchAction({
+        @queue-item=${() => this.dispatchAction({
 				type: "queue-item",
 				payload: { realIndex }
 			})}
-                .store=${this.store}
-              ></sonos-media-row>
-            `;
-		})}
-        </mwc-list>
+        @move-up=${() => this.onKeyboardMove(realIndex, -1)}
+        @move-down=${() => this.onKeyboardMove(realIndex, 1)}
+        @delete-item=${() => this.dispatchAction({
+				type: "delete-item",
+				payload: { realIndex }
+			})}
+        .store=${this.store}
+      ></sonos-media-row>
+    `;
+		};
+		this.onDragKeyDown = (e) => {
+			if (e.key !== "Escape" || !this.pointerDragging) return;
+			window.removeEventListener("keydown", this.onDragKeyDown);
+			this.pointerDragging = false;
+			this.pointerOffsetY = 0;
+			this.activePointerId = null;
+			this.clearDragState();
+			this.suppressNextClick = true;
+			setTimeout(() => {
+				this.suppressNextClick = false;
+			}, 300);
+		};
+	}
+	get virtualized() {
+		return this.displayItems.length > 100;
+	}
+	virtualizerElement() {
+		return this.shadowRoot?.querySelector("sonos-lit-virtualizer") ?? null;
+	}
+	displayIndexFor(realIndex, shownIndices = this.shownIndices) {
+		return shownIndices.length > 0 ? shownIndices.indexOf(realIndex) : realIndex;
+	}
+	scrollToItem(index, block = "start") {
+		const virtualizer = this.virtualizerElement();
+		if (virtualizer) {
+			const realIndex = this.shownIndices.length > 0 ? this.shownIndices[index] : index;
+			const row = this.shadowRoot?.querySelector(`sonos-media-row[data-real-index="${realIndex}"]`);
+			if (row) {
+				scrollContainerToChild(virtualizer, row, block);
+				return true;
+			}
+			const proxy = virtualizer.element(index);
+			proxy?.scrollIntoView({
+				behavior: "smooth",
+				block
+			});
+			return proxy !== void 0;
+		}
+		const container = this.shadowRoot?.querySelector(".list");
+		const row = this.shadowRoot?.querySelectorAll("sonos-media-row")?.[index];
+		if (!container || !row) return false;
+		scrollContainerToChild(container, row, block);
+		return true;
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		window.removeEventListener("keydown", this.onDragKeyDown);
+		this.pointerDragging = false;
+		this.pointerOffsetY = 0;
+		this.activePointerId = null;
+		this.pendingFocusIndex = null;
+		if (this.pendingScrollFrame !== 0) {
+			cancelAnimationFrame(this.pendingScrollFrame);
+			this.pendingScrollFrame = 0;
+		}
+		this.suppressNextClick = false;
+		this.clearDragState();
+	}
+	render() {
+		return b`
+      <div
+        class="list ${this.searchExpanded ? "search-active" : ""} ${this.virtualized ? "virtualized" : ""}"
+        @pointermove=${this.onPointerMove}
+        @pointerup=${this.onPointerUp}
+        @pointercancel=${this.onPointerCancel}
+      >
+        <div class="loading" ?hidden=${!this.loading}><ha-spinner></ha-spinner></div>
+        ${this.virtualized ? b`<sonos-lit-virtualizer
+                scroller
+                ?hidden=${this.loading}
+                .items=${this.displayItems}
+                .renderItem=${(item, index) => this.renderQueueItem(item, index)}
+              ></sonos-lit-virtualizer>` : b`<ha-list-base ?hidden=${this.loading}> ${this.displayItems.map((item, index) => this.renderQueueItem(item, index))} </ha-list-base>`}
       </div>
     `;
+	}
+	onRowClick(displayIndex) {
+		if (this.suppressNextClick) {
+			this.suppressNextClick = false;
+			return;
+		}
+		if (this.operationRunning) return;
+		this.dispatchAction({
+			type: "item-click",
+			payload: { displayIndex }
+		});
+	}
+	onPointerDragStart(realIndex, e) {
+		if (this.selectMode || this.operationRunning) return;
+		this.pointerDragging = true;
+		this.activePointerId = e.detail.pointerId;
+		this.draggedIndex = realIndex;
+		this.pointerStartY = e.detail.clientY;
+		this.pointerOffsetY = 0;
+		this.dragStartScrollTop = this.listElement()?.scrollTop ?? 0;
+		this.dropIndex = null;
+		this.dropPosition = null;
+		window.addEventListener("keydown", this.onDragKeyDown);
+	}
+	onPointerMove(e) {
+		if (!this.pointerDragging || this.draggedIndex === null || e.pointerId !== this.activePointerId) return;
+		this.pointerOffsetY = this.dragOffsetForY(e.clientY);
+		this.updateDropTarget(e.clientY);
+		this.updateAutoScroll(e.clientY);
+	}
+	dragOffsetForY(clientY) {
+		const scrollTop = this.listElement()?.scrollTop ?? 0;
+		return clientY - this.pointerStartY + (scrollTop - this.dragStartScrollTop);
+	}
+	updateDropTarget(clientY) {
+		const target = this.dropTargetFromY(clientY);
+		if (target) {
+			this.dropIndex = target.index;
+			this.dropPosition = target.position;
+		}
+	}
+	listElement() {
+		return this.virtualizerElement() ?? this.shadowRoot?.querySelector(".list") ?? null;
+	}
+	updateAutoScroll(clientY) {
+		const list = this.listElement();
+		if (!list) return;
+		this.autoScrollClientY = clientY;
+		const rect = list.getBoundingClientRect();
+		const zone = 70;
+		let speed = 0;
+		if (clientY < rect.top + zone) speed = -(8 * (1 - Math.max(0, clientY - rect.top) / zone) + 2);
+		else if (clientY > rect.bottom - zone) speed = 8 * (1 - Math.max(0, rect.bottom - clientY) / zone) + 2;
+		this.autoScrollSpeed = speed;
+		if (speed !== 0 && this.autoScrollRaf === 0) this.autoScrollRaf = requestAnimationFrame(() => this.autoScrollTick());
+		else if (speed === 0) this.stopAutoScroll();
+	}
+	autoScrollTick() {
+		const list = this.listElement();
+		if (!list || this.draggedIndex === null || this.autoScrollSpeed === 0) {
+			this.stopAutoScroll();
+			return;
+		}
+		list.scrollTop += this.autoScrollSpeed;
+		if (this.autoScrollClientY !== null) {
+			if (this.pointerDragging) this.pointerOffsetY = this.dragOffsetForY(this.autoScrollClientY);
+			this.updateDropTarget(this.autoScrollClientY);
+		}
+		this.autoScrollRaf = requestAnimationFrame(() => this.autoScrollTick());
+	}
+	stopAutoScroll() {
+		if (this.autoScrollRaf !== 0) {
+			cancelAnimationFrame(this.autoScrollRaf);
+			this.autoScrollRaf = 0;
+		}
+		this.autoScrollSpeed = 0;
+		this.autoScrollClientY = null;
+	}
+	dropTargetFromY(clientY) {
+		const rows = [...this.shadowRoot?.querySelectorAll("sonos-media-row") ?? []];
+		let lastRealIndex = null;
+		for (let i = 0; i < rows.length; i++) {
+			const realIndex = Number(rows[i].getAttribute("data-real-index") ?? i);
+			if (realIndex === this.draggedIndex) continue;
+			const rect = rows[i].getBoundingClientRect();
+			if (clientY < rect.top) return {
+				index: realIndex,
+				position: "before"
+			};
+			if (clientY <= rect.bottom) return {
+				index: realIndex,
+				position: clientY < rect.top + rect.height / 2 ? "before" : "after"
+			};
+			lastRealIndex = realIndex;
+		}
+		return lastRealIndex !== null ? {
+			index: lastRealIndex,
+			position: "after"
+		} : null;
+	}
+	onPointerUp(e) {
+		if (!this.pointerDragging || e.pointerId !== this.activePointerId) return;
+		this.activePointerId = null;
+		window.removeEventListener("keydown", this.onDragKeyDown);
+		const moved = Math.abs(this.pointerOffsetY) > 8;
+		if (moved && this.dropIndex !== null && this.dropPosition) this.onDrop(this.dropIndex, this.dropPosition);
+		else this.clearDragState();
+		this.pointerDragging = false;
+		this.pointerOffsetY = 0;
+		if (moved) {
+			this.suppressNextClick = true;
+			setTimeout(() => {
+				this.suppressNextClick = false;
+			}, 300);
+		}
+	}
+	onPointerCancel(e) {
+		if (e.pointerId !== this.activePointerId) return;
+		window.removeEventListener("keydown", this.onDragKeyDown);
+		this.pointerDragging = false;
+		this.pointerOffsetY = 0;
+		this.activePointerId = null;
+		this.clearDragState();
+	}
+	onKeyboardMove(realIndex, direction) {
+		if (this.operationRunning || this.selectMode || this.selectedIndex < 0) return;
+		const toIndex = realIndex + direction;
+		const lastShownIndex = this.shownIndices.length > 0 ? Math.max(...this.shownIndices) : this.displayItems.length - 1;
+		if (toIndex <= this.selectedIndex || toIndex > lastShownIndex) return;
+		this.pendingFocusIndex = toIndex;
+		this.dispatchAction({
+			type: "move-to-position",
+			payload: {
+				fromIndex: realIndex,
+				toIndex
+			}
+		});
+	}
+	updated(changed) {
+		this.scrollToSelectedOrHighlight(changed);
+		if (this.pendingFocusIndex === null || this.operationRunning) return;
+		if (!changed.has("operationRunning") && !changed.has("displayItems")) return;
+		const realIndex = this.pendingFocusIndex;
+		this.pendingFocusIndex = null;
+		if (!(this.shadowRoot?.activeElement instanceof HTMLElement) || this.shadowRoot.activeElement.tagName !== "SONOS-MEDIA-ROW") return;
+		this.focusRowHandle(realIndex);
+	}
+	scrollToSelectedOrHighlight(changed) {
+		const scrollerReplaced = this.lastVirtualized !== null && this.lastVirtualized !== this.virtualized;
+		if (scrollerReplaced) this.hasScrolledToSelected = false;
+		this.lastVirtualized = this.virtualized;
+		const scrollSuppressed = this.suppressScrollToSelected || this.draggedIndex !== null;
+		if (changed.has("selectedIndex")) this.hasScrolledToSelected = scrollSuppressed;
+		const scrollTargetIndex = this.searchHighlightIndex >= 0 ? this.searchHighlightIndex : this.selectedIndex;
+		const previousShownIndices = changed.get("shownIndices");
+		const filteringMovedTarget = scrollTargetIndex >= 0 && Array.isArray(previousShownIndices) && this.displayIndexFor(scrollTargetIndex) >= 0 && this.displayIndexFor(scrollTargetIndex, previousShownIndices) !== this.displayIndexFor(scrollTargetIndex);
+		if (!scrollSuppressed && this.searchHighlightIndex >= 0 && (changed.has("searchHighlightIndex") || filteringMovedTarget || scrollerReplaced)) this.pendingScrollToHighlight = true;
+		if (!scrollSuppressed && this.searchHighlightIndex < 0 && filteringMovedTarget) this.hasScrolledToSelected = false;
+		if (this.loading || scrollSuppressed) return;
+		const relevantChange = changed.has("selectedIndex") || changed.has("displayItems") || changed.has("loading");
+		const selectedScroll = this.selectedIndex >= 0 && relevantChange && (changed.has("selectedIndex") || !this.hasScrolledToSelected);
+		if (!this.pendingScrollToHighlight && !selectedScroll) return;
+		if (this.pendingScrollFrame !== 0) return;
+		this.pendingScrollFrame = requestAnimationFrame(() => {
+			this.pendingScrollFrame = 0;
+			if (this.suppressScrollToSelected || this.draggedIndex !== null) {
+				this.pendingScrollToHighlight = false;
+				this.hasScrolledToSelected = true;
+				return;
+			}
+			if (this.loading) return;
+			const toHighlight = this.pendingScrollToHighlight;
+			this.pendingScrollToHighlight = false;
+			if (toHighlight && this.searchHighlightIndex >= 0) {
+				const displayIndex = this.displayIndexFor(this.searchHighlightIndex);
+				if (displayIndex >= 0 && this.scrollToItem(displayIndex)) this.hasScrolledToSelected = true;
+				return;
+			}
+			if (this.selectedIndex < 0) return;
+			const displayIndex = this.displayIndexFor(this.selectedIndex);
+			this.hasScrolledToSelected = displayIndex >= 0 && this.scrollToItem(displayIndex);
+		});
+	}
+	async focusRowHandle(realIndex) {
+		const findRow = () => this.shadowRoot?.querySelector(`sonos-media-row[data-real-index="${realIndex}"]`);
+		let row = findRow();
+		if (!row) {
+			const displayIndex = this.displayIndexFor(realIndex);
+			const virtualizer = this.virtualizerElement();
+			if (displayIndex < 0 || !virtualizer) return;
+			virtualizer.element(displayIndex)?.scrollIntoView({ block: "nearest" });
+			await virtualizer.layoutComplete;
+			await new Promise((resolve) => requestAnimationFrame(resolve));
+			row = findRow();
+		} else {
+			const displayIndex = this.displayIndexFor(realIndex);
+			if (displayIndex >= 0) this.scrollToItem(displayIndex, "nearest");
+		}
+		row?.shadowRoot?.querySelector(".drag-handle")?.focus({ preventScroll: true });
+	}
+	onDrop(targetIndex, position) {
+		if (this.operationRunning || this.draggedIndex === null) return;
+		const fromIndex = this.draggedIndex;
+		let toIndex;
+		if (targetIndex <= this.selectedIndex) toIndex = fromIndex < this.selectedIndex ? this.selectedIndex : this.selectedIndex + 1;
+		else {
+			toIndex = position === "before" ? targetIndex : targetIndex + 1;
+			if (fromIndex > this.selectedIndex && fromIndex < toIndex) toIndex -= 1;
+			const lastShown = this.shownIndices.length > 0 ? Math.max(...this.shownIndices) : this.displayItems.length - 1;
+			toIndex = Math.min(toIndex, lastShown);
+		}
+		if (fromIndex !== toIndex) this.dispatchAction({
+			type: "move-to-position",
+			payload: {
+				fromIndex,
+				toIndex
+			}
+		});
+		this.clearDragState();
+	}
+	clearDragState() {
+		this.draggedIndex = null;
+		this.dropIndex = null;
+		this.dropPosition = null;
+		this.stopAutoScroll();
 	}
 	dispatchAction(action) {
 		this.dispatchEvent(customEvent("queue-list-action", action));
 	}
-	static {
-		this.styles = i$8`
+};
+_QueueList = QueueList;
+_QueueList.styles = i$8`
     :host {
       display: flex;
       flex-direction: column;
@@ -11013,11 +13403,60 @@ var QueueList = class extends i$5 {
       overflow-x: hidden;
       position: relative;
       flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
       --mdc-icon-button-size: 1.5em;
       --mdc-icon-size: 1em;
     }
     .list.search-active {
       padding-top: 3rem;
+    }
+    /* Large queues: the virtualizer is the scroller and only renders
+       the rows near the viewport. The outer list must not scroll as
+       well, or the virtualizer's own scrollbar never shows. */
+    .list.virtualized {
+      overflow: hidden;
+    }
+    sonos-lit-virtualizer {
+      display: block;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    /* Neither scroller inherits HA's scrollbar styling (it does not
+       cross into this shadow root), so on macOS both fall back to
+       overlay scrollbars that stay invisible even while scrolling.
+       Style them the way HA styles its own scrollers: defining the
+       webkit scrollbar forces a classic, always-visible bar. */
+    .list,
+    sonos-lit-virtualizer {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb-color, rgba(127, 127, 127, 0.5)) transparent;
+    }
+    .list::-webkit-scrollbar,
+    sonos-lit-virtualizer::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .list::-webkit-scrollbar-track,
+    sonos-lit-virtualizer::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .list::-webkit-scrollbar-thumb,
+    sonos-lit-virtualizer::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb-color, rgba(127, 127, 127, 0.5));
+      border-radius: 4px;
+    }
+    /* The virtualizer positions rows absolutely without a width, so
+       without this they shrink to their content: the controls sit
+       right after the title instead of at the right edge, and long
+       titles push them out of the card instead of truncating. */
+    sonos-media-row {
+      width: 100%;
+      box-sizing: border-box;
     }
     .loading {
       display: flex;
@@ -11025,21 +13464,27 @@ var QueueList = class extends i$5 {
       padding: 2rem;
     }
   `;
-	}
-};
 __decorate$1([n$5({ type: Boolean })], QueueList.prototype, "loading", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueList.prototype, "searchExpanded", void 0);
 __decorate$1([n$5({ type: Number })], QueueList.prototype, "selectedIndex", void 0);
 __decorate$1([n$5({ type: Number })], QueueList.prototype, "searchHighlightIndex", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueList.prototype, "selectMode", void 0);
+__decorate$1([n$5({ type: Boolean })], QueueList.prototype, "operationRunning", void 0);
+__decorate$1([n$5({ type: Boolean })], QueueList.prototype, "suppressScrollToSelected", void 0);
 __decorate$1([n$5({ type: Boolean })], QueueList.prototype, "showQueueButton", void 0);
 __decorate$1([n$5({ attribute: false })], QueueList.prototype, "store", void 0);
 __decorate$1([n$5({ attribute: false })], QueueList.prototype, "displayItems", void 0);
 __decorate$1([n$5({ attribute: false })], QueueList.prototype, "shownIndices", void 0);
 __decorate$1([n$5({ attribute: false })], QueueList.prototype, "selectedIndices", void 0);
+__decorate$1([r$3()], QueueList.prototype, "draggedIndex", void 0);
+__decorate$1([r$3()], QueueList.prototype, "dropIndex", void 0);
+__decorate$1([r$3()], QueueList.prototype, "dropPosition", void 0);
+__decorate$1([r$3()], QueueList.prototype, "pointerDragging", void 0);
+__decorate$1([r$3()], QueueList.prototype, "pointerStartY", void 0);
+__decorate$1([r$3()], QueueList.prototype, "pointerOffsetY", void 0);
+__decorate$1([r$3()], QueueList.prototype, "dragStartScrollTop", void 0);
 customElements.define("sonos-queue-list", QueueList);
-//#endregion
-//#region src/sections/section-common.styles.ts
+// src/sections/section-common.styles.ts
 /**
 * Common styles shared between Queue and Search sections
 */
@@ -11102,7 +13547,7 @@ var sectionCommonStyles = i$8`
     --icon-size: 1em;
   }
   sonos-icon-button[selected] {
-    color: var(--accent-color);
+    color: var(--primary-color);
   }
   .loading {
     display: flex;
@@ -11132,8 +13577,7 @@ var sectionCommonStyles = i$8`
     background: rgba(0, 0, 0, 0.3);
   }
 `;
-//#endregion
-//#region src/sections/queue/styles.ts
+// src/sections/queue/styles.ts
 var queueStyles = [sectionCommonStyles, i$8`
     /* Queue uses section-container class name */
     .queue-container {
@@ -11185,8 +13629,7 @@ var queueStyles = [sectionCommonStyles, i$8`
       line-height: 1.5;
     }
   `];
-//#endregion
-//#region src/sections/queue/queue-section-utils.ts
+// src/sections/queue/queue-section-utils.ts
 var MASS_CONFIG_MESSAGE = "To see the Music Assistant queue, enable useMusicAssistant (or set entityPlatform: music_assistant) in the card configuration.";
 var MASS_QUEUE_MESSAGE = "The current queue is not managed by Music Assistant.";
 var MASS_QUEUE_INSTALL_MESSAGE = "To show the queue for Music Assistant, install the mass_queue integration from HACS: github.com/droans/mass_queue";
@@ -11204,10 +13647,10 @@ function getDisplayItems(showOnlyMatches, shownIndices, queueItems) {
 	return showOnlyMatches ? shownIndices.map((index) => queueItems[index]) : queueItems;
 }
 function shouldShowConfigMessage(store, activePlayer) {
-	return store.config.entityPlatform !== "music_assistant" && activePlayer.attributes.media_playlist === "Music Assistant";
+	return !(store.config.entityPlatform === "music_assistant" || activePlayer.attributes.platform === "music_assistant") && activePlayer.attributes.media_playlist === "Music Assistant";
 }
 function queueNotManagedByMusicAssistant(store, activePlayer) {
-	return store.config.entityPlatform === "music_assistant" && activePlayer.attributes.active_queue == null;
+	return (store.config.entityPlatform === "music_assistant" || activePlayer.attributes.platform === "music_assistant") && activePlayer.attributes.active_queue == null;
 }
 function resolveQueueItemIndex(displayIndex, showOnlyMatches, shownIndices) {
 	if (!showOnlyMatches || shownIndices.length === 0) return displayIndex;
@@ -11236,11 +13679,10 @@ function applyQueueSearchAction(action, searchMatchIndices, selectedIndices) {
 		shownIndices: action.payload.shownIndices
 	};
 	if (action.type === "expanded") return { searchExpanded: action.payload.expanded };
-	if (action.type === "select-all") return { selectedIndices: new Set([...selectedIndices, ...searchMatchIndices]) };
+	if (action.type === "select-all") return { selectedIndices: /* @__PURE__ */ new Set([...selectedIndices, ...searchMatchIndices]) };
 	return {};
 }
-//#endregion
-//#region src/utils/selection-utils.ts
+// src/utils/selection-utils.ts
 /**
 * Utility functions for managing selection state in lists
 */
@@ -11266,8 +13708,7 @@ function invertSelection(selectedIndices, totalItems) {
 function clearSelection() {
 	return /* @__PURE__ */ new Set();
 }
-//#endregion
-//#region src/sections/queue/queue-controller.ts
+// src/sections/queue/queue-controller.ts
 var QueueController = class {
 	constructor(host, getStore) {
 		this.host = host;
@@ -11288,8 +13729,15 @@ var QueueController = class {
 		this.playMenuItemIndex = null;
 		this.lastQueueHash = "";
 		this.fetchDebounceTimer = null;
+		this.fetchGeneration = 0;
+		this.fetchInFlight = null;
+		this.fetchPendingForce = null;
 		this.lastActivePlayerId = null;
 		this.lastStoreRef = null;
+		this.queueUpdatesPaused = false;
+		this.suppressRowScroll = false;
+		this.suppressScrollTimer = null;
+		this.optimisticSelectedIndex = null;
 		host.addController(this);
 	}
 	get store() {
@@ -11304,19 +13752,48 @@ var QueueController = class {
 	async scrollToCurrentlyPlaying() {
 		await this.host.updateComplete;
 		await new Promise((resolve) => requestAnimationFrame(resolve));
-		(this.host.shadowRoot?.querySelectorAll("sonos-media-row")[this.selectedQueueIndex])?.scrollIntoView({
-			behavior: "smooth",
-			block: "center"
-		});
+		const displayIndex = this.showOnlyMatches ? this.shownIndices.indexOf(this.selectedQueueIndex) : this.selectedQueueIndex;
+		const list = this.host.shadowRoot?.querySelector("sonos-queue-list");
+		if (displayIndex >= 0) list?.scrollToItem(displayIndex);
 	}
 	async fetchQueue(forceRefresh = false) {
+		if (this.queueUpdatesPaused && !forceRefresh) return true;
+		if (this.fetchInFlight) {
+			this.fetchPendingForce = (this.fetchPendingForce ?? false) || forceRefresh;
+			return this.fetchInFlight;
+		}
+		const run = (async () => {
+			let result = await this.fetchQueueOnce(forceRefresh);
+			while (this.fetchPendingForce !== null) {
+				const pendingForce = this.fetchPendingForce;
+				this.fetchPendingForce = null;
+				result = await this.fetchQueueOnce(pendingForce);
+			}
+			return result;
+		})();
+		this.fetchInFlight = run;
 		try {
-			this.applyFetchResult(await fetchQueueData(this.store, this.store.activePlayer, forceRefresh, this.lastQueueHash));
+			return await run;
+		} finally {
+			if (this.fetchInFlight === run) this.fetchInFlight = null;
+		}
+	}
+	async fetchQueueOnce(forceRefresh) {
+		const generation = ++this.fetchGeneration;
+		let success = true;
+		try {
+			const result = await fetchQueueData(this.store, this.store.activePlayer, forceRefresh, this.lastQueueHash);
+			if (generation !== this.fetchGeneration || this.queueUpdatesPaused && !forceRefresh) return true;
+			this.applyFetchResult(result);
 		} catch (error) {
+			if (generation !== this.fetchGeneration) return true;
+			success = false;
 			this.handleFetchError(error);
 		}
+		if (generation !== this.fetchGeneration) return true;
 		if (this.loading) this.loading = false;
 		this.host.requestUpdate();
+		return success;
 	}
 	exitSelectMode() {
 		this.selectMode = false;
@@ -11328,7 +13805,28 @@ var QueueController = class {
 		return getQueueTitle(this.store, this.activePlayer);
 	}
 	get selectedQueueIndex() {
+		if (this.optimisticSelectedIndex !== null) return this.optimisticSelectedIndex;
 		return getSelectedQueueIndex(this.activePlayer, this.currentQueueItemId, this.queueItems);
+	}
+	beginScrollSuppression() {
+		if (this.suppressScrollTimer !== null) {
+			clearTimeout(this.suppressScrollTimer);
+			this.suppressScrollTimer = null;
+		}
+		this.suppressRowScroll = true;
+	}
+	async settleOptimisticMove() {
+		await this.host.updateComplete;
+		await new Promise((resolve) => requestAnimationFrame(resolve));
+		this.optimisticSelectedIndex = null;
+		this.queueUpdatesPaused = false;
+		this.beginScrollSuppression();
+		this.suppressScrollTimer = setTimeout(() => {
+			this.suppressScrollTimer = null;
+			this.suppressRowScroll = false;
+			this.requestUpdate();
+		}, 2e3);
+		this.requestUpdate();
 	}
 	get displayItems() {
 		return getDisplayItems(this.showOnlyMatches, this.shownIndices, this.queueItems);
@@ -11358,7 +13856,11 @@ var QueueController = class {
 		this.fetchDebounceTimer = setTimeout(() => void this.fetchQueue(), 500);
 	}
 	hostDisconnected() {
-		if (this.fetchDebounceTimer) clearTimeout(this.fetchDebounceTimer);
+		this.fetchGeneration++;
+		if (this.fetchDebounceTimer) {
+			clearTimeout(this.fetchDebounceTimer);
+			this.fetchDebounceTimer = null;
+		}
 	}
 	applyFetchResult(result) {
 		if (result.queueHash !== void 0) this.lastQueueHash = result.queueHash;
@@ -11373,8 +13875,7 @@ var QueueController = class {
 		} else console.warn("Error getting queue", error);
 	}
 };
-//#endregion
-//#region src/utils/batch-operation-utils.ts
+// src/utils/batch-operation-utils.ts
 /**
 * Queue items after the currently playing track.
 * Items are added in reverse order so they appear in the correct sequence.
@@ -11410,8 +13911,7 @@ function recalculateIndicesAfterDeletion(remaining, deleted) {
 	const deleteCount = deleted.length;
 	return remaining.filter((i) => !deletedSet.has(i)).map((i) => i > maxDeleted ? i - deleteCount : i);
 }
-//#endregion
-//#region src/sections/queue/queue-operations-utils.ts
+// src/sections/queue/queue-operations-utils.ts
 var QUEUE_REFRESH_DELAY_MS = 500;
 function resetOperationState(ctrl) {
 	ctrl.operationProgress = null;
@@ -11421,7 +13921,10 @@ function resetOperationState(ctrl) {
 async function refreshAfterOperation(ctrl, scrollToPlaying = false) {
 	ctrl.exitSelectMode();
 	await delay(QUEUE_REFRESH_DELAY_MS);
-	await ctrl.fetchQueue(true);
+	for (let attempt = 0; attempt < 10; attempt++) {
+		if (await ctrl.fetchQueue(true)) break;
+		await delay(1e3);
+	}
 	if (scrollToPlaying) await ctrl.scrollToCurrentlyPlaying();
 }
 async function runBatchOperation(ctrl, operation, options = {}) {
@@ -11434,9 +13937,12 @@ async function runBatchOperation(ctrl, operation, options = {}) {
 			};
 			ctrl.requestUpdate();
 		}, () => ctrl.cancelOperation);
-		if (!ctrl.cancelOperation) await refreshAfterOperation(ctrl, options.scrollToPlaying);
 	} finally {
-		resetOperationState(ctrl);
+		try {
+			await refreshAfterOperation(ctrl, options.scrollToPlaying);
+		} finally {
+			resetOperationState(ctrl);
+		}
 	}
 }
 function getSelectedIndicesExcludingCurrent(ctrl) {
@@ -11444,6 +13950,7 @@ function getSelectedIndicesExcludingCurrent(ctrl) {
 	return Array.from(ctrl.selectedIndices).filter((index) => index !== currentIndex).sort((a, b) => a - b);
 }
 async function queueSelectedAfterCurrent$1(ctrl) {
+	if (ctrl.operationProgress !== null) return;
 	const selectedIndices = getSelectedIndicesExcludingCurrent(ctrl);
 	if (selectedIndices.length === 0) return;
 	ctrl.operationProgress = {
@@ -11455,6 +13962,7 @@ async function queueSelectedAfterCurrent$1(ctrl) {
 	await runBatchOperation(ctrl, (onProgress, shouldCancel) => ctrl.store.mediaControlService.moveQueueItemsAfterCurrent(ctrl.activePlayer, ctrl.queueItems, selectedIndices, ctrl.selectedQueueIndex, onProgress, shouldCancel), { scrollToPlaying: true });
 }
 async function queueSelectedAtEnd(ctrl) {
+	if (ctrl.operationProgress !== null) return;
 	const selectedIndices = getSelectedIndicesExcludingCurrent(ctrl);
 	if (selectedIndices.length === 0) return;
 	ctrl.operationProgress = {
@@ -11466,6 +13974,7 @@ async function queueSelectedAtEnd(ctrl) {
 	await runBatchOperation(ctrl, (onProgress, shouldCancel) => ctrl.store.mediaControlService.moveQueueItemsToEnd(ctrl.activePlayer, ctrl.queueItems, selectedIndices, onProgress, shouldCancel));
 }
 async function playSelected$1(ctrl) {
+	if (ctrl.operationProgress !== null) return;
 	const selectedIndices = Array.from(ctrl.selectedIndices).sort((a, b) => a - b);
 	if (selectedIndices.length === 0) return;
 	const items = selectedIndices.map((index) => ctrl.queueItems[index]).filter((item) => item?.media_content_id);
@@ -11479,6 +13988,7 @@ async function playSelected$1(ctrl) {
 	await runBatchOperation(ctrl, (onProgress, shouldCancel) => ctrl.store.mediaControlService.queueAndPlay(ctrl.activePlayer, items, "replace", onProgress, shouldCancel), { scrollToPlaying: true });
 }
 async function handleItemPlayAction(ctrl, itemIndex, action) {
+	if (ctrl.operationProgress !== null) return;
 	const item = ctrl.queueItems[itemIndex];
 	if (!item?.media_content_id) return;
 	if (action.enqueue === "replace_next" || action.radioMode) {
@@ -11489,15 +13999,120 @@ async function handleItemPlayAction(ctrl, itemIndex, action) {
 		await ctrl.store.mediaControlService.playQueue(ctrl.activePlayer, itemIndex, item.queueItemId);
 		return;
 	}
+	if (action.enqueue === "next") {
+		ctrl.cancelOperation = false;
+		ctrl.operationProgress = {
+			current: 0,
+			total: 1,
+			label: "Moving"
+		};
+		ctrl.requestUpdate();
+		try {
+			await ctrl.store.mediaControlService.moveQueueItemAfterCurrent(ctrl.activePlayer, item, itemIndex, ctrl.selectedQueueIndex);
+		} finally {
+			try {
+				await refreshAfterOperation(ctrl, true);
+			} finally {
+				resetOperationState(ctrl);
+			}
+		}
+		return;
+	}
 	await ctrl.store.mediaControlService.playMedia(ctrl.activePlayer, item, action.enqueue);
 }
+async function queueItemAfterCurrent(ctrl, index) {
+	if (ctrl.operationProgress !== null) return;
+	const item = ctrl.queueItems[index];
+	if (!item) return;
+	ctrl.cancelOperation = false;
+	ctrl.operationProgress = {
+		current: 0,
+		total: 1,
+		label: "Moving"
+	};
+	ctrl.requestUpdate();
+	try {
+		await ctrl.store.mediaControlService.moveQueueItemAfterCurrent(ctrl.activePlayer, item, index, ctrl.selectedQueueIndex);
+	} finally {
+		try {
+			await refreshAfterOperation(ctrl, true);
+		} finally {
+			resetOperationState(ctrl);
+		}
+	}
+}
+async function moveItemToPosition(ctrl, fromIndex, toIndex) {
+	if (ctrl.operationProgress !== null) return;
+	ctrl.cancelOperation = false;
+	const itemsBeforeMove = ctrl.queueItems;
+	const currentIndex = ctrl.selectedQueueIndex;
+	const currentItem = itemsBeforeMove[currentIndex];
+	ctrl.queueItems = applyMoveToPositionToModel(itemsBeforeMove, fromIndex, toIndex, currentIndex);
+	ctrl.lastQueueHash = ctrl.queueItems.map((item) => item.title).join("|");
+	ctrl.optimisticSelectedIndex = currentItem ? ctrl.queueItems.indexOf(currentItem) : null;
+	ctrl.queueUpdatesPaused = true;
+	ctrl.beginScrollSuppression();
+	ctrl.operationProgress = {
+		current: 0,
+		total: 1,
+		label: "Moving"
+	};
+	ctrl.requestUpdate();
+	try {
+		await ctrl.store.mediaControlService.moveQueueItemToPosition(ctrl.activePlayer, itemsBeforeMove, fromIndex, toIndex, currentIndex, () => ctrl.cancelOperation);
+	} catch (e) {
+		console.warn("Error moving queue item", e);
+	} finally {
+		try {
+			await refreshAfterOperation(ctrl, false);
+			await ctrl.settleOptimisticMove();
+		} finally {
+			resetOperationState(ctrl);
+		}
+	}
+}
+async function deleteItem(ctrl, index) {
+	if (ctrl.operationProgress !== null) return;
+	const item = ctrl.queueItems[index];
+	if (!item) return;
+	ctrl.cancelOperation = false;
+	ctrl.operationProgress = {
+		current: 0,
+		total: 1,
+		label: "Deleting"
+	};
+	ctrl.requestUpdate();
+	try {
+		await ctrl.store.mediaControlService.deleteQueueItem(ctrl.activePlayer, index, item.queueItemId);
+	} finally {
+		try {
+			await refreshAfterOperation(ctrl);
+		} finally {
+			resetOperationState(ctrl);
+		}
+	}
+}
 async function clearQueue(ctrl) {
-	await ctrl.store.hassService.clearQueue(ctrl.activePlayer);
-	ctrl.exitSelectMode();
-	await delay(QUEUE_REFRESH_DELAY_MS);
-	await ctrl.fetchQueue(true);
+	if (ctrl.operationProgress !== null) return;
+	ctrl.cancelOperation = false;
+	ctrl.operationProgress = {
+		current: 0,
+		total: 1,
+		label: "Deleting"
+	};
+	ctrl.requestUpdate();
+	try {
+		await ctrl.store.hassService.clearQueue(ctrl.activePlayer);
+	} finally {
+		try {
+			await refreshAfterOperation(ctrl);
+		} finally {
+			resetOperationState(ctrl);
+		}
+	}
 }
 async function deleteSelected$1(ctrl) {
+	if (ctrl.operationProgress !== null) return;
 	if (ctrl.selectedIndices.size === ctrl.queueItems.length) {
 		await clearQueue(ctrl);
 		return;
@@ -11513,8 +14128,11 @@ async function deleteSelected$1(ctrl) {
 	try {
 		await deleteBatch(ctrl, remaining);
 	} finally {
-		resetOperationState(ctrl);
-		await refreshAfterOperation(ctrl);
+		try {
+			await refreshAfterOperation(ctrl);
+		} finally {
+			resetOperationState(ctrl);
+		}
 	}
 }
 async function deleteBatch(ctrl, remaining) {
@@ -11539,9 +14157,9 @@ async function deleteBatch(ctrl, remaining) {
 		indices = recalculateIndicesAfterDeletion(indices, succeededIndices);
 	}
 }
-//#endregion
-//#region src/sections/queue/queue-controller-utils.ts
+// src/sections/queue/queue-controller-utils.ts
 function handleSearchAction(ctrl, action) {
+	if (ctrl.operationProgress !== null && action.type === "select-all") return;
 	Object.assign(ctrl, applyQueueSearchAction(action, ctrl.searchMatchIndices, ctrl.selectedIndices));
 	ctrl.requestUpdate();
 }
@@ -11558,15 +14176,28 @@ var headerActions = {
 	"clear-queue": (ctrl) => void clearQueue(ctrl)
 };
 function handleHeaderAction(ctrl, action) {
+	if (ctrl.operationProgress !== null) return;
 	headerActions[action.type](ctrl);
 }
 function handleListAction(ctrl, action) {
+	if (ctrl.operationProgress !== null) return;
 	if (action.type === "checkbox-change") {
 		ctrl.selectedIndices = updateSelection(ctrl.selectedIndices, action.payload.realIndex, action.payload.checked);
 		ctrl.requestUpdate();
 		return;
 	}
-	if (action.type === "queue-item") return;
+	if (action.type === "queue-item") {
+		queueItemAfterCurrent(ctrl, action.payload.realIndex);
+		return;
+	}
+	if (action.type === "move-to-position") {
+		moveItemToPosition(ctrl, action.payload.fromIndex, action.payload.toIndex);
+		return;
+	}
+	if (action.type === "delete-item") {
+		deleteItem(ctrl, action.payload.realIndex);
+		return;
+	}
 	const realIndex = resolveQueueItemIndex(action.payload.displayIndex, ctrl.showOnlyMatches, ctrl.shownIndices);
 	if (ctrl.selectMode) {
 		ctrl.selectedIndices = updateSelection(ctrl.selectedIndices, realIndex, !ctrl.selectedIndices.has(realIndex));
@@ -11577,7 +14208,7 @@ function handleListAction(ctrl, action) {
 	ctrl.requestUpdate();
 }
 async function handlePlayMenuAction(ctrl, action) {
-	if (ctrl.playMenuItemIndex === null) return;
+	if (ctrl.operationProgress !== null || ctrl.playMenuItemIndex === null) return;
 	const itemIndex = ctrl.playMenuItemIndex;
 	ctrl.playMenuItemIndex = null;
 	await handleItemPlayAction(ctrl, itemIndex, action);
@@ -11585,7 +14216,7 @@ async function handlePlayMenuAction(ctrl, action) {
 	ctrl.requestUpdate();
 }
 function handleKeyDown(ctrl, key) {
-	if (key !== "Escape") return;
+	if (ctrl.operationProgress !== null || key !== "Escape") return;
 	if (ctrl.playMenuItemIndex !== null) {
 		ctrl.playMenuItemIndex = null;
 		ctrl.requestUpdate();
@@ -11608,8 +14239,7 @@ function toggleSelectMode(ctrl) {
 		ctrl.requestUpdate();
 	}
 }
-//#endregion
-//#region src/sections/queue/queue-mass.ts
+// src/sections/queue/queue-mass.ts
 var QueueMass = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -11620,7 +14250,7 @@ var QueueMass = class extends i$5 {
 		const hasSelection = ctrl.selectedIndices.size > 0;
 		const operationRunning = ctrl.operationProgress !== null;
 		const shownIndices = ctrl.showOnlyMatches ? ctrl.shownIndices : [];
-		return x`
+		return b`
       <div class="queue-container" @keydown=${(e) => handleKeyDown(ctrl, e.key)} tabindex="-1">
         <sonos-operation-overlay
           .progress=${ctrl.operationProgress}
@@ -11630,24 +14260,28 @@ var QueueMass = class extends i$5 {
         <div class="error-message" ?hidden=${!ctrl.showConfigMessage}><p>${MASS_CONFIG_MESSAGE}</p></div>
         <div class="error-message" ?hidden=${!ctrl.showQueueMessage}><p>${MASS_QUEUE_MESSAGE}</p></div>
         <div class="error-message" ?hidden=${!ctrl.errorMessage}><p>${ctrl.errorMessage}</p></div>
+        <sonos-queue-header
+          ?hidden=${ctrl.showConfigMessage}
+          .queueTitle=${ctrl.queueTitle}
+          .itemCount=${ctrl.queueItems.length}
+          .items=${ctrl.queueItems}
+          .selectMode=${ctrl.selectMode}
+          .hasSelection=${hasSelection}
+          .operationRunning=${operationRunning}
+          .queueUnavailable=${ctrl.hasError}
+          .store=${this.store}
+          @queue-search-action=${(e) => handleSearchAction(ctrl, e.detail)}
+          @queue-header-action=${(e) => handleHeaderAction(ctrl, e.detail)}
+        ></sonos-queue-header>
         <div class="queue-content" ?hidden=${ctrl.hasError}>
-          <sonos-queue-header
-            .queueTitle=${ctrl.queueTitle}
-            .itemCount=${ctrl.queueItems.length}
-            .items=${ctrl.queueItems}
-            .selectMode=${ctrl.selectMode}
-            .hasSelection=${hasSelection}
-            .operationRunning=${operationRunning}
-            .store=${this.store}
-            @queue-search-action=${(e) => handleSearchAction(ctrl, e.detail)}
-            @queue-header-action=${(e) => handleHeaderAction(ctrl, e.detail)}
-          ></sonos-queue-header>
           <sonos-queue-list
             .loading=${ctrl.loading}
             .searchExpanded=${ctrl.searchExpanded}
             .selectedIndex=${ctrl.selectedQueueIndex}
             .searchHighlightIndex=${ctrl.searchHighlightIndex}
             .selectMode=${ctrl.selectMode}
+            .operationRunning=${operationRunning}
+            .suppressScrollToSelected=${ctrl.suppressRowScroll}
             .store=${this.store}
             .displayItems=${ctrl.displayItems}
             .shownIndices=${shownIndices}
@@ -11677,9 +14311,8 @@ var QueueMass = class extends i$5 {
 	}
 };
 __decorate$1([n$5()], QueueMass.prototype, "store", void 0);
-//#endregion
-//#region src/sections/queue/queue-sonos-utils.ts
-async function queueAfterCurrent(store, activePlayer, queueItems, index, setProgress, shouldCancel, onDone) {
+// src/sections/queue/queue-sonos-utils.ts
+async function queueAfterCurrent(store, activePlayer, queueItems, index, setProgress, _shouldCancel, onDone) {
 	const item = queueItems[index];
 	if (!item?.media_content_id) return;
 	const queuePosition = activePlayer.attributes.queue_position;
@@ -11691,7 +14324,7 @@ async function queueAfterCurrent(store, activePlayer, queueItems, index, setProg
 	});
 	try {
 		await store.mediaControlService.moveQueueItemAfterCurrent(activePlayer, item, index, currentIndex);
-		if (!shouldCancel()) await onDone();
+		await onDone();
 	} finally {
 		setProgress(null);
 	}
@@ -11713,9 +14346,12 @@ async function queueSelectedAfterCurrent(store, activePlayer, queueItems, select
 			total,
 			label: "Moving"
 		}), shouldCancel);
-		if (!shouldCancel()) await onDone();
 	} finally {
-		setProgress(null);
+		try {
+			await onDone();
+		} finally {
+			setProgress(null);
+		}
 	}
 }
 async function playSelected(store, activePlayer, queueItems, selectedIndices, setProgress, shouldCancel, onDone) {
@@ -11735,15 +14371,30 @@ async function playSelected(store, activePlayer, queueItems, selectedIndices, se
 			total,
 			label: "Loading"
 		}), shouldCancel);
-		if (!shouldCancel()) await onDone();
 	} finally {
-		setProgress(null);
+		try {
+			await onDone();
+		} finally {
+			setProgress(null);
+		}
 	}
 }
 async function deleteSelected(store, activePlayer, queueItems, selectedIndices, setProgress, shouldCancel, onDone) {
 	if (selectedIndices.size === queueItems.length) {
-		await store.hassService.clearQueue(activePlayer);
-		await onDone();
+		setProgress({
+			current: 0,
+			total: 1,
+			label: "Deleting"
+		});
+		try {
+			await store.hassService.clearQueue(activePlayer);
+		} finally {
+			try {
+				await onDone();
+			} finally {
+				setProgress(null);
+			}
+		}
 		return;
 	}
 	const indices = [...selectedIndices].sort((a, b) => a - b);
@@ -11773,8 +14424,11 @@ async function deleteSelected(store, activePlayer, queueItems, selectedIndices, 
 			remaining = recalculateIndices(remaining, succeededIndices);
 		}
 	} finally {
-		setProgress(null);
-		await onDone();
+		try {
+			await onDone();
+		} finally {
+			setProgress(null);
+		}
 	}
 }
 function getParallelBatch(sortedIndices) {
@@ -11791,8 +14445,7 @@ function recalculateIndices(remaining, deleted) {
 	const deleteCount = deleted.length;
 	return remaining.filter((i) => !deletedSet.has(i)).map((i) => i > maxDeleted ? i - deleteCount : i);
 }
-//#endregion
-//#region src/sections/queue/queue-sonos.ts
+// src/sections/queue/queue-sonos.ts
 var QueueSonos = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -11807,17 +14460,25 @@ var QueueSonos = class extends i$5 {
 		this.operationProgress = null;
 		this.cancelOperation = false;
 		this.lastQueueHash = "";
+		this.fetchGeneration = 0;
+		this.queueUpdatesPaused = false;
+		this.suppressRowScroll = false;
+		this.suppressScrollTimer = null;
+		this.optimisticSelectedIndex = null;
 		this.onSearchAction = (e) => {
 			const a = e.detail;
 			if (a.type === "match") this.searchHighlightIndex = a.payload.index;
-			else if (a.type === "select-all") this.selectedIndices = new Set([...this.selectedIndices, ...a.payload.indices]);
-			else if (a.type === "expanded") this.searchExpanded = a.payload.expanded;
+			else if (a.type === "select-all") {
+				if (this.operationProgress !== null) return;
+				this.selectedIndices = /* @__PURE__ */ new Set([...this.selectedIndices, ...a.payload.indices]);
+			} else if (a.type === "expanded") this.searchExpanded = a.payload.expanded;
 			else if (a.type === "show-only") {
 				this.showOnlyMatches = a.payload.showOnlyMatches;
 				this.shownIndices = a.payload.shownIndices;
 			}
 		};
 		this.onHeaderAction = (e) => {
+			if (this.operationProgress !== null) return;
 			({
 				"toggle-select-mode": this.toggleSelectMode,
 				"invert-selection": this.invertSelection,
@@ -11828,10 +14489,13 @@ var QueueSonos = class extends i$5 {
 			})[e.detail.type]?.();
 		};
 		this.onListAction = (e) => {
+			if (this.operationProgress !== null) return;
 			const a = e.detail;
 			if (a.type === "item-click") this.onItemClick(a.payload.displayIndex);
 			else if (a.type === "checkbox-change") this.selectedIndices = updateSelection(this.selectedIndices, a.payload.realIndex, a.payload.checked);
 			else if (a.type === "queue-item") this.handleQueueItem(a.payload.realIndex);
+			else if (a.type === "move-to-position") this.handleMoveToPosition(a.payload.fromIndex, a.payload.toIndex);
+			else if (a.type === "delete-item") this.handleDeleteItem(a.payload.realIndex);
 		};
 		this.progressSetter = (p) => this.operationProgress = p;
 		this.cancelChecker = () => this.cancelOperation;
@@ -11839,19 +14503,36 @@ var QueueSonos = class extends i$5 {
 		this.handlePlaySelected = () => this.runBatchOp(playSelected, () => this.exitAndRefetch());
 		this.handleDeleteSelected = () => this.runBatchOp(deleteSelected, () => this.exitAndRefetch());
 		this.onKeyDown = (e) => {
-			if (e.key === "Escape" && this.selectMode) this.exitSelectMode();
+			if (this.operationProgress === null && e.key === "Escape" && this.selectMode) this.exitSelectMode();
 		};
 		this.toggleSelectMode = () => {
+			if (this.operationProgress !== null) return;
 			this.selectMode = !this.selectMode;
 			this.selectedIndices = clearSelection();
 		};
 		this.invertSelection = () => {
+			if (this.operationProgress !== null) return;
 			this.selectedIndices = invertSelection(this.selectedIndices, this.queueItems.length);
 		};
 		this.clearQueue = async () => {
-			await this.store.hassService.clearQueue(this.store.activePlayer);
-			this.exitSelectMode();
-			await this.fetchQueue();
+			if (this.operationProgress !== null) return;
+			this.cancelOperation = false;
+			this.operationProgress = {
+				current: 0,
+				total: 1,
+				label: "Deleting"
+			};
+			try {
+				await this.store.hassService.clearQueue(this.store.activePlayer);
+				this.exitSelectMode();
+			} finally {
+				try {
+					await this.fetchQueue(true);
+				} finally {
+					this.operationProgress = null;
+					this.cancelOperation = false;
+				}
+			}
 		};
 	}
 	get queueTitle() {
@@ -11860,7 +14541,7 @@ var QueueSonos = class extends i$5 {
 		return this.store.activePlayer.attributes.media_channel ? `${playlist} (not active)` : playlist;
 	}
 	get selectedQueueIndex() {
-		const pos = this.store.activePlayer.attributes.queue_position;
+		const pos = this.store.activePlayer.attributes?.queue_position;
 		return pos ? pos - 1 : -1;
 	}
 	get displayItems() {
@@ -11869,24 +14550,34 @@ var QueueSonos = class extends i$5 {
 	willUpdate(changed) {
 		if (changed.has("store")) this.fetchQueue();
 	}
-	async fetchQueue() {
+	async fetchQueue(forceApply = false) {
+		if (this.queueUpdatesPaused && !forceApply) return true;
+		const generation = ++this.fetchGeneration;
 		try {
 			const queue = await this.store.hassService.getQueue(this.store.activePlayer);
-			const hash = queue.map((item) => item.title).join("|");
-			if (hash !== this.lastQueueHash) {
-				this.lastQueueHash = hash;
-				this.queueItems = queue;
-			}
+			if (generation !== this.fetchGeneration || this.queueUpdatesPaused && !forceApply) return true;
+			this.lastQueueHash = queue.map((item) => item.title).join("|");
+			if (forceApply || this.lastQueueHash !== this.queueItems.map((item) => item.title).join("|")) this.queueItems = queue;
+			return true;
 		} catch (e) {
+			if (generation !== this.fetchGeneration) return true;
 			console.warn("Error getting queue", e);
+			return false;
+		} finally {
+			if (generation === this.fetchGeneration) this.loading = false;
 		}
-		this.loading = false;
+	}
+	async fetchQueueWithRetry() {
+		for (let attempt = 0; attempt < 10; attempt++) {
+			if (await this.fetchQueue(true)) return;
+			await delay(1e3);
+		}
 	}
 	render() {
 		const hasSelection = this.selectedIndices.size > 0;
 		const operationRunning = this.operationProgress !== null;
 		const shownIndices = this.showOnlyMatches ? this.shownIndices : [];
-		return x`
+		return b`
       <div class="queue-container" @keydown=${this.onKeyDown} tabindex="-1">
         <sonos-operation-overlay
           .progress=${this.operationProgress}
@@ -11907,9 +14598,11 @@ var QueueSonos = class extends i$5 {
         <sonos-queue-list
           .loading=${this.loading}
           .searchExpanded=${this.searchExpanded}
-          .selectedIndex=${this.selectedQueueIndex}
+          .selectedIndex=${this.optimisticSelectedIndex ?? this.selectedQueueIndex}
           .searchHighlightIndex=${this.searchHighlightIndex}
           .selectMode=${this.selectMode}
+          .operationRunning=${operationRunning}
+          .suppressScrollToSelected=${this.suppressRowScroll}
           .showQueueButton=${!this.selectMode}
           .store=${this.store}
           .displayItems=${this.displayItems}
@@ -11920,11 +14613,84 @@ var QueueSonos = class extends i$5 {
       </div>
     `;
 	}
+	async handleMoveToPosition(fromIndex, toIndex) {
+		if (this.operationProgress !== null) return;
+		this.cancelOperation = false;
+		const itemsBeforeMove = this.queueItems;
+		const currentIndex = this.selectedQueueIndex;
+		const currentItem = itemsBeforeMove[currentIndex];
+		this.queueItems = applyMoveToPositionToModel(itemsBeforeMove, fromIndex, toIndex, currentIndex);
+		this.lastQueueHash = this.queueItems.map((item) => item.title).join("|");
+		this.optimisticSelectedIndex = currentItem ? this.queueItems.indexOf(currentItem) : null;
+		this.beginScrollSuppression();
+		this.queueUpdatesPaused = true;
+		this.operationProgress = {
+			current: 0,
+			total: 1,
+			label: "Moving"
+		};
+		try {
+			await this.store.mediaControlService.moveQueueItemToPosition(this.store.activePlayer, itemsBeforeMove, fromIndex, toIndex, currentIndex, () => this.cancelOperation);
+			await delay(1e3);
+		} catch (e) {
+			console.warn("Error moving queue item", e);
+		} finally {
+			try {
+				await this.fetchQueueWithRetry();
+				await this.updateComplete;
+				await (this.shadowRoot?.querySelector("sonos-queue-list"))?.updateComplete;
+				await new Promise((r) => requestAnimationFrame(r));
+			} finally {
+				this.optimisticSelectedIndex = null;
+				this.queueUpdatesPaused = false;
+				this.operationProgress = null;
+				this.cancelOperation = false;
+				this.suppressScrollThroughSettle();
+			}
+		}
+	}
+	beginScrollSuppression() {
+		if (this.suppressScrollTimer !== null) {
+			clearTimeout(this.suppressScrollTimer);
+			this.suppressScrollTimer = null;
+		}
+		this.suppressRowScroll = true;
+	}
+	suppressScrollThroughSettle() {
+		this.beginScrollSuppression();
+		this.suppressScrollTimer = setTimeout(() => {
+			this.suppressScrollTimer = null;
+			this.suppressRowScroll = false;
+			this.requestUpdate();
+		}, 2e3);
+	}
+	async handleDeleteItem(index) {
+		if (this.operationProgress !== null) return;
+		this.cancelOperation = false;
+		this.operationProgress = {
+			current: 0,
+			total: 1,
+			label: "Deleting"
+		};
+		try {
+			const item = this.queueItems[index];
+			await this.store.mediaControlService.deleteQueueItem(this.store.activePlayer, index, item?.queueItemId);
+		} finally {
+			try {
+				await this.fetchQueue(true);
+			} finally {
+				this.operationProgress = null;
+				this.cancelOperation = false;
+			}
+		}
+	}
 	async handleQueueItem(index) {
+		if (this.operationProgress !== null) return;
 		this.cancelOperation = false;
 		await queueAfterCurrent(this.store, this.store.activePlayer, this.queueItems, index, this.progressSetter, this.cancelChecker, () => this.refetchAndScroll());
 	}
 	async runBatchOp(fn, onDone) {
+		if (this.operationProgress !== null) return;
 		this.cancelOperation = false;
 		await fn(this.store, this.store.activePlayer, this.queueItems, this.selectedIndices, this.progressSetter, this.cancelChecker, onDone);
 	}
@@ -11940,7 +14706,7 @@ var QueueSonos = class extends i$5 {
 		await this.refetchAndScroll();
 	}
 	async onItemClick(displayIndex) {
-		if (this.selectMode) return;
+		if (this.operationProgress !== null || this.selectMode) return;
 		const realIndex = this.showOnlyMatches && this.shownIndices.length > 0 ? this.shownIndices[displayIndex] : displayIndex;
 		await this.store.mediaControlService.playQueue(this.store.activePlayer, realIndex);
 		this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED));
@@ -11964,116 +14730,38 @@ __decorate$1([r$3()], QueueSonos.prototype, "queueItems", void 0);
 __decorate$1([r$3()], QueueSonos.prototype, "loading", void 0);
 __decorate$1([r$3()], QueueSonos.prototype, "operationProgress", void 0);
 __decorate$1([r$3()], QueueSonos.prototype, "cancelOperation", void 0);
-//#endregion
-//#region src/sections/queue/queue-section.ts
+// src/sections/queue/queue-section.ts
+var _Queue;
 var Queue = class extends i$5 {
 	render() {
-		return this.store.config.entityPlatform === "music_assistant" ? x`<sonos-queue-mass .store=${this.store}></sonos-queue-mass>` : x`<sonos-queue-sonos .store=${this.store}></sonos-queue-sonos>`;
+		return this.store.config.entityPlatform === "music_assistant" || this.store.activePlayer?.attributes.platform === "music_assistant" ? b`<sonos-queue-mass .store=${this.store}></sonos-queue-mass>` : b`<sonos-queue-sonos .store=${this.store}></sonos-queue-sonos>`;
 	}
-	static {
-		this.styles = i$8`
+};
+_Queue = Queue;
+_Queue.styles = i$8`
     :host {
       display: block;
       height: 100%;
       overflow: hidden;
     }
   `;
-	}
-};
 __decorate$1([n$5()], Queue.prototype, "store", void 0);
-//#endregion
-//#region src/sections/search/search-utils.ts
-var LOCAL_STORAGE_KEY = "sonos-search-state";
-var MEDIA_TYPE_ICONS = {
-	album: mdiAlbum,
-	artist: mdiAccount,
-	playlist: mdiPlaylistMusic,
-	radio: mdiRadio,
-	track: mdiMusic
-};
-function getMediaTypeIcon(mediaType) {
-	return MEDIA_TYPE_ICONS[mediaType] ?? "M21,3V15.5A3.5,3.5 0 0,1 17.5,19A3.5,3.5 0 0,1 14,15.5A3.5,3.5 0 0,1 17.5,12C18.04,12 18.55,12.12 19,12.34V6.47L9,8.6V17.5A3.5,3.5 0 0,1 5.5,21A3.5,3.5 0 0,1 2,17.5A3.5,3.5 0 0,1 5.5,14C6.04,14 6.55,14.12 7,14.34V6L21,3Z";
-}
-function toMediaPlayerItem(item) {
-	return {
-		title: item.subtitle ? `${item.title} ${item.subtitle}` : item.title,
-		media_content_id: item.uri,
-		media_content_type: item.mediaType,
-		thumbnail: item.imageUrl
-	};
-}
-function getSearchTypeLabels(mediaTypes) {
-	if (mediaTypes.size === 0) return "all";
-	const labelMap = {
-		track: "tracks",
-		artist: "artists",
-		album: "albums",
-		playlist: "playlists",
-		radio: "radio"
-	};
-	return Array.from(mediaTypes).map((t) => labelMap[t]).filter(Boolean).join(", ");
-}
-function saveSearchState(mediaTypes, searchText, libraryFilter, viewMode) {
-	const state = {
-		mediaTypes: Array.from(mediaTypes),
-		searchText,
-		libraryFilter,
-		viewMode
-	};
-	localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
-}
-function restoreSearchState() {
-	try {
-		const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-		if (saved) {
-			const state = JSON.parse(saved);
-			return {
-				mediaTypes: state.mediaTypes ? new Set(state.mediaTypes) : /* @__PURE__ */ new Set(),
-				searchText: state.searchText ?? "",
-				libraryFilter: state.libraryFilter ?? "all",
-				viewMode: state.viewMode
-			};
-		}
-	} catch {}
-	return {
-		mediaTypes: new Set(["track"]),
-		searchText: "",
-		libraryFilter: "all"
-	};
-}
-function cycleLibraryFilter(current) {
-	if (current === "all") return "library";
-	return current === "library" ? "non-library" : "all";
-}
-async function toggleMassItemProperty(svc, configEntryId, item, kind) {
-	if (kind === "favorite" ? item.favorite : item.inLibrary) return kind === "favorite" ? svc.removeFromFavorites(configEntryId, item.uri, item.mediaType, item.itemId, item.provider) : svc.removeFromLibrary(configEntryId, item.uri, item.mediaType, item.itemId, item.provider);
-	return kind === "favorite" ? svc.addToFavorites(configEntryId, item.uri) : svc.addToLibrary(configEntryId, item.uri);
-}
-var ALL_SEARCH_TYPES = [
-	"track",
-	"artist",
-	"album",
-	"playlist",
-	"radio"
-];
-async function performMassSearch(svc, configEntryId, searchText, mediaTypes, libraryFilter, searchLimit) {
-	const typesToSearch = mediaTypes.size > 0 ? Array.from(mediaTypes) : ALL_SEARCH_TYPES;
-	return svc.searchMultipleTypes(configEntryId, searchText.trim(), typesToSearch, searchLimit, libraryFilter);
-}
-//#endregion
-//#region src/sections/search/search-service.ts
+// src/sections/search/search-service.ts
 var SearchService = class {
 	constructor(host) {
 		this.host = host;
+		this.searchRequestId = 0;
 	}
 	updateHost(state) {
 		Object.assign(this.host, state);
 	}
 	dispose() {
+		this.searchRequestId += 1;
 		if (this.debounceTimer) clearTimeout(this.debounceTimer);
 	}
 	scheduleSearch(searchText, mediaTypes, libraryFilter, config) {
 		saveSearchState(mediaTypes, searchText, libraryFilter);
+		this.searchRequestId += 1;
 		if (this.debounceTimer) clearTimeout(this.debounceTimer);
 		const { autoSearchMinChars = 2, autoSearchDebounceMs = 1e3 } = config;
 		if (searchText.trim().length < autoSearchMinChars) {
@@ -12083,29 +14771,26 @@ var SearchService = class {
 			});
 			return;
 		}
-		this.updateHost({
-			loading: true,
-			results: []
-		});
 		this.debounceTimer = setTimeout(() => this.execute(searchText, mediaTypes, libraryFilter, config), autoSearchDebounceMs);
 	}
 	async execute(searchText, mediaTypes, libraryFilter, config) {
 		if (!searchText.trim() || !this.host.massConfigEntryId) return;
+		const requestId = ++this.searchRequestId;
 		this.updateHost({
 			loading: true,
 			error: null
 		});
 		const { searchLimit = 50 } = config;
 		try {
-			const results = await performMassSearch(this.host.musicAssistantService, this.host.massConfigEntryId, searchText, mediaTypes, libraryFilter, searchLimit);
-			this.updateHost({ results });
+			const results = await performMassSearch(this.host.musicAssistantService, this.host.massConfigEntryId, searchText, mediaTypes, libraryFilter, searchLimit, getAllowedMediaTypes(config));
+			if (requestId === this.searchRequestId) this.updateHost({ results });
 		} catch (e) {
-			this.updateHost({
+			if (requestId === this.searchRequestId) this.updateHost({
 				error: `Search failed: ${e instanceof Error ? e.message : "Unknown error"}`,
 				results: []
 			});
 		} finally {
-			this.updateHost({ loading: false });
+			if (requestId === this.searchRequestId) this.updateHost({ loading: false });
 		}
 	}
 	clear(mediaTypes, libraryFilter) {
@@ -12119,8 +14804,7 @@ var SearchService = class {
 		saveSearchState(mediaTypes, "", libraryFilter);
 	}
 };
-//#endregion
-//#region src/sections/search/styles.ts
+// src/sections/search/styles.ts
 var searchStyles = [sectionCommonStyles, i$8`
     /* Search uses section-container class name */
     .search-container {
@@ -12144,7 +14828,7 @@ var searchStyles = [sectionCommonStyles, i$8`
       align-items: center;
     }
     .media-type-icons sonos-icon-button[selected] {
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
     .separator {
       width: 1px;
@@ -12158,7 +14842,7 @@ var searchStyles = [sectionCommonStyles, i$8`
       cursor: pointer;
     }
     .library-filter-btn sonos-icon-button[selected] {
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
     .library-filter-btn .overlay-icon {
       position: absolute;
@@ -12166,7 +14850,7 @@ var searchStyles = [sectionCommonStyles, i$8`
       right: 2px;
       width: 14px;
       height: 14px;
-      fill: var(--accent-color);
+      fill: var(--primary-color);
       pointer-events: none;
     }
     .search-bar {
@@ -12232,7 +14916,7 @@ var searchStyles = [sectionCommonStyles, i$8`
       display: inline-flex;
     }
     .filter-menu-anchor sonos-icon-button[selected] {
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
     .filter-menu {
       position: absolute;
@@ -12267,7 +14951,7 @@ var searchStyles = [sectionCommonStyles, i$8`
     }
     .filter-menu-item .check {
       --mdc-icon-size: 18px;
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
     .filter-menu-divider {
       height: 1px;
@@ -12280,7 +14964,7 @@ var searchStyles = [sectionCommonStyles, i$8`
       justify-content: center;
       padding: 8px 16px;
       cursor: pointer;
-      color: var(--accent-color);
+      color: var(--primary-color);
       font-size: 0.9rem;
       font-weight: 500;
     }
@@ -12289,8 +14973,7 @@ var searchStyles = [sectionCommonStyles, i$8`
     }
   `];
 var searchResultsStyles = [sectionCommonStyles];
-//#endregion
-//#region src/sections/search/search-filter-menu.ts
+// src/sections/search/search-filter-menu.ts
 var LIBRARY_LABELS$1 = {
 	all: "All",
 	library: "Library only",
@@ -12305,9 +14988,9 @@ var SearchFilterMenu = class extends i$5 {
 	render() {
 		const mediaTypeOverflows = this.overflowIcons.filter((i) => i.type !== "library-filter");
 		const hasLibraryFilter = this.overflowIcons.some((i) => i.type === "library-filter");
-		return x`
+		return b`
       <div class="filter-menu" @click=${(e) => e.stopPropagation()}>
-        ${mediaTypeOverflows.map((icon) => x`
+        ${mediaTypeOverflows.map((icon) => b`
             <div class="filter-menu-item" @click=${() => this.dispatch({
 			type: "toggle-media-type",
 			mediaType: icon.type
@@ -12317,14 +15000,14 @@ var SearchFilterMenu = class extends i$5 {
               <ha-svg-icon class="check" .path=${mdiCheck} ?hidden=${!this.mediaTypes.has(icon.type)}></ha-svg-icon>
             </div>
           `)}
-        ${hasLibraryFilter ? x`
-              ${mediaTypeOverflows.length > 0 ? x`<div class="filter-menu-divider"></div>` : E}
-              <div class="filter-menu-item" @click=${() => this.dispatch({ type: "toggle-library-filter" })}>
-                <ha-svg-icon .path=${mdiBookshelf}></ha-svg-icon>
-                <span>${LIBRARY_LABELS$1[this.libraryFilter]}</span>
-                <ha-svg-icon class="check" .path=${mdiCheck} ?hidden=${this.libraryFilter === "all"}></ha-svg-icon>
-              </div>
-            ` : E}
+        ${hasLibraryFilter ? b`
+                ${mediaTypeOverflows.length > 0 ? b`<div class="filter-menu-divider"></div>` : A}
+                <div class="filter-menu-item" @click=${() => this.dispatch({ type: "toggle-library-filter" })}>
+                  <ha-svg-icon .path=${mdiBookshelf}></ha-svg-icon>
+                  <span>${LIBRARY_LABELS$1[this.libraryFilter]}</span>
+                  <ha-svg-icon class="check" .path=${mdiCheck} ?hidden=${this.libraryFilter === "all"}></ha-svg-icon>
+                </div>
+              ` : A}
         <div class="filter-menu-divider"></div>
         <div class="filter-menu-done" @click=${() => this.dispatch({ type: "close" })}>Done</div>
       </div>
@@ -12371,7 +15054,7 @@ var SearchFilterMenu = class extends i$5 {
       }
       .filter-menu-item .check {
         --mdc-icon-size: 18px;
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
       .filter-menu-divider {
         height: 1px;
@@ -12384,7 +15067,7 @@ var SearchFilterMenu = class extends i$5 {
         justify-content: center;
         padding: 8px 16px;
         cursor: pointer;
-        color: var(--accent-color);
+        color: var(--primary-color);
         font-size: 0.9rem;
         font-weight: 500;
       }
@@ -12398,8 +15081,7 @@ __decorate$1([n$5({ attribute: false })], SearchFilterMenu.prototype, "overflowI
 __decorate$1([n$5({ attribute: false })], SearchFilterMenu.prototype, "mediaTypes", void 0);
 __decorate$1([n$5()], SearchFilterMenu.prototype, "libraryFilter", void 0);
 customElements.define("sonos-search-filter-menu", SearchFilterMenu);
-//#endregion
-//#region src/sections/search/search-header.ts
+// src/sections/search/search-header.ts
 var ALL_HEADER_ICONS = [
 	{
 		type: "track",
@@ -12427,6 +15109,11 @@ var ALL_HEADER_ICONS = [
 		title: "Radio"
 	},
 	{
+		type: "podcast",
+		icon: mdiPodcast,
+		title: "Podcasts"
+	},
+	{
 		type: "library-filter",
 		icon: mdiBookshelf,
 		title: "Library filter"
@@ -12444,11 +15131,19 @@ var SearchHeader = class extends i$5 {
 		this.title = "Search";
 		this.selectMode = false;
 		this.hasSelection = false;
+		this.showRadio = true;
 		this.operationProgress = null;
 		this.libraryFilter = "all";
 		this.viewMode = "list";
 		this.filterMenuOpen = false;
 		this.visibleCount = ALL_HEADER_ICONS.length;
+	}
+	get headerIcons() {
+		const allowed = getAllowedMediaTypes({ showOnlyMediaTypes: this.showOnlyMediaTypes });
+		return ALL_HEADER_ICONS.filter((icon) => icon.type === "library-filter" || allowed.includes(icon.type));
+	}
+	updated(changed) {
+		if (changed.has("showOnlyMediaTypes")) this.calculateVisibleCount();
 	}
 	firstUpdated() {
 		this.resizeObserver = new ResizeObserver(() => this.calculateVisibleCount());
@@ -12464,22 +15159,21 @@ var SearchHeader = class extends i$5 {
 		if (!hostWidth) return;
 		const headerPadding = 16;
 		const titleMinWidth = 60;
-		const fixedButtonsWidth = ICON_BUTTON_WIDTH * 2;
-		const total = ALL_HEADER_ICONS.length;
+		const fixedButtonsWidth = 96;
+		const total = this.headerIcons.length;
 		if (hostWidth - headerPadding - titleMinWidth - fixedButtonsWidth >= total * ICON_BUTTON_WIDTH) {
 			if (this.visibleCount !== total) this.visibleCount = total;
 			return;
 		}
-		const dotsAndSep = ICON_BUTTON_WIDTH + 9;
-		const available = hostWidth - headerPadding - titleMinWidth - fixedButtonsWidth - dotsAndSep;
+		const available = hostWidth - headerPadding - titleMinWidth - fixedButtonsWidth - 57;
 		const count = Math.max(0, Math.min(total, Math.floor(available / ICON_BUTTON_WIDTH)));
 		if (this.visibleCount !== count) this.visibleCount = count;
 	}
 	get visibleIcons() {
-		return ALL_HEADER_ICONS.slice(0, this.visibleCount);
+		return this.headerIcons.slice(0, this.visibleCount);
 	}
 	get overflowIcons() {
-		return ALL_HEADER_ICONS.slice(this.visibleCount);
+		return this.headerIcons.slice(this.visibleCount);
 	}
 	isIconActive(icon) {
 		if (icon.type === "library-filter") return this.libraryFilter !== "all";
@@ -12500,7 +15194,7 @@ var SearchHeader = class extends i$5 {
 		const hasOverflow = this.overflowIcons.length > 0;
 		const playerName = getSpeakerList(this.store.activePlayer, this.store.predefinedGroups);
 		const hideActivePlayerName = this.store.config.search?.hideActivePlayerName ?? false;
-		return x`
+		return b`
       <div class="header">
         <div class="title-container">
           <div class="title-text">
@@ -12510,7 +15204,7 @@ var SearchHeader = class extends i$5 {
         </div>
         <div class="header-icons">
           <div class="media-type-icons" ?hidden=${this.selectMode}>
-            ${this.visibleIcons.map((icon) => x`
+            ${this.visibleIcons.map((icon) => b`
                 <sonos-icon-button
                   .path=${icon.icon}
                   @click=${() => this.onIconClick(icon)}
@@ -12518,28 +15212,29 @@ var SearchHeader = class extends i$5 {
                   title=${this.getIconTitle(icon)}
                 ></sonos-icon-button>
               `)}
-            ${hasOverflow ? x`
-                  <div class="separator" ?hidden=${this.visibleCount === 0}></div>
-                  <div class="filter-menu-anchor">
-                    <sonos-icon-button
-                      .path=${mdiDotsVertical}
-                      @click=${() => this.filterMenuOpen = !this.filterMenuOpen}
-                      title="More filters"
-                      ?selected=${this.overflowIcons.some((i) => this.isIconActive(i))}
-                    ></sonos-icon-button>
-                    <sonos-search-filter-menu
-                      ?hidden=${!this.filterMenuOpen}
-                      .overflowIcons=${this.overflowIcons}
-                      .mediaTypes=${this.mediaTypes}
-                      .libraryFilter=${this.libraryFilter}
-                      @filter-action=${this.handleFilterAction}
-                    ></sonos-search-filter-menu>
-                  </div>
-                ` : E}
+            ${hasOverflow ? b`
+                    <div class="separator" ?hidden=${this.visibleCount === 0}></div>
+                    <div class="filter-menu-anchor">
+                      <sonos-icon-button
+                        .path=${mdiDotsVertical}
+                        @click=${() => this.filterMenuOpen = !this.filterMenuOpen}
+                        title="More filters"
+                        ?selected=${this.overflowIcons.some((i) => this.isIconActive(i))}
+                      ></sonos-icon-button>
+                      <sonos-search-filter-menu
+                        ?hidden=${!this.filterMenuOpen}
+                        .overflowIcons=${this.overflowIcons}
+                        .mediaTypes=${this.mediaTypes}
+                        .libraryFilter=${this.libraryFilter}
+                        @filter-action=${this.handleFilterAction}
+                      ></sonos-search-filter-menu>
+                    </div>
+                  ` : A}
           </div>
           <sonos-selection-actions
             ?hidden=${!this.selectMode}
             .hasSelection=${this.hasSelection}
+            .showRadio=${this.showRadio}
             .disabled=${this.operationProgress !== null}
             .showInvert=${this.hasSelection}
             @invert-selection=${() => this.dispatch({ type: "invert-selection" })}
@@ -12566,6 +15261,7 @@ var SearchHeader = class extends i$5 {
             @click=${() => this.dispatch({ type: "toggle-select-mode" })}
             ?selected=${this.selectMode}
             title="Select mode"
+            ?disabled=${this.operationProgress !== null}
           ></sonos-icon-button>
         </div>
       </div>
@@ -12580,6 +15276,7 @@ var SearchHeader = class extends i$5 {
 		this.dispatch(action);
 	}
 	dispatch(action) {
+		if (this.operationProgress !== null && (action.type === "invert-selection" || action.type === "selection-action" || action.type === "toggle-select-mode")) return;
 		this.dispatchEvent(customEvent("header-action", action));
 	}
 	static get styles() {
@@ -12634,7 +15331,7 @@ var SearchHeader = class extends i$5 {
         align-items: center;
       }
       .media-type-icons sonos-icon-button[selected] {
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
       .separator {
         width: 1px;
@@ -12647,15 +15344,17 @@ var SearchHeader = class extends i$5 {
         display: inline-flex;
       }
       .filter-menu-anchor sonos-icon-button[selected] {
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
     `;
 	}
 };
 __decorate$1([n$5()], SearchHeader.prototype, "title", void 0);
 __decorate$1([n$5({ attribute: false })], SearchHeader.prototype, "mediaTypes", void 0);
+__decorate$1([n$5({ attribute: false })], SearchHeader.prototype, "showOnlyMediaTypes", void 0);
 __decorate$1([n$5({ type: Boolean })], SearchHeader.prototype, "selectMode", void 0);
 __decorate$1([n$5({ type: Boolean })], SearchHeader.prototype, "hasSelection", void 0);
+__decorate$1([n$5({ type: Boolean })], SearchHeader.prototype, "showRadio", void 0);
 __decorate$1([n$5({ attribute: false })], SearchHeader.prototype, "operationProgress", void 0);
 __decorate$1([n$5()], SearchHeader.prototype, "libraryFilter", void 0);
 __decorate$1([n$5()], SearchHeader.prototype, "viewMode", void 0);
@@ -12663,15 +15362,14 @@ __decorate$1([n$5({ attribute: false })], SearchHeader.prototype, "store", void 
 __decorate$1([r$3()], SearchHeader.prototype, "filterMenuOpen", void 0);
 __decorate$1([r$3()], SearchHeader.prototype, "visibleCount", void 0);
 customElements.define("sonos-search-header", SearchHeader);
-//#endregion
-//#region src/sections/search/search-bar.ts
+// src/sections/search/search-bar.ts
 var SearchBar = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
 		this.searchText = "";
 	}
 	render() {
-		return x`
+		return b`
       <div class="search-bar">
         <sonos-icon-button .path=${mdiMagnify} @click=${() => this.dispatchEvent(customEvent("search-submit"))}></sonos-icon-button>
         <input type="text" placeholder="Search ${getSearchTypeLabels(this.mediaTypes)}..." .value=${this.searchText} @input=${this.onInput} @keydown=${this.onKeyDown} />
@@ -12685,7 +15383,7 @@ var SearchBar = class extends i$5 {
     `;
 	}
 	focusInput() {
-		this.updateComplete.then(() => this.input?.focus());
+		this.updateComplete.then(() => this.input?.focus({ preventScroll: true }));
 	}
 	onInput(e) {
 		const input = e.target;
@@ -12730,8 +15428,7 @@ __decorate$1([n$5()], SearchBar.prototype, "searchText", void 0);
 __decorate$1([n$5({ attribute: false })], SearchBar.prototype, "mediaTypes", void 0);
 __decorate$1([e$3("input")], SearchBar.prototype, "input", void 0);
 customElements.define("sonos-search-bar", SearchBar);
-//#endregion
-//#region src/sections/search/search-batch-utils.ts
+// src/sections/search/search-batch-utils.ts
 function getSelectedItems(results, selectedIndices) {
 	return Array.from(selectedIndices).sort((a, b) => a - b).map((i) => toMediaPlayerItem(results[i]));
 }
@@ -12766,8 +15463,7 @@ async function runBatch(operation, initialProgress, callbacks) {
 		callbacks.setProgress(null);
 	}
 }
-//#endregion
-//#region src/sections/search/search-results.ts
+// src/sections/search/search-results.ts
 var SearchResults = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -12785,13 +15481,16 @@ var SearchResults = class extends i$5 {
 		this.operationProgress = null;
 		this.cancelOperation = false;
 	}
+	get operationRunning() {
+		return this.operationProgress !== null;
+	}
 	render() {
 		const hasContent = !this.loading && !this.error && this.results.length > 0;
 		const autoSearchMinChars = this.store.config.search?.autoSearchMinChars ?? 2;
 		const tooShort = this.searchText && this.searchText.trim().length < autoSearchMinChars;
 		const noResults = !this.loading && this.results.length === 0 && this.searchText && !tooShort;
 		const emptyPrompt = !this.loading && this.results.length === 0 && !this.searchText;
-		return x`
+		return b`
       <sonos-operation-overlay
         .progress=${this.operationProgress}
         .hass=${this.store.hass}
@@ -12820,53 +15519,80 @@ var SearchResults = class extends i$5 {
     `;
 	}
 	renderList(hasContent) {
-		return x`
+		return b`
       <div class="list" ?hidden=${!hasContent}>
-        <mwc-list multi>
-          ${this.results.map((item, index) => {
-			return x`
-              <sonos-media-row
-                @click=${() => this.onItemClick(index)}
-                .item=${toMediaPlayerItem(item)}
-                .showCheckbox=${this.selectMode}
-                .checked=${this.selectedIndices.has(index)}
-                .isFavorite=${item.favorite ?? null}
-                .favoriteLoading=${this.favoriteLoadingIndices.has(index)}
-                .isInLibrary=${item.inLibrary ?? null}
-                .libraryLoading=${this.libraryLoadingIndices.has(index)}
-                @checkbox-change=${(e) => this.onCheckboxChange(index, e.detail.checked)}
-                @favorite-toggle=${() => this.toggleItemState(index, "favorite")}
-                @library-toggle=${() => this.toggleItemState(index, "library")}
-                .store=${this.store}
-              ></sonos-media-row>
-            `;
+        <ha-list-base>
+          ${c(this.results, (item) => item.uri, (item, index) => {
+			const mediaPlayerItem = toMediaPlayerItem(item);
+			return b`
+                <sonos-media-row
+                  @click=${() => this.onItemClick(index)}
+                  .item=${this.store.config.search?.twoLineItems ? {
+				...mediaPlayerItem,
+				title: item.title
+			} : mediaPlayerItem}
+                  .showCheckbox=${this.selectMode}
+                  .checked=${this.selectedIndices.has(index)}
+                  .isFavorite=${item.favorite ?? null}
+                  .favoriteLoading=${this.favoriteLoadingIndices.has(index)}
+                  .isInLibrary=${item.inLibrary ?? null}
+                  .libraryLoading=${this.libraryLoadingIndices.has(index)}
+                  .controlsDisabled=${this.operationRunning}
+                  @checkbox-change=${(e) => this.onCheckboxChange(index, e.detail.checked)}
+                  @favorite-toggle=${() => this.toggleItemState(index, "favorite")}
+                  @library-toggle=${() => this.toggleItemState(index, "library")}
+                  .twoLine=${this.store.config.search?.twoLineItems ?? false}
+                  .subtitle=${item.subtitle ?? ""}
+                  .providerLabel=${this.store.config.search?.showProvider ? providerLabel(item.displayProvider ?? item.provider) : void 0}
+                  .store=${this.store}
+                ></sonos-media-row>
+              `;
 		})}
-        </mwc-list>
+        </ha-list-base>
       </div>
     `;
 	}
 	renderGrid(hasContent) {
 		const columns = this.store.config.search?.gridColumns ?? 4;
-		return x`
+		return b`
       <div class="grid-scroll" ?hidden=${!hasContent}>
         <div class="grid" style="grid-template-columns: repeat(${columns}, minmax(0, 1fr))">
-          ${this.results.map((item, index) => {
+          ${c(this.results, (item) => item.uri, (item, index) => {
 			const selected = this.selectedIndices.has(index);
-			return x`
-              <div class="grid-tile ${selected ? "selected" : ""}" @click=${() => this.onItemClick(index)}>
-                ${this.selectMode ? x`<ha-checkbox
-                      class="grid-checkbox"
-                      .checked=${selected}
-                      @change=${(e) => this.onCheckboxChange(index, e.target.checked)}
-                      @click=${(e) => e.stopPropagation()}
-                    ></ha-checkbox>` : ""}
-                ${item.imageUrl ? x`<img class="grid-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" />` : x`<div class="grid-placeholder"><ha-svg-icon .path=${getMediaTypeIcon(item.mediaType)}></ha-svg-icon></div>`}
-                <div class="grid-info">
-                  <div class="grid-title">${item.title}</div>
-                  ${item.subtitle ? x`<div class="grid-subtitle">${item.subtitle}</div>` : ""}
+			return b`
+                <div
+                  class="grid-tile ${selected ? "selected" : ""} ${this.operationRunning ? "disabled" : ""}"
+                  aria-disabled=${this.operationRunning}
+                  @click=${() => this.onItemClick(index)}
+                >
+                  ${this.selectMode ? b`<ha-checkbox
+                          class="grid-checkbox"
+                          .checked=${selected}
+                          ?disabled=${this.operationRunning}
+                          @change=${(e) => this.onCheckboxChange(index, e.target.checked)}
+                          @click=${(e) => e.stopPropagation()}
+                        ></ha-checkbox>` : ""}
+                  <button
+                    type="button"
+                    class="grid-favorite ${item.favorite ? "is-favorite" : ""}"
+                    aria-label="Favorite"
+                    aria-pressed=${!!item.favorite}
+                    ?disabled=${this.operationRunning || this.favoriteLoadingIndices.has(index)}
+                    @click=${(e) => {
+				e.stopPropagation();
+				this.toggleItemState(index, "favorite");
+			}}
+                  >
+                    ${this.favoriteLoadingIndices.has(index) ? b`<ha-circular-progress indeterminate size="tiny"></ha-circular-progress>` : b`<ha-svg-icon .path=${item.favorite ? mdiHeart : mdiHeartOutline}></ha-svg-icon>`}
+                  </button>
+                  ${item.imageUrl ? b`<img class="grid-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" />` : b`<div class="grid-placeholder"><ha-svg-icon .path=${getMediaTypeIcon(item.mediaType)}></ha-svg-icon></div>`}
+                  <div class="grid-info">
+                    <div class="grid-title">${item.title}</div>
+                    ${item.subtitle ? b`<div class="grid-subtitle">${item.subtitle}</div>` : ""}
+                    ${this.store.config.search?.showProvider && providerLabel(item.displayProvider ?? item.provider) ? b`<div class="grid-provider">${providerLabel(item.displayProvider ?? item.provider)}</div>` : ""}
+                  </div>
                 </div>
-              </div>
-            `;
+              `;
 		})}
         </div>
       </div>
@@ -12875,21 +15601,30 @@ var SearchResults = class extends i$5 {
 	get hasSelection() {
 		return this.selectedIndices.size > 0;
 	}
+	hasPodcastSelection(results = this.results) {
+		return Array.from(this.selectedIndices).some((index) => results[index]?.mediaType === "podcast");
+	}
 	handleInvertSelection() {
+		if (this.operationRunning) return;
 		this.selectedIndices = invertSelection(this.selectedIndices, this.results.length);
+		this.dispatchEvent(customEvent("has-selection-change", this.hasSelection));
 	}
 	clearSelectionState() {
 		this.selectedIndices = clearSelection();
 		this.playMenuItemIndex = null;
 	}
 	async executeSelectionAction(detail) {
+		if (this.operationRunning) return;
 		const enqueue = detail.enqueue ?? "play";
 		const radioMode = detail.radioMode ?? false;
 		const items = getSelectedItems(this.results, this.selectedIndices);
 		if (items.length === 0) return;
 		this.cancelOperation = false;
 		const callbacks = {
-			setProgress: (p) => this.operationProgress = p,
+			setProgress: (p) => {
+				this.operationProgress = p;
+				this.dispatchEvent(customEvent("operation-progress-change", p));
+			},
 			shouldCancel: () => this.cancelOperation,
 			onComplete: () => {
 				this.selectedIndices = clearSelection();
@@ -12904,6 +15639,7 @@ var SearchResults = class extends i$5 {
 		}
 	}
 	onItemClick(index) {
+		if (this.operationRunning) return;
 		const item = this.results[index];
 		if (!item) return;
 		if (this.selectMode) {
@@ -12911,13 +15647,14 @@ var SearchResults = class extends i$5 {
 			this.dispatchEvent(customEvent("has-selection-change", this.selectedIndices.size > 0));
 			return;
 		}
-		if (item.mediaType === "album" || item.mediaType === "playlist" || item.mediaType === "artist") {
+		if (item.mediaType === "album" || item.mediaType === "playlist" || item.mediaType === "artist" || item.mediaType === "podcast") {
 			this.dispatchEvent(customEvent("browse-collection", item));
 			return;
 		}
 		this.playMenuItemIndex = this.playMenuItemIndex === index ? null : index;
 	}
 	async handleItemPlayAction(e) {
+		if (this.operationRunning) return;
 		const item = this.results[this.playMenuItemIndex];
 		if (!item) return;
 		this.playMenuItemIndex = null;
@@ -12925,11 +15662,12 @@ var SearchResults = class extends i$5 {
 		this.dispatchEvent(customEvent(MEDIA_ITEM_SELECTED));
 	}
 	onCheckboxChange(index, checked) {
+		if (this.operationRunning) return;
 		this.selectedIndices = updateSelection(this.selectedIndices, index, checked);
 		this.dispatchEvent(customEvent("has-selection-change", this.selectedIndices.size > 0));
 	}
 	async toggleItemState(index, kind) {
-		if (!this.massQueueConfigEntryId || !this.results[index]) return;
+		if (this.operationRunning || !this.massQueueConfigEntryId || !this.results[index]) return;
 		const item = this.results[index];
 		this.setItemLoading(index, kind, true);
 		try {
@@ -12980,11 +15718,15 @@ var SearchResults = class extends i$5 {
           overflow: hidden;
           min-width: 0;
         }
-        .grid-tile:hover {
+        .grid-tile:hover:not(.disabled) {
           outline: 2px solid var(--divider-color, rgba(255, 255, 255, 0.2));
         }
+        .grid-tile.disabled {
+          cursor: default;
+          opacity: 0.55;
+        }
         .grid-tile.selected {
-          outline: 2px solid var(--accent-color);
+          outline: 2px solid var(--primary-color);
         }
         .grid-checkbox {
           position: absolute;
@@ -12992,6 +15734,35 @@ var SearchResults = class extends i$5 {
           left: 4px;
           z-index: 1;
           --mdc-checkbox-unchecked-color: var(--secondary-text-color);
+        }
+        .grid-favorite {
+          position: absolute;
+          top: 4px;
+          right: 4px;
+          z-index: 1;
+          width: 28px;
+          height: 28px;
+          border: 0;
+          border-radius: 50%;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: var(--primary-text-color);
+          background: color-mix(in srgb, var(--card-background-color) 70%, transparent);
+        }
+        .grid-favorite ha-svg-icon {
+          width: 18px;
+          height: 18px;
+          opacity: 0.75;
+        }
+        .grid-favorite.is-favorite ha-svg-icon {
+          color: var(--primary-color, #03a9f4);
+          opacity: 1;
+        }
+        .grid-favorite:disabled {
+          cursor: default;
         }
         .grid-img {
           width: 100%;
@@ -13038,6 +15809,12 @@ var SearchResults = class extends i$5 {
           white-space: nowrap;
           margin-top: 2px;
         }
+        .grid-provider {
+          font-size: calc(var(--sonos-font-size, 1rem) * 0.75);
+          color: var(--secondary-text-color);
+          overflow-wrap: anywhere;
+          margin-top: 2px;
+        }
       `];
 	}
 };
@@ -13057,8 +15834,7 @@ __decorate$1([r$3()], SearchResults.prototype, "playMenuItemIndex", void 0);
 __decorate$1([r$3()], SearchResults.prototype, "operationProgress", void 0);
 __decorate$1([r$3()], SearchResults.prototype, "cancelOperation", void 0);
 customElements.define("sonos-search-results", SearchResults);
-//#endregion
-//#region src/sections/search/search-browse-view.ts
+// src/sections/search/search-browse-view.ts
 var SearchBrowseView = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -13066,14 +15842,75 @@ var SearchBrowseView = class extends i$5 {
 		this.massQueueConfigEntryId = "";
 		this.browseResults = [];
 		this.browseLoading = false;
+		this.browseError = null;
+		this.browseTruncated = false;
+		this.favoriteLoadingIndices = /* @__PURE__ */ new Set();
+		this.headerFavorite = null;
+		this.headerFavoriteLoading = false;
+		this.browseRequestId = 0;
+		this.renderBrowseItem = (browseItem, index) => {
+			const mediaPlayerItem = toMediaPlayerItem(browseItem);
+			const twoLine = this.store.config.search?.twoLineItems ?? false;
+			return b`
+      <sonos-media-row
+        tabindex="-1"
+        data-index=${index}
+        @click=${() => this.onBrowseItemClick(index)}
+        .item=${twoLine ? {
+				...mediaPlayerItem,
+				title: browseItem.title
+			} : mediaPlayerItem}
+        .twoLine=${twoLine}
+        .subtitle=${browseItem.subtitle ?? ""}
+        .providerLabel=${this.store.config.search?.showProvider ? providerLabel(browseItem.displayProvider ?? browseItem.provider) : void 0}
+        .isFavorite=${browseItem.mediaType === "podcast_episode" ? null : browseItem.favorite ?? false}
+        .favoriteLoading=${this.favoriteLoadingIndices.has(index)}
+        @favorite-toggle=${() => this.toggleBrowseItemFavorite(index)}
+        .store=${this.store}
+      ></sonos-media-row>
+    `;
+		};
+		this.handleListKeydown = {
+			capture: true,
+			handleEvent: (e) => {
+				if (e.key !== "Home" && e.key !== "End" || this.browseResults.length === 0) return;
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				const index = e.key === "Home" ? 0 : this.browseResults.length - 1;
+				this.scrollToBrowseIndex(index);
+			}
+		};
+		this.toggleHeaderFavorite = async () => {
+			if (!this.item || this.headerFavoriteLoading || !this.massQueueConfigEntryId) return;
+			const item = {
+				...this.item,
+				favorite: this.isHeaderFavorite
+			};
+			this.headerFavoriteLoading = true;
+			try {
+				if (await toggleMassItemProperty(this.musicAssistantService, this.massQueueConfigEntryId, item, "favorite")) {
+					const favorite = !item.favorite;
+					if (this.item?.uri === item.uri) this.headerFavorite = favorite;
+					this.dispatchEvent(customEvent("favorite-updated", {
+						uri: item.uri,
+						favorite
+					}));
+				}
+			} finally {
+				this.headerFavoriteLoading = false;
+			}
+		};
 	}
 	willUpdate(changedProperties) {
-		if (changedProperties.has("item") && this.item) this.loadCollection();
+		if (changedProperties.has("item") && this.item) {
+			this.headerFavorite = null;
+			this.loadCollection();
+		} else if (changedProperties.has("item")) this.browseRequestId++;
 	}
 	render() {
-		if (!this.item) return x``;
+		if (!this.item) return b``;
 		const typeIcon = getMediaTypeIcon(this.item.mediaType);
-		return x`
+		return b`
       <div class="header browse-header">
         <sonos-icon-button .path=${mdiArrowLeft} @click=${this.goBack} title="Back to results"></sonos-icon-button>
         <ha-dropdown @wa-select=${this.handlePlayMenuAction}>
@@ -13082,7 +15919,7 @@ var SearchBrowseView = class extends i$5 {
             <ha-svg-icon slot="icon" .path=${mdiPlayBoxMultiple}></ha-svg-icon>
             Play Now (clear queue)
           </ha-dropdown-item>
-          <ha-dropdown-item value="1">
+          <ha-dropdown-item value="1" ?hidden=${this.item.mediaType === "podcast"}>
             <ha-svg-icon slot="icon" .path=${mdiAccessPoint}></ha-svg-icon>
             Start Radio
           </ha-dropdown-item>
@@ -13104,33 +15941,95 @@ var SearchBrowseView = class extends i$5 {
           </ha-dropdown-item>
         </ha-dropdown>
         <span class="browse-title" title=${this.item.title}>${this.item.title}</span>
+        <sonos-icon-button
+          class="header-favorite ${this.isHeaderFavorite ? "is-favorite" : ""}"
+          .path=${this.isHeaderFavorite ? mdiHeart : mdiHeartOutline}
+          ?disabled=${this.headerFavoriteLoading || !this.massQueueConfigEntryId}
+          title=${this.isHeaderFavorite ? "Remove from favorites" : "Add to favorites"}
+          @click=${this.toggleHeaderFavorite}
+        ></sonos-icon-button>
         <sonos-icon-button .path=${typeIcon} disabled class="type-indicator"></sonos-icon-button>
       </div>
-      <div class="loading" ?hidden=${!this.browseLoading}><ha-spinner></ha-spinner></div>
-      <div class="no-results" ?hidden=${this.browseLoading || this.browseResults.length > 0}>No items found</div>
-      <div class="list" ?hidden=${this.browseLoading || this.browseResults.length === 0}>
-        <mwc-list multi>
-          ${this.browseResults.map((browseItem, index) => {
-			return x` <sonos-media-row @click=${() => this.onBrowseItemClick(index)} .item=${toMediaPlayerItem(browseItem)} .store=${this.store}></sonos-media-row> `;
-		})}
-        </mwc-list>
+      <div class="loading skeleton" ?hidden=${!this.browseLoading || this.browseResults.length > 0} aria-hidden="true">
+        ${Array.from({ length: 8 }, () => b`<div class="skeleton-row">
+              <div class="skeleton-thumb"></div>
+              <div class="skeleton-line"></div>
+            </div>`)}
       </div>
+      <div class="no-results" ?hidden=${!this.browseError}>${this.browseError}</div>
+      <div class="no-results" ?hidden=${this.browseLoading || !!this.browseError || this.browseResults.length > 0}>No items found</div>
+      <ha-list-base class="list" ?hidden=${this.browseResults.length === 0} @keydown=${this.handleListKeydown}>
+        ${this.browseResults.length > 100 ? b`<sonos-lit-virtualizer scroller .items=${this.browseResults} .renderItem=${this.renderBrowseItem}></sonos-lit-virtualizer>` : c(this.browseResults, (browseItem) => browseItem.uri, this.renderBrowseItem)}
+      </ha-list-base>
+      <div class="truncated" ?hidden=${!this.browseTruncated}>Showing the first ${this.browseResults.length} tracks</div>
     `;
 	}
-	async loadCollection() {
-		this.browseLoading = true;
-		this.browseResults = [];
+	async scrollToBrowseIndex(index) {
+		const findRow = () => this.shadowRoot?.querySelector(`sonos-media-row[data-index="${index}"]`) ?? null;
+		const virtualizer = this.shadowRoot?.querySelector("sonos-lit-virtualizer");
+		let row = findRow();
+		if (virtualizer) {
+			if (row) scrollContainerToChild(virtualizer, row, "nearest", "auto");
+			else {
+				virtualizer.element(index)?.scrollIntoView({ block: "nearest" });
+				await virtualizer.layoutComplete;
+				await new Promise((resolve) => requestAnimationFrame(resolve));
+				row = findRow();
+			}
+		} else if (row) {
+			const list = this.shadowRoot?.querySelector(".list");
+			const scroller = list?.shadowRoot?.querySelector(".base") ?? list;
+			if (scroller) scrollContainerToChild(scroller, row, "nearest", "auto");
+		}
+		(row?.shadowRoot?.querySelector("ha-list-item-button") ?? row)?.focus({ preventScroll: true });
+	}
+	get isHeaderFavorite() {
+		return this.headerFavorite ?? this.item?.favorite ?? false;
+	}
+	async toggleBrowseItemFavorite(index) {
+		const browseItem = this.browseResults[index];
+		if (!browseItem || this.favoriteLoadingIndices.has(index) || !this.massQueueConfigEntryId) return;
+		this.favoriteLoadingIndices = new Set(this.favoriteLoadingIndices).add(index);
 		try {
-			this.browseResults = await this.musicAssistantService.getCollectionItems(this.item.uri, this.item.mediaType, this.massQueueConfigEntryId);
+			if (await toggleMassItemProperty(this.musicAssistantService, this.massQueueConfigEntryId, browseItem, "favorite")) {
+				const favorite = !(browseItem.favorite ?? false);
+				this.browseResults = this.browseResults.map((row) => row.uri === browseItem.uri ? {
+					...row,
+					favorite
+				} : row);
+			}
+		} finally {
+			const next = new Set(this.favoriteLoadingIndices);
+			next.delete(index);
+			this.favoriteLoadingIndices = next;
+		}
+	}
+	async loadCollection() {
+		const requestId = ++this.browseRequestId;
+		const item = this.item;
+		const cached = this.musicAssistantService.getCachedCollectionItems?.(item.uri, item.mediaType, this.massQueueConfigEntryId);
+		this.browseLoading = !cached;
+		this.browseResults = cached?.items ?? [];
+		this.browseTruncated = cached?.truncated ?? false;
+		this.browseError = null;
+		try {
+			const results = await (cached ? this.musicAssistantService.getCollectionItems(item.uri, item.mediaType, this.massQueueConfigEntryId, true) : this.musicAssistantService.getCollectionItems(item.uri, item.mediaType, this.massQueueConfigEntryId));
+			if (requestId === this.browseRequestId) {
+				this.browseResults = results.items;
+				this.browseTruncated = results.truncated;
+			}
 		} catch (e) {
 			console.error("Failed to browse collection:", e);
+			if (requestId === this.browseRequestId && this.browseResults.length === 0) this.browseError = e instanceof Error ? e.message : "Failed to browse collection";
 		} finally {
-			this.browseLoading = false;
+			if (requestId === this.browseRequestId) this.browseLoading = false;
 		}
 	}
 	goBack() {
+		this.browseRequestId++;
 		this.browseResults = [];
 		this.browseLoading = false;
+		this.browseError = null;
 		this.dispatchEvent(customEvent("go-back"));
 	}
 	async onBrowseItemClick(index) {
@@ -13157,7 +16056,7 @@ var SearchBrowseView = class extends i$5 {
 		}
 	}
 	static get styles() {
-		return [listStyle, i$8`
+		return [i$8`
         :host {
           display: flex;
           flex-direction: column;
@@ -13182,14 +16081,62 @@ var SearchBrowseView = class extends i$5 {
           font-size: 1rem;
           font-weight: 500;
         }
+        .header-favorite {
+          --icon-button-size: 2.5rem;
+          --icon-size: 1.5rem;
+          flex-shrink: 0;
+        }
+        .header-favorite.is-favorite {
+          color: var(--primary-color, #03a9f4);
+        }
         .type-indicator {
           opacity: 0.4;
           pointer-events: none;
         }
-        .loading {
+        .skeleton {
+          flex: 1;
+          min-height: 0;
+          overflow: hidden;
+          padding: 0.25rem;
+        }
+        .skeleton-row {
           display: flex;
-          justify-content: center;
-          padding: 2rem;
+          align-items: center;
+          gap: 0.75rem;
+          height: 3.5rem;
+        }
+        .skeleton-thumb {
+          width: 2.5rem;
+          height: 2.5rem;
+          border-radius: 0.25rem;
+          background: var(--secondary-background-color);
+          flex: none;
+        }
+        .skeleton-line {
+          height: 0.9rem;
+          width: 55%;
+          border-radius: 0.25rem;
+          background: var(--secondary-background-color);
+        }
+        .truncated {
+          text-align: center;
+          padding: 0.5rem;
+          color: var(--secondary-text-color);
+          font-size: 0.85rem;
+        }
+        sonos-lit-virtualizer {
+          display: block;
+          width: 100%;
+          height: 100%;
+          overflow-y: auto;
+          overflow-x: hidden;
+        }
+        /* Virtualized rows are positioned absolutely without a
+           width; keep them full width so titles truncate instead
+           of pushing content out of the card. */
+        sonos-media-row {
+          width: 100%;
+          box-sizing: border-box;
         }
         .no-results {
           text-align: center;
@@ -13202,6 +16149,11 @@ var SearchBrowseView = class extends i$5 {
           flex: 1;
           min-height: 0;
         }
+        /* ha-list-base wraps the slot in an auto-height base part; give it a
+           definite height so the virtualizer fills the browse pane. */
+        .list::part(base) {
+          height: 100%;
+        }
       `];
 	}
 };
@@ -13211,9 +16163,13 @@ __decorate$1([n$5({ attribute: false })], SearchBrowseView.prototype, "musicAssi
 __decorate$1([n$5()], SearchBrowseView.prototype, "massQueueConfigEntryId", void 0);
 __decorate$1([r$3()], SearchBrowseView.prototype, "browseResults", void 0);
 __decorate$1([r$3()], SearchBrowseView.prototype, "browseLoading", void 0);
+__decorate$1([r$3()], SearchBrowseView.prototype, "browseError", void 0);
+__decorate$1([r$3()], SearchBrowseView.prototype, "browseTruncated", void 0);
+__decorate$1([r$3()], SearchBrowseView.prototype, "favoriteLoadingIndices", void 0);
+__decorate$1([r$3()], SearchBrowseView.prototype, "headerFavorite", void 0);
+__decorate$1([r$3()], SearchBrowseView.prototype, "headerFavoriteLoading", void 0);
 customElements.define("sonos-search-browse-view", SearchBrowseView);
-//#endregion
-//#region src/sections/search/search-section.ts
+// src/sections/search/search-section.ts
 var Search = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -13223,11 +16179,21 @@ var Search = class extends i$5 {
 		this.results = [];
 		this.loading = false;
 		this.error = null;
+		this.massConfigEntryId = "";
+		this.massQueueConfigEntryId = "";
 		this.discoveryComplete = false;
 		this.browsingItem = null;
 		this.selectMode = false;
 		this.hasSelection = false;
 		this.viewMode = "list";
+		this.operationProgress = null;
+		this.lastWhitelistKey = null;
+		this.onFavoriteUpdated = (event) => {
+			this.results = this.results.map((item) => item.uri === event.detail.uri ? {
+				...item,
+				favorite: event.detail.favorite
+			} : item);
+		};
 	}
 	connectedCallback() {
 		super.connectedCallback();
@@ -13240,33 +16206,58 @@ var Search = class extends i$5 {
 		this.searchService?.dispose();
 	}
 	willUpdate(changedProperties) {
+		if (changedProperties.has("results")) {
+			const previousResults = changedProperties.get("results") ?? [];
+			if (previousResults.length !== this.results.length || previousResults.some((item, index) => item.uri !== this.results[index].uri)) {
+				this.searchResults?.clearSelectionState();
+				this.hasSelection = false;
+			}
+		}
+		if (changedProperties.has("store") && this.searchService) {
+			const whitelistKey = JSON.stringify(this.searchConfig.showOnlyMediaTypes ?? null);
+			if (whitelistKey !== this.lastWhitelistKey) {
+				this.lastWhitelistKey = whitelistKey;
+				const allowedTypes = getAllowedMediaTypes(this.searchConfig);
+				this.mediaTypes = new Set(Array.from(this.mediaTypes).filter((type) => allowedTypes.includes(type)));
+				if (this.searchText.trim()) this.searchService.scheduleSearch(this.searchText, this.mediaTypes, this.libraryFilter, this.searchConfig);
+			}
+		}
 		if (changedProperties.has("store") && !this.searchService) {
 			this.musicAssistantService = new MusicAssistantService(this.store.hass);
 			this.searchService = new SearchService(this);
+			this.lastWhitelistKey = JSON.stringify(this.searchConfig.showOnlyMediaTypes ?? null);
 			this.discoverConfigEntry();
 			const { defaultMediaType } = this.searchConfig;
-			if (this.mediaTypes.size === 0 && defaultMediaType && defaultMediaType !== "none") this.mediaTypes = new Set([defaultMediaType]);
+			const allowedTypes = getAllowedMediaTypes(this.searchConfig);
+			this.mediaTypes = new Set(Array.from(this.mediaTypes).filter((type) => allowedTypes.includes(type)));
+			if (this.mediaTypes.size === 0 && defaultMediaType && defaultMediaType !== "none" && allowedTypes.includes(defaultMediaType)) this.mediaTypes = /* @__PURE__ */ new Set([defaultMediaType]);
 		}
 	}
 	async discoverConfigEntry() {
 		const { massConfigEntryId: configuredId } = this.searchConfig;
-		this.massConfigEntryId = configuredId ?? await this.musicAssistantService.discoverConfigEntryId();
-		this.massQueueConfigEntryId = await this.musicAssistantService.discoverMassQueueConfigEntryId();
-		this.discoveryComplete = true;
+		try {
+			this.massConfigEntryId = configuredId ?? await this.musicAssistantService.discoverConfigEntryId();
+			this.massQueueConfigEntryId = await this.musicAssistantService.discoverMassQueueConfigEntryId() ?? "";
+		} catch (error) {
+			console.warn("Failed to discover Music Assistant configuration:", error);
+			this.massQueueConfigEntryId = "";
+		} finally {
+			this.discoveryComplete = true;
+		}
 		if (this.searchText && this.massConfigEntryId) this.searchService.execute(this.searchText, this.mediaTypes, this.libraryFilter, this.searchConfig);
 	}
 	render() {
-		if (this.store.config.entityPlatform !== "music_assistant") return x`<div class="search-container">
+		if (this.store.config.entityPlatform !== "music_assistant") return b`<div class="search-container">
         <div class="config-required">
           <ha-icon icon="mdi:music-box-multiple-outline"></ha-icon>
           <div class="title">Music Assistant Required</div>
           <div>Search requires <code>entityPlatform: music_assistant</code> in the card configuration.</div>
         </div>
       </div>`;
-		if (!this.discoveryComplete) return x`<div class="search-container">
+		if (!this.discoveryComplete) return b`<div class="search-container">
         <div class="loading"><ha-spinner></ha-spinner></div>
       </div>`;
-		if (!this.massConfigEntryId) return x`<div class="search-container">
+		if (!this.massConfigEntryId) return b`<div class="search-container">
         <div class="config-required">
           <ha-icon icon="mdi:music-box-multiple-outline"></ha-icon>
           <div class="title">Music Assistant Not Found</div>
@@ -13274,7 +16265,7 @@ var Search = class extends i$5 {
         </div>
       </div>`;
 		const { title } = this.searchConfig;
-		return x`
+		return b`
       <div class="search-container" @keydown=${this.onKeyDown} tabindex="-1">
         <sonos-search-browse-view
           ?hidden=${!this.browsingItem}
@@ -13283,15 +16274,19 @@ var Search = class extends i$5 {
           .musicAssistantService=${this.musicAssistantService}
           .massQueueConfigEntryId=${this.massQueueConfigEntryId}
           @go-back=${() => this.browsingItem = null}
+          @favorite-updated=${this.onFavoriteUpdated}
         ></sonos-search-browse-view>
         <div class="search-content" ?hidden=${!!this.browsingItem}>
           <sonos-search-header
             .title=${title ?? "Search"}
             .mediaTypes=${this.mediaTypes}
+            .showOnlyMediaTypes=${this.searchConfig.showOnlyMediaTypes}
             .selectMode=${this.selectMode}
             .hasSelection=${this.hasSelection}
+            .showRadio=${!this.searchResults?.hasPodcastSelection(this.results)}
             .libraryFilter=${this.libraryFilter}
             .viewMode=${this.viewMode}
+            .operationProgress=${this.operationProgress}
             .store=${this.store}
             @header-action=${this.handleHeaderAction}
           ></sonos-search-header>
@@ -13313,7 +16308,8 @@ var Search = class extends i$5 {
             .musicAssistantService=${this.musicAssistantService}
             .massQueueConfigEntryId=${this.massQueueConfigEntryId}
             @browse-collection=${(e) => this.browsingItem = e.detail}
-            @has-selection-change=${(e) => this.hasSelection = e.detail}
+            @has-selection-change=${this.handleSelectionChange}
+            @operation-progress-change=${(e) => this.operationProgress = e.detail}
             @results-updated=${(e) => this.results = e.detail}
           ></sonos-search-results>
         </div>
@@ -13322,6 +16318,10 @@ var Search = class extends i$5 {
 	}
 	get searchConfig() {
 		return this.store.config.search ?? {};
+	}
+	handleSelectionChange({ detail }) {
+		this.hasSelection = detail;
+		this.requestUpdate();
 	}
 	handleHeaderAction({ detail }) {
 		if (detail.type === "toggle-media-type") this.toggleMediaType(detail.mediaType);
@@ -13332,6 +16332,7 @@ var Search = class extends i$5 {
 		else if (detail.type === "selection-action") this.searchResults?.executeSelectionAction(detail.action);
 	}
 	toggleMediaType(type) {
+		if (!getAllowedMediaTypes(this.searchConfig).includes(type)) return;
 		const newTypes = new Set(this.mediaTypes);
 		if (newTypes.has(type)) newTypes.delete(type);
 		else newTypes.add(type);
@@ -13362,7 +16363,7 @@ var Search = class extends i$5 {
 		this.searchBar?.focusInput();
 	}
 	onKeyDown(e) {
-		if (e.key === "Escape" && this.selectMode) this.toggleSelectMode();
+		if (e.key === "Escape" && this.selectMode && this.operationProgress === null) this.toggleSelectMode();
 	}
 	static get styles() {
 		return searchStyles;
@@ -13382,15 +16383,15 @@ __decorate$1([r$3()], Search.prototype, "browsingItem", void 0);
 __decorate$1([r$3()], Search.prototype, "selectMode", void 0);
 __decorate$1([r$3()], Search.prototype, "hasSelection", void 0);
 __decorate$1([r$3()], Search.prototype, "viewMode", void 0);
+__decorate$1([r$3()], Search.prototype, "operationProgress", void 0);
 __decorate$1([e$3("sonos-search-results")], Search.prototype, "searchResults", void 0);
 __decorate$1([e$3("sonos-search-bar")], Search.prototype, "searchBar", void 0);
-//#endregion
-//#region src/sections/volumes/sleep-timer.ts
+// src/sections/volumes/sleep-timer.ts
 var SleepTimer = class extends i$5 {
 	render() {
 		const hassService = this.store.hassService;
-		if (this.player.attributes.platform !== "sonos") return x``;
-		return x`
+		if (this.player.attributes.platform !== "sonos") return b``;
+		return b`
       <div id="sleepTimer">
         <sonos-icon-button id="sleepTimerAlarm" .path=${mdiAlarm}></sonos-icon-button>
         <label for="sleepTimer">Sleep Timer (s)</label>
@@ -13417,7 +16418,7 @@ var SleepTimer = class extends i$5 {
       }
 
       #sleepTimerSubmit {
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
 
       #sleepTimer > label {
@@ -13431,8 +16432,7 @@ __decorate$1([n$5({ attribute: false })], SleepTimer.prototype, "store", void 0)
 __decorate$1([n$5({ attribute: false })], SleepTimer.prototype, "player", void 0);
 __decorate$1([e$3("#sleepTimerInput")], SleepTimer.prototype, "sleepTimer", void 0);
 customElements.define("sonos-sleep-timer", SleepTimer);
-//#endregion
-//#region src/sections/volumes/volumes-section.ts
+// src/sections/volumes/volumes-section.ts
 var Volumes = class extends i$5 {
 	constructor(..._args) {
 		super(..._args);
@@ -13443,8 +16443,8 @@ var Volumes = class extends i$5 {
 		const showAll = members.length > 1;
 		const hideActivePlayerName = this.store.config.volumes?.hideActivePlayerName ?? false;
 		const playerName = showAll && !hideActivePlayerName ? getSpeakerList(this.store.activePlayer, this.store.predefinedGroups) : "";
-		return x`
-      <div ?hidden=${!showAll}>${showAll ? this.volumeWithName(this.store.activePlayer, true, playerName) : E}</div>
+		return b`
+      <div ?hidden=${!showAll}>${showAll ? this.volumeWithName(this.store.activePlayer, true, playerName) : A}</div>
       ${members.map((member) => this.volumeWithName(member, false))}
     `;
 	}
@@ -13452,42 +16452,31 @@ var Volumes = class extends i$5 {
 		const { labelForAllSlider, hideCogwheel } = this.store.config.volumes ?? {};
 		const { showVolumeUpAndDownButtons } = this.store.config.player ?? {};
 		const name = updateMembers ? labelForAllSlider ?? "All" : player.name;
-		const volDown = async () => await this.store.mediaControlService.volumeDown(player, updateMembers);
-		const volUp = async () => await this.store.mediaControlService.volumeUp(player, updateMembers);
 		const hideSwitches = updateMembers || !this.showSwitches[player.id];
-		const sliderHeight = this.store.config.volumeSliderHeight;
-		const buttonStyle = sliderHeight ? `height: ${sliderHeight}rem;--icon-button-size: ${sliderHeight}rem;--icon-size: ${sliderHeight * .75}rem;` : "";
-		return x` <div class="row">
+		const buttonStyle = iconButtonStyle(this.store.config.volumeSliderHeight);
+		return b` <div class="row">
       <div class="volume-name">
-        ${updateMembers && groupName ? x`
-              <div class="volume-name-text grouped-name">
-                <span class="grouped-name-prefix">${name} (</span>
-                <span class="grouped-name-main">${groupName}</span>
-                <span class="grouped-name-suffix">)</span>
-              </div>
-            ` : x`<div class="volume-name-text">${name}</div>`}
+        ${updateMembers && groupName ? b`
+                <div class="volume-name-text grouped-name">
+                  <span class="grouped-name-prefix">${name} (</span>
+                  <span class="grouped-name-main">${groupName}</span>
+                  <span class="grouped-name-suffix">)</span>
+                </div>
+              ` : b`<div class="volume-name-text">${name}</div>`}
       </div>
       <div class="slider-row">
-        <sonos-icon-button
-          .disabled=${player.ignoreVolume}
-          ?hidden=${!showVolumeUpAndDownButtons}
-          @click=${volDown}
-          .path=${mdiVolumeMinus}
-          style=${buttonStyle}
-        ></sonos-icon-button>
-        <sonos-volume .store=${this.store} .player=${player} .updateMembers=${updateMembers}></sonos-volume>
-        <sonos-icon-button
-          .disabled=${player.ignoreVolume}
-          ?hidden=${!showVolumeUpAndDownButtons}
-          @click=${volUp}
-          .path=${mdiVolumePlus}
-          style=${buttonStyle}
-        ></sonos-icon-button>
+        <sonos-volume
+          .store=${this.store}
+          .player=${player}
+          .updateMembers=${updateMembers}
+          .showUpDownButtons=${!!showVolumeUpAndDownButtons}
+          .name=${name}
+        ></sonos-volume>
         <sonos-icon-button
           ?hidden=${updateMembers || !!hideCogwheel}
           @click=${() => this.toggleShowSwitches(player)}
           .path=${mdiCog}
-          show-switches=${this.showSwitches[player.id] || E}
+          show-switches=${this.showSwitches[player.id] || A}
           style=${buttonStyle}
         ></sonos-icon-button>
       </div>
@@ -13507,10 +16496,17 @@ var Volumes = class extends i$5 {
 		const relatedEntities = await this.store.hassService.getRelatedEntities(player, "switch", "number", "sensor");
 		const { additionalControlsFontSize: fontSize = .75 } = this.store.config.volumes ?? {};
 		return relatedEntities.map((relatedEntity) => {
-			relatedEntity.attributes.friendly_name = relatedEntity.attributes.friendly_name?.replaceAll(player.name, "")?.trim() ?? "";
-			return x`
+			const entityName = getEntityNameWithoutDevice(this.store.hass, relatedEntity, player.name);
+			const stateObj = {
+				...relatedEntity,
+				attributes: {
+					...relatedEntity.attributes,
+					friendly_name: entityName
+				}
+			};
+			return b`
         <div style="--ha-font-size-m: ${fontSize}rem">
-          <state-card-content .stateObj=${relatedEntity} .hass=${this.store.hass}></state-card-content>
+          <state-card-content .stateObj=${stateObj} .hass=${this.store.hass}></state-card-content>
         </div>
       `;
 		});
@@ -13584,7 +16580,7 @@ var Volumes = class extends i$5 {
       }
 
       *[show-switches] {
-        color: var(--accent-color);
+        color: var(--primary-color);
       }
 
       [hidden] {
@@ -13600,8 +16596,7 @@ var Volumes = class extends i$5 {
 };
 __decorate$1([n$5({ attribute: false })], Volumes.prototype, "store", void 0);
 __decorate$1([r$3()], Volumes.prototype, "showSwitches", void 0);
-//#endregion
-//#region src/main.ts
+// src/main.ts
 window.customCards.push({
 	type: "sonos-card",
 	name: "Sonos",
@@ -13620,4 +16615,3 @@ customElements.define("sonos-queue", Queue);
 customElements.define("sonos-queue-mass", QueueMass);
 customElements.define("sonos-queue-sonos", QueueSonos);
 customElements.define("sonos-search", Search);
-//#endregion
