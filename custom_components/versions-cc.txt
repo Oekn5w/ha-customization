@@ -1,9 +1,11 @@
 adaptive_lighting:
     https://github.com/Oekn5w/adaptive-lighting/tree/45154559879f41549fc6231823c0ac50a3bae426
 better_thermostat:
-    https://github.com/KartoffelToby/better_thermostat/ 1.7.0-0-gbd77fc3
+    https://github.com/KartoffelToby/better_thermostat/ 2.0.0
 favicon:
     https://github.com/thomasloven/hass-favicon/tree/af5cf85ec57058ae07ea79001ace132070fbf833
+ingress:
+    https://github.com/lovelylain/hass_ingress 1.4.0-7-g59b3501
 modded_thermostat:
     modded from the generic thermostat built-in component
 valetudo:
